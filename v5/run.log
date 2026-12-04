@@ -1,0 +1,59 @@
+{
+  "clang_fixtures": 12,
+  "clang_analyzed": 12,
+  "tp": 6,
+  "tn": 6,
+  "fp": 0,
+  "fn": 0,
+  "isolation_pass": 6,
+  "isolation_total": 7,
+  "unicode_pass": 20,
+  "unicode_total": 20,
+  "oop": {
+    "expected": [
+      [
+        13,
+        20,
+        3
+      ],
+      [
+        0,
+        20,
+        3
+      ]
+    ],
+    "python": [
+      [
+        13,
+        20,
+        3
+      ],
+      [
+        0,
+        20,
+        3
+      ]
+    ],
+    "cpp": [
+      [
+        13,
+        20,
+        3
+      ],
+      [
+        0,
+        20,
+        3
+      ],
+      [
+        20
+      ]
+    ],
+    "python_pass": true,
+    "cpp_pass": true
+  },
+  "external_records": 0,
+  "live_calls": 0,
+  "human_participants": 0,
+  "doi": null
+}

@@ -1,0 +1,31 @@
+test_approval_override (test_v4.V4Tests.test_approval_override) ... ok
+test_at_cpp (test_v4.V4Tests.test_at_cpp) ... ok
+test_case_counts (test_v4.V4Tests.test_case_counts) ... ok
+test_comment (test_v4.V4Tests.test_comment) ... ok
+test_direct_bounds_cpp (test_v4.V4Tests.test_direct_bounds_cpp) ... ok
+test_direct_bounds_python (test_v4.V4Tests.test_direct_bounds_python) ... ok
+test_frozen_hash (test_v4.V4Tests.test_frozen_hash) ... ok
+test_injection_screen (test_v4.V4Tests.test_injection_screen) ... ok
+test_invalid_evidence_line (test_v4.V4Tests.test_invalid_evidence_line) ... ok
+test_invalid_language (test_v4.V4Tests.test_invalid_language) ... ok
+test_invalid_source (test_v4.V4Tests.test_invalid_source) ... ok
+test_network_opt_in (test_v4.V4Tests.test_network_opt_in) ... ok
+test_no_consent (test_v4.V4Tests.test_no_consent) ... ok
+test_no_subprocess (test_v4.V4Tests.test_no_subprocess) ... ok
+test_provider_failure (test_v4.V4Tests.test_provider_failure) ... ok
+test_recursive_progress (test_v4.V4Tests.test_recursive_progress) ... ok
+test_robot_original_cpp (test_v4.V4Tests.test_robot_original_cpp) ... ok
+test_robot_original_python (test_v4.V4Tests.test_robot_original_python) ... ok
+test_role_and_audit (test_v4.V4Tests.test_role_and_audit) ... ok
+test_same_operational_analyzer (test_v4.V4Tests.test_same_operational_analyzer) ... ok
+test_syntax (test_v4.V4Tests.test_syntax) ... ok
+test_task_split (test_v4.V4Tests.test_task_split) ... ok
+test_three_mocks (test_v4.V4Tests.test_three_mocks) ... ok
+test_valid_cpp_index (test_v4.V4Tests.test_valid_cpp_index) ... ok
+test_valid_index (test_v4.V4Tests.test_valid_index) ... ok
+test_variant_generation (test_v4.V4Tests.test_variant_generation) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.275s
+
+OK

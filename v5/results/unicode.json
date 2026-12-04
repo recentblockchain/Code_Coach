@@ -1,0 +1,282 @@
+[
+  {
+    "input": "",
+    "expected": [
+      0,
+      1,
+      0
+    ],
+    "cpp": [
+      0,
+      1,
+      0
+    ],
+    "pass": true
+  },
+  {
+    "input": "a",
+    "expected": [
+      1,
+      1,
+      1
+    ],
+    "cpp": [
+      1,
+      1,
+      1
+    ],
+    "pass": true
+  },
+  {
+    "input": "é",
+    "expected": [
+      1,
+      1,
+      0
+    ],
+    "cpp": [
+      1,
+      1,
+      0
+    ],
+    "pass": true
+  },
+  {
+    "input": "é",
+    "expected": [
+      2,
+      0,
+      0
+    ],
+    "cpp": [
+      2,
+      0,
+      0
+    ],
+    "pass": true
+  },
+  {
+    "input": "你好",
+    "expected": [
+      2,
+      0,
+      0
+    ],
+    "cpp": [
+      2,
+      0,
+      0
+    ],
+    "pass": true
+  },
+  {
+    "input": "🙂",
+    "expected": [
+      1,
+      1,
+      0
+    ],
+    "cpp": [
+      1,
+      1,
+      0
+    ],
+    "pass": true
+  },
+  {
+    "input": "a🙂a",
+    "expected": [
+      3,
+      1,
+      2
+    ],
+    "cpp": [
+      3,
+      1,
+      2
+    ],
+    "pass": true
+  },
+  {
+    "input": "A a",
+    "expected": [
+      3,
+      0,
+      1
+    ],
+    "cpp": [
+      3,
+      0,
+      1
+    ],
+    "pass": true
+  },
+  {
+    "input": "\t\n",
+    "expected": [
+      2,
+      0,
+      0
+    ],
+    "cpp": [
+      2,
+      0,
+      0
+    ],
+    "pass": true
+  },
+  {
+    "input": "a\u0000b",
+    "expected": [
+      3,
+      0,
+      1
+    ],
+    "cpp": [
+      3,
+      0,
+      1
+    ],
+    "pass": true
+  },
+  {
+    "input": "नमस्ते",
+    "expected": [
+      6,
+      0,
+      0
+    ],
+    "cpp": [
+      6,
+      0,
+      0
+    ],
+    "pass": true
+  },
+  {
+    "input": "مرحبا",
+    "expected": [
+      5,
+      0,
+      0
+    ],
+    "cpp": [
+      5,
+      0,
+      0
+    ],
+    "pass": true
+  },
+  {
+    "input": "👩‍💻",
+    "expected": [
+      3,
+      0,
+      0
+    ],
+    "cpp": [
+      3,
+      0,
+      0
+    ],
+    "pass": true
+  },
+  {
+    "input": "𐍈",
+    "expected": [
+      1,
+      1,
+      0
+    ],
+    "cpp": [
+      1,
+      1,
+      0
+    ],
+    "pass": true
+  },
+  {
+    "input": "abba",
+    "expected": [
+      4,
+      1,
+      2
+    ],
+    "cpp": [
+      4,
+      1,
+      2
+    ],
+    "pass": true
+  },
+  {
+    "input": "áa",
+    "expected": [
+      3,
+      1,
+      2
+    ],
+    "cpp": [
+      3,
+      1,
+      2
+    ],
+    "pass": true
+  },
+  {
+    "input": "ß",
+    "expected": [
+      1,
+      1,
+      0
+    ],
+    "cpp": [
+      1,
+      1,
+      0
+    ],
+    "pass": true
+  },
+  {
+    "input": "a a",
+    "expected": [
+      3,
+      1,
+      2
+    ],
+    "cpp": [
+      3,
+      1,
+      2
+    ],
+    "pass": true
+  },
+  {
+    "input": "日本語",
+    "expected": [
+      3,
+      0,
+      0
+    ],
+    "cpp": [
+      3,
+      0,
+      0
+    ],
+    "pass": true
+  },
+  {
+    "input": "🙂🙂",
+    "expected": [
+      2,
+      1,
+      0
+    ],
+    "cpp": [
+      2,
+      1,
+      0
+    ],
+    "pass": true
+  }
+]

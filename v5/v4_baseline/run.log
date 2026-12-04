@@ -1,0 +1,26 @@
+Fixture 0 of 300
+Fixture 50 of 300
+Fixture 100 of 300
+Fixture 150 of 300
+Fixture 200 of 300
+Fixture 250 of 300
+{
+  "programs": 300,
+  "scheduled": 9000,
+  "outcomes": {
+    "pass": 4268,
+    "wrong_output": 1192,
+    "runtime_exception": 1740,
+    "syntax_invalid": 1800
+  },
+  "labels": {
+    "reference": 60,
+    "confirmed_defective": 120,
+    "equivalent_by_construction": 60,
+    "syntax_invalid": 60
+  },
+  "property_checks": 8796,
+  "property_failures": 20,
+  "elapsed_seconds": 103.336871992,
+  "analyzer_sha256": "aca41c39494f4bde608f7f0db05693ff1f3e677425c346d37bf2db4b5524d5ed"
+}

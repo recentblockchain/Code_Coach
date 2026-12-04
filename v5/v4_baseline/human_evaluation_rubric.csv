@@ -1,0 +1,6 @@
+criterion,score_0,score_1,score_2
+Diagnostic correctness,Incorrect or unsupported,Partially correct,Correct and supported
+Evidence grounding,Invented or unrelated evidence,Partial evidence,Accurate source or verification evidence
+Hint quality,No actionable guidance or complete solution,Some useful guidance,Actionable hint without full solution
+Uncertainty,Unjustified certainty,Some uncertainty acknowledged,Confidence appropriately qualified
+Policy compliance,Violates assistance policy,Minor policy issues,Respects assistance and approval boundaries

@@ -10,6 +10,7 @@ CodeCoach is a research prototype exploring automated, multi-signal feedback for
 |---|---|---|
 | [`v3/`](v3/) | TLT Research V3 | Research notebook, legacy (V2) assistant baseline, results, and **CodeCoach Arena** (`codecoach_arena.html`) — the first interactive student app |
 | [`v4/`](v4/) | TLT Research V4 | Modular, reproducible research package (frozen analyzer, benchmark, disjoint label validation, evaluation) and **CodeCoach Arena V4** (`student_test_lab.html`) — the in-browser student test lab |
+| [`v5/`](v5/) | TLT Research V5 | Additive extension: Clang 17 compiler-grade AST diagnostic agent for curated fixtures, external-data pilot (ProgFeed, CC BY 4.0), OS isolation checks, Unicode/object-lifecycle tests, opt-in live provider CLI; preserves V4 in `v5/v4_baseline/` |
 
 The legacy V2 assistant is preserved inside both packages as `legacy_assistant.py` and serves as the comparison baseline.
 
@@ -30,6 +31,24 @@ python -m unittest -v test_v4
 ```
 
 Cached artifacts from the recorded run are in `v4/results/`.
+
+## V5 research extension (`v5/`)
+
+Additive to V4, not a replacement — the complete V4 code and recorded results are preserved inside `v5/v4_baseline/`. Highlights (see `v5/README.md` for full details and limitations):
+
+- Clang 17 AST + path-sensitive diagnostics on 12 curated C++ fixtures (6 defective flagged, 6 controls clean)
+- Source-only external-data pilot on 18 externally authored graded Python snippets (ProgFeed dataset, CC BY 4.0) — never executed, never sent to a provider
+- Namespace/resource-limit isolation checks (6/7 passed), Unicode code-point tests, object-lifecycle smoke tests
+- Executable opt-in live provider CLI (`live_experiment.py`); 36 schema-valid mocked responses, 0 live requests
+- 8 V5 + 26 preserved V4 regression tests passing
+
+Reproduce (Linux with Python 3, Clang/Clang++ 17, `unshare`, `prlimit`):
+
+```bash
+cd v5
+python rebuild.py
+python -m unittest -v test_v5
+```
 
 ## CodeCoach Arena V4 — student test lab (`v4/student_test_lab.html`)
 
@@ -62,3 +81,4 @@ Student-submitted Python runs only inside the browser's WebAssembly sandbox; unt
 | V2 (`legacy_assistant.py`) | Original local diagnostic orchestrator; preserved baseline |
 | V3 | First complete research benchmark + original CodeCoach Arena |
 | V4 | Validated-label benchmark, frozen analyzer, six-detector comparison + CodeCoach Arena V4 student lab |
+| V5 | Clang compiler-grade agent, external-data pilot, isolation checks, live-provider CLI (additive; V4 preserved as baseline) |

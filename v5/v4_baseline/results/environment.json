@@ -1,0 +1,24 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "mock_calls": 90,
+  "mock_validated": 90,
+  "live_calls": 0,
+  "concatenation_checks": 216,
+  "concatenation_failures": 4,
+  "source_hashes": {
+    "analyzer.py": "aca41c39494f4bde608f7f0db05693ff1f3e677425c346d37bf2db4b5524d5ed",
+    "benchmark.py": "95d57716ca3a23058844eae6584a0f4841d3580f81d60cacf4826600968a5551",
+    "catalog.py": "9d5bef144d2541077d2d6fdee2fbe63265042329262085d8262d2b01ae2a9316",
+    "evaluation.py": "151ad111b405a7da5986bbd55928dda036ecb00eb70e842146d4516cd872ae71",
+    "feedback.py": "77aa8ce73530c03a4ea9894d1eeebfe2f1264885d0a0bffa7c70adbaec9162f1",
+    "label_validation.py": "49d5a757c3cb281fe73e218b54edbd011dcafca2589013507aca79e8d1537c16",
+    "legacy_assistant.py": "4a16a28e7c2027c5b82821b9bbb945f02149df675fc23fe8ba6acfd9b6a77791",
+    "oversight.py": "8c5fee38089324eb2717f62e463fb2a7184b4ed3014167a6e62d4077b18df2a4",
+    "run_all.py": "04019d5b1b4aa635775dbbc2ddcf1bea2b77e48ce43758297b975e1cb9cc24ae",
+    "test_v4.py": "946d839efd681b36fe7ae0bb9d5cb0ead40dbb737a6e5cf96f0f1c798cb4b7b2"
+  },
+  "scheduled_witness_cases": 46800,
+  "executed_witness_cases": 37440
+}

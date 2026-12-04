@@ -1,0 +1,4 @@
+notebook>=7
+nbclient>=0.10
+nbformat>=5.10
+matplotlib>=3.8

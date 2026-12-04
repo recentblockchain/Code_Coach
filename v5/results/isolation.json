@@ -1,0 +1,41 @@
+{
+  "checks": {
+    "namespace_changed": true,
+    "network_connect_failed": true,
+    "cpu_limit": true,
+    "memory_limit": true,
+    "cpu_kill": true,
+    "memory_allocation_blocked": false,
+    "wall_timeout": true
+  },
+  "probe": {
+    "net": "net:[4026532217]",
+    "cpu": [
+      2,
+      2
+    ],
+    "as": [
+      536870912,
+      536870912
+    ],
+    "connect": 101
+  },
+  "cpu": {
+    "returncode": -9,
+    "timed_out": false,
+    "stdout": "",
+    "stderr": ""
+  },
+  "memory": {
+    "returncode": -9,
+    "timed_out": false,
+    "stdout": "",
+    "stderr": ""
+  },
+  "wall": {
+    "returncode": -9,
+    "timed_out": true,
+    "stdout": "",
+    "stderr": ""
+  }
+}

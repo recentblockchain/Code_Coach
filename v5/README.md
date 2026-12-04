@@ -1,0 +1,34 @@
+# TLT Multi-Agent Learning Assistant V5
+
+This is an additive, reproducible V5 extension, not a replacement or rerun of the complete 300-program V4 benchmark. The original V4 code and recorded results are retained in `v4_baseline/`. No GitHub changes were made. V5 introduces a Clang compiler-grade AST and path-sensitive diagnostic agent for curated fixtures, a source-only external-data pilot, namespace and resource-limit checks, Unicode code-point and stateful object tests, and an executable opt-in provider CLI. Untrusted submissions never enter the compiler/execution path. The original V4 lexical/AST rules still apply to arbitrary source review. No production sandbox is certified.
+
+## Start
+Linux with Python 3, Clang/Clang++ 17 or compatible, `unshare` and `prlimit`. User/network namespace support is required. Use an environment dedicated to trusted research fixtures. Install `jupyter` and `nbformat` for the notebook. From this directory:
+
+```
+python rebuild.py
+python -m unittest -v test_v5
+jupyter notebook TLT_Research_V5.ipynb
+```
+
+The notebook reads actual records by default. Its REBUILD switch regenerates V5 experiments; V4 records are preserved. The separate V4 suite can be rerun from `v4_baseline/` with `python -m unittest -v test_v4`. The V4 full experiment is not automatically rerun. `sandbox_oci.sh` is an untested stricter rootless Podman recipe for a reviewed local image and curated fixture directory; no fallback. Do not use it to run arbitrary submissions without independent security review. The local runner has network isolation and resource limits but shares host filesystem visibility and lacks cgroup process-tree isolation, a dedicated filesystem root and verified seccomp policy. The memory stress probe was killed instead of returning a caught MemoryError; the address-space limit was observed, not a clean allocation-blocking test. This is partial OS isolation, not proof of sandbox security.
+
+## Actual V5 results
+
+- 12 curated C++ programs parsed and analyzed by Clang 17: 6 intentionally defective cases flagged, 6 controls unflagged. This is a hand-selected capability test, not representative accuracy. No full C++ semantic verifier or arbitrary-submission Clang execution is claimed. AST output is bounded; large translation units can fail parsing/serialization. Clang diagnostics are not guarantees of correctness.
+- 18 externally authored graded Python snippets across 10 autograder test identifiers: 12 passed and 6 failed, zero flags. This is a convenience pilot using the frozen V4 source-only analyzer, not an independent large-scale benchmark. The source dataset test verdict is not a formal semantic defect label. Code was never executed or sent to a provider. No author identifiers were carried into the pilot. Samples are transcribed from the CSV source windows; exact code hashes are logged. Multiple snippets are from the same student/task; no independent-observation statistics or population estimates are asserted.
+- 20 Unicode strings, three code-point predicates per string (length, literal lowercase 'a' count, palindrome), all matching Python oracles against C++ UTF-8 decoding. Not grapheme-cluster or normalization-aware, malformed UTF-8 is untested. `codecvt` is a C++17 legacy facility and should be replaced with a maintained Unicode library for newer language standards.
+- Object-lifecycle smoke tests: independent instances, repeated mutation, deep/value copy, reset and C++ move construction; both languages matched expected snapshots. No comprehensive object-lifecycle verification (inheritance, polymorphism, destruction ordering and exception-safety are future extensions).
+- Six of seven isolation checks passed. No network, CPU termination, address-space-limit configuration, and wall time were verified for this environment. Memory stress response was inconclusive.
+- 36 schema-valid mocked provider responses, 0 live requests. Model performance and actual live API compatibility are unverified. `live_experiment.py` uses the existing V4 adapter and explicit model IDs/keys; no external code from the pilot is sent. `python live_experiment.py --help` shows options. Actual credentials were absent at validation time. For live use set provider keys in your own shell and pass `--live` and each provider's current model identifier; charges can apply. The existing API implementation requires compatibility verification against selected current model versions. No credentials are stored.
+- 8 V5 regression tests and 26 preserved V4 regression tests passed. These validate selected assertions, not general security or learning performance.
+
+## External data sources and attribution
+
+Pilot source: **ProgFeed Dataset — LLM-generated Feedback in Introductory Programming**, UMass ML4ED, public repository https://github.com/umass-ml4ed/progFeed-dataset-public, `all_submissions_consolidated.csv`, Git blob `daee97263707d449b9f9df63691372efba048b60`, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source windows: 1–25, 5000–5180, 20000–20180, 40000–40180. The repository states that the data are de-identified and limited to consenters. `make_external.py` reproduces a manually selected, transcribed subset; local pilot IDs replace source participant identifiers. Verdict mapping: passed -> accepted, failed -> wrong_answer, referring only to the named graded test. `external.py` accepts normalized JSONL records (`dataset`, `task_id`, `submission_id`, `language`, `source`, `verdict`) and never compiles or executes them. The full CSV download failed in the runtime; the pilot windows were retrieved read-only via GitHub. Do not extrapolate from the pilot. Dataset dictionary: https://github.com/umass-ml4ed/progFeed-dataset-public/blob/main/DATA_DICTIONARY.md.
+
+External replication sources identified, not downloaded/evaluated: FalconCode (Python, access by request, https://doi.org/10.1145/3545945.3569822); CodeStream (C/C++/Java classroom attempts, https://doi.org/10.1016/j.dib.2026.112843); Project CodeNet (public online-judge submissions, https://github.com/IBM/Project_CodeNet). Verify dataset permissions and sampling before import. Clang checker documentation: https://clang.llvm.org/docs/analyzer/checkers.html. Zenodo instructions: https://help.zenodo.org/docs/deposit/.
+
+## Research readiness
+
+`research_protocol.md` provides external validation, live LLM, instructor assessment and student-study plans. `instructor_ratings.csv` and `student_outcomes.csv` are empty data-collection schemas, not synthetic participant observations. `archival_release.md` provides release metadata and DOI steps. No independent instructors or students participated in V5; no DOI was reserved/registered. The proposed OCI recipe has not been run. The full external classroom benchmark, live evaluations, independent human assessments, and archival publication are outstanding.

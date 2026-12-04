@@ -1,0 +1,371 @@
+[
+  {
+    "id": "null",
+    "truth": true,
+    "source": "int f(){int *p=nullptr;return *p;}",
+    "status": "analyzed",
+    "ast_nodes": 24,
+    "node_kinds": {
+      "TranslationUnitDecl": 1,
+      "FunctionDecl": 1,
+      "CompoundStmt": 1,
+      "ReturnStmt": 1,
+      "ImplicitCastExpr": 3,
+      "UnaryOperator": 1,
+      "DeclRefExpr": 1,
+      "DeclStmt": 1,
+      "VarDecl": 1,
+      "CXXNullPtrLiteralExpr": 1,
+      "TypedefDecl": 5,
+      "ConstantArrayType": 1,
+      "RecordType": 2,
+      "PointerType": 1,
+      "BuiltinType": 3
+    },
+    "diagnostics": [
+      {
+        "line": 1,
+        "message": "Dereference of null pointer (loaded from variable 'p')",
+        "checker": "core.NullDereference"
+      }
+    ],
+    "detail": "fixture.cpp:1:31: warning: Dereference of null pointer (loaded from variable 'p') [core.NullDereference]\n    1 | int f(){int *p=nullptr;return *p;}\n      |                               ^~\nfixture.cpp:1:9: note: 'p' initialized to a null pointer value\n    1 | int f(){int *p=nullptr;return *p;}\n      |         ^~~~~~\nfixture.cpp:1:31: note: Dereference of null pointer (loaded from variable 'p')\n    1 | int f(){int *p=nullptr;return *p;}\n      |                               ^~\n1 warning generated.\n"
+  },
+  {
+    "id": "null_guard",
+    "truth": false,
+    "source": "int f(int *p){if(!p)return 0;return *p;}",
+    "status": "analyzed",
+    "ast_nodes": 28,
+    "node_kinds": {
+      "TranslationUnitDecl": 1,
+      "FunctionDecl": 1,
+      "CompoundStmt": 1,
+      "ReturnStmt": 2,
+      "ImplicitCastExpr": 4,
+      "UnaryOperator": 2,
+      "DeclRefExpr": 2,
+      "IfStmt": 1,
+      "IntegerLiteral": 1,
+      "ParmVarDecl": 1,
+      "TypedefDecl": 5,
+      "ConstantArrayType": 1,
+      "RecordType": 2,
+      "PointerType": 1,
+      "BuiltinType": 3
+    },
+    "diagnostics": [],
+    "detail": ""
+  },
+  {
+    "id": "divide",
+    "truth": true,
+    "source": "int f(){int x=0;return 9/x;}",
+    "status": "analyzed",
+    "ast_nodes": 23,
+    "node_kinds": {
+      "TranslationUnitDecl": 1,
+      "FunctionDecl": 1,
+      "CompoundStmt": 1,
+      "ReturnStmt": 1,
+      "BinaryOperator": 1,
+      "ImplicitCastExpr": 1,
+      "DeclRefExpr": 1,
+      "IntegerLiteral": 2,
+      "DeclStmt": 1,
+      "VarDecl": 1,
+      "TypedefDecl": 5,
+      "ConstantArrayType": 1,
+      "RecordType": 2,
+      "PointerType": 1,
+      "BuiltinType": 3
+    },
+    "diagnostics": [
+      {
+        "line": 1,
+        "message": "Division by zero",
+        "checker": "core.DivideZero"
+      }
+    ],
+    "detail": "fixture.cpp:1:25: warning: Division by zero [core.DivideZero]\n    1 | int f(){int x=0;return 9/x;}\n      |                        ~^~\nfixture.cpp:1:9: note: 'x' initialized to 0\n    1 | int f(){int x=0;return 9/x;}\n      |         ^~~~~\nfixture.cpp:1:25: note: Division by zero\n    1 | int f(){int x=0;return 9/x;}\n      |                        ~^~\n1 warning generated.\n"
+  },
+  {
+    "id": "divide_guard",
+    "truth": false,
+    "source": "int f(int x){if(x==0)return 0;return 9/x;}",
+    "status": "analyzed",
+    "ast_nodes": 28,
+    "node_kinds": {
+      "TranslationUnitDecl": 1,
+      "FunctionDecl": 1,
+      "CompoundStmt": 1,
+      "ReturnStmt": 2,
+      "BinaryOperator": 2,
+      "ImplicitCastExpr": 2,
+      "DeclRefExpr": 2,
+      "IntegerLiteral": 3,
+      "IfStmt": 1,
+      "ParmVarDecl": 1,
+      "TypedefDecl": 5,
+      "ConstantArrayType": 1,
+      "RecordType": 2,
+      "PointerType": 1,
+      "BuiltinType": 3
+    },
+    "diagnostics": [],
+    "detail": ""
+  },
+  {
+    "id": "uninitialized",
+    "truth": true,
+    "source": "int f(){int x;return x;}",
+    "status": "analyzed",
+    "ast_nodes": 20,
+    "node_kinds": {
+      "TranslationUnitDecl": 1,
+      "FunctionDecl": 1,
+      "CompoundStmt": 1,
+      "ReturnStmt": 1,
+      "ImplicitCastExpr": 1,
+      "DeclRefExpr": 1,
+      "DeclStmt": 1,
+      "VarDecl": 1,
+      "TypedefDecl": 5,
+      "ConstantArrayType": 1,
+      "RecordType": 2,
+      "PointerType": 1,
+      "BuiltinType": 3
+    },
+    "diagnostics": [
+      {
+        "line": 1,
+        "message": "Undefined or garbage value returned to caller",
+        "checker": "core.uninitialized.UndefReturn"
+      }
+    ],
+    "detail": "fixture.cpp:1:15: warning: Undefined or garbage value returned to caller [core.uninitialized.UndefReturn]\n    1 | int f(){int x;return x;}\n      |               ^      ~\nfixture.cpp:1:9: note: 'x' declared without an initial value\n    1 | int f(){int x;return x;}\n      |         ^~~~~\nfixture.cpp:1:15: note: Undefined or garbage value returned to caller\n    1 | int f(){int x;return x;}\n      |               ^      ~\n1 warning generated.\n"
+  },
+  {
+    "id": "initialized",
+    "truth": false,
+    "source": "int f(){int x=7;return x;}",
+    "status": "analyzed",
+    "ast_nodes": 21,
+    "node_kinds": {
+      "TranslationUnitDecl": 1,
+      "FunctionDecl": 1,
+      "CompoundStmt": 1,
+      "ReturnStmt": 1,
+      "ImplicitCastExpr": 1,
+      "DeclRefExpr": 1,
+      "DeclStmt": 1,
+      "VarDecl": 1,
+      "IntegerLiteral": 1,
+      "TypedefDecl": 5,
+      "ConstantArrayType": 1,
+      "RecordType": 2,
+      "PointerType": 1,
+      "BuiltinType": 3
+    },
+    "diagnostics": [],
+    "detail": ""
+  },
+  {
+    "id": "use_after_free",
+    "truth": true,
+    "source": "int f(){int *p=new int(7);delete p;return *p;}",
+    "status": "analyzed",
+    "ast_nodes": 84,
+    "node_kinds": {
+      "TranslationUnitDecl": 1,
+      "FunctionDecl": 13,
+      "VisibilityAttr": 12,
+      "ParmVarDecl": 22,
+      "AllocAlignAttr": 2,
+      "AllocSizeAttr": 4,
+      "ReturnsNonNullAttr": 4,
+      "NamespaceDecl": 1,
+      "CompoundStmt": 1,
+      "ReturnStmt": 1,
+      "ImplicitCastExpr": 3,
+      "UnaryOperator": 1,
+      "DeclRefExpr": 2,
+      "CXXDeleteExpr": 1,
+      "DeclStmt": 1,
+      "VarDecl": 1,
+      "CXXNewExpr": 1,
+      "IntegerLiteral": 1,
+      "TypedefDecl": 5,
+      "ConstantArrayType": 1,
+      "RecordType": 2,
+      "PointerType": 1,
+      "BuiltinType": 3
+    },
+    "diagnostics": [
+      {
+        "line": 1,
+        "message": "Use of memory after it is freed",
+        "checker": "cplusplus.NewDelete"
+      }
+    ],
+    "detail": "fixture.cpp:1:43: warning: Use of memory after it is freed [cplusplus.NewDelete]\n    1 | int f(){int *p=new int(7);delete p;return *p;}\n      |                                           ^~\nfixture.cpp:1:16: note: Memory is allocated\n    1 | int f(){int *p=new int(7);delete p;return *p;}\n      |                ^~~~~~~~~~\nfixture.cpp:1:27: note: Memory is released\n    1 | int f(){int *p=new int(7);delete p;return *p;}\n      |                           ^~~~~~~~\nfixture.cpp:1:43: note: Use of memory after it is freed\n    1 | int f(){int *p=new int(7);delete p;return *p;}\n      |                                           ^~\n1 warning generated.\n"
+  },
+  {
+    "id": "valid_delete",
+    "truth": false,
+    "source": "int f(){int *p=new int(7);int x=*p;delete p;return x;}",
+    "status": "analyzed",
+    "ast_nodes": 88,
+    "node_kinds": {
+      "TranslationUnitDecl": 1,
+      "FunctionDecl": 13,
+      "VisibilityAttr": 12,
+      "ParmVarDecl": 22,
+      "AllocAlignAttr": 2,
+      "AllocSizeAttr": 4,
+      "ReturnsNonNullAttr": 4,
+      "NamespaceDecl": 1,
+      "CompoundStmt": 1,
+      "ReturnStmt": 1,
+      "ImplicitCastExpr": 4,
+      "DeclRefExpr": 3,
+      "CXXDeleteExpr": 1,
+      "DeclStmt": 2,
+      "VarDecl": 2,
+      "UnaryOperator": 1,
+      "CXXNewExpr": 1,
+      "IntegerLiteral": 1,
+      "TypedefDecl": 5,
+      "ConstantArrayType": 1,
+      "RecordType": 2,
+      "PointerType": 1,
+      "BuiltinType": 3
+    },
+    "diagnostics": [],
+    "detail": ""
+  },
+  {
+    "id": "alias_null",
+    "truth": true,
+    "source": "int f(){int *p=nullptr;int *q=p;return *q;}",
+    "status": "analyzed",
+    "ast_nodes": 28,
+    "node_kinds": {
+      "TranslationUnitDecl": 1,
+      "FunctionDecl": 1,
+      "CompoundStmt": 1,
+      "ReturnStmt": 1,
+      "ImplicitCastExpr": 4,
+      "UnaryOperator": 1,
+      "DeclRefExpr": 2,
+      "DeclStmt": 2,
+      "VarDecl": 2,
+      "CXXNullPtrLiteralExpr": 1,
+      "TypedefDecl": 5,
+      "ConstantArrayType": 1,
+      "RecordType": 2,
+      "PointerType": 1,
+      "BuiltinType": 3
+    },
+    "diagnostics": [
+      {
+        "line": 1,
+        "message": "Dereference of null pointer (loaded from variable 'q')",
+        "checker": "core.NullDereference"
+      }
+    ],
+    "detail": "fixture.cpp:1:40: warning: Dereference of null pointer (loaded from variable 'q') [core.NullDereference]\n    1 | int f(){int *p=nullptr;int *q=p;return *q;}\n      |                                        ^~\nfixture.cpp:1:9: note: 'p' initialized to a null pointer value\n    1 | int f(){int *p=nullptr;int *q=p;return *q;}\n      |         ^~~~~~\nfixture.cpp:1:24: note: 'q' initialized to a null pointer value\n    1 | int f(){int *p=nullptr;int *q=p;return *q;}\n      |                        ^~~~~~\nfixture.cpp:1:40: note: Dereference of null pointer (loaded from variable 'q')\n    1 | int f(){int *p=nullptr;int *q=p;return *q;}\n      |                                        ^~\n1 warning generated.\n"
+  },
+  {
+    "id": "alias_guard",
+    "truth": false,
+    "source": "int f(int *p){int *q=p;return q?*q:0;}",
+    "status": "analyzed",
+    "ast_nodes": 30,
+    "node_kinds": {
+      "TranslationUnitDecl": 1,
+      "FunctionDecl": 1,
+      "CompoundStmt": 1,
+      "ReturnStmt": 1,
+      "ConditionalOperator": 1,
+      "IntegerLiteral": 1,
+      "ImplicitCastExpr": 5,
+      "UnaryOperator": 1,
+      "DeclRefExpr": 3,
+      "DeclStmt": 1,
+      "VarDecl": 1,
+      "ParmVarDecl": 1,
+      "TypedefDecl": 5,
+      "ConstantArrayType": 1,
+      "RecordType": 2,
+      "PointerType": 1,
+      "BuiltinType": 3
+    },
+    "diagnostics": [],
+    "detail": ""
+  },
+  {
+    "id": "double_delete",
+    "truth": true,
+    "source": "void f(){int *p=new int(7);delete p;delete p;}",
+    "status": "analyzed",
+    "ast_nodes": 82,
+    "node_kinds": {
+      "TranslationUnitDecl": 1,
+      "FunctionDecl": 13,
+      "VisibilityAttr": 12,
+      "ParmVarDecl": 22,
+      "AllocAlignAttr": 2,
+      "AllocSizeAttr": 4,
+      "ReturnsNonNullAttr": 4,
+      "NamespaceDecl": 1,
+      "CompoundStmt": 1,
+      "CXXDeleteExpr": 2,
+      "ImplicitCastExpr": 2,
+      "DeclRefExpr": 2,
+      "DeclStmt": 1,
+      "VarDecl": 1,
+      "CXXNewExpr": 1,
+      "IntegerLiteral": 1,
+      "TypedefDecl": 5,
+      "ConstantArrayType": 1,
+      "RecordType": 2,
+      "PointerType": 1,
+      "BuiltinType": 3
+    },
+    "diagnostics": [
+      {
+        "line": 1,
+        "message": "Attempt to free released memory",
+        "checker": "cplusplus.NewDelete"
+      }
+    ],
+    "detail": "fixture.cpp:1:37: warning: Attempt to free released memory [cplusplus.NewDelete]\n    1 | void f(){int *p=new int(7);delete p;delete p;}\n      |                                     ^~~~~~~~\nfixture.cpp:1:17: note: Memory is allocated\n    1 | void f(){int *p=new int(7);delete p;delete p;}\n      |                 ^~~~~~~~~~\nfixture.cpp:1:28: note: Memory is released\n    1 | void f(){int *p=new int(7);delete p;delete p;}\n      |                            ^~~~~~~~\nfixture.cpp:1:37: note: Attempt to free released memory\n    1 | void f(){int *p=new int(7);delete p;delete p;}\n      |                                     ^~~~~~~~\n1 warning generated.\n"
+  },
+  {
+    "id": "stack_value",
+    "truth": false,
+    "source": "int f(){int x=5;int *p=&x;return *p;}",
+    "status": "analyzed",
+    "ast_nodes": 27,
+    "node_kinds": {
+      "TranslationUnitDecl": 1,
+      "FunctionDecl": 1,
+      "CompoundStmt": 1,
+      "ReturnStmt": 1,
+      "ImplicitCastExpr": 2,
+      "UnaryOperator": 2,
+      "DeclRefExpr": 2,
+      "DeclStmt": 2,
+      "VarDecl": 2,
+      "IntegerLiteral": 1,
+      "TypedefDecl": 5,
+      "ConstantArrayType": 1,
+      "RecordType": 2,
+      "PointerType": 1,
+      "BuiltinType": 3
+    },
+    "diagnostics": [],
+    "detail": ""
+  }
+]

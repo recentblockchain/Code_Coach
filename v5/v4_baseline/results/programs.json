@@ -1,0 +1,6902 @@
+[
+  {
+    "id": 0,
+    "task": "robot_sum",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "8a3b349c2691d0242f6e6b054740595648b56908a9488ef4d22d421104e8ae2a",
+    "contract": "sum all elements; empty 0",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 1,
+    "task": "robot_sum",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "3f21996d7f2f3f80e7ae04a15c4f23aaccfe3622a68d0a6a370888b42f937447",
+    "contract": "sum all elements; empty 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 1,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -4,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 2,
+    "task": "robot_sum",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "a471e42ce0d7097050c932978a5e5f849d305e663ae8d8f785200676ff349819",
+    "contract": "sum all elements; empty 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 2,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -4,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 3,
+    "task": "robot_sum",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "7f3a5c4992a2080256ab29721b4ce139492a718b0891d7f61b9f3929f301947f",
+    "contract": "sum all elements; empty 0",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 4,
+    "task": "robot_sum",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "4f7077f5f559b43cd0193ea77f1fe16a68bb8aee458f93abe49e1f5c65dca8d9",
+    "contract": "sum all elements; empty 0",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 5,
+    "task": "robot_sum",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "5b2435b908f3ff768d39f05da5584e96dde1688294e51976ebb00c163f527a60",
+    "contract": "sum all elements; empty 0",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 6,
+    "task": "robot_sum",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "bd9ca41dbcda2569216965050dded8fd19c8defd282cf9d9619f94f28cce741a",
+    "contract": "sum all elements; empty 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 6,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -4,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 7,
+    "task": "robot_sum",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "6665e9d65f90408310b6b462d11f2e965aea2ca7324e59f1f8b6c84863ae92f4",
+    "contract": "sum all elements; empty 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 7,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -4,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 8,
+    "task": "robot_sum",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "a53904c26bae9b9168e7b2c00609be327a40e0e5df98e181171ab07d7870593c",
+    "contract": "sum all elements; empty 0",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 9,
+    "task": "robot_sum",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "d64880b4217ec3bdd0a6401e0767a5fb3ff58f98af09d32ecddffe56f1f37730",
+    "contract": "sum all elements; empty 0",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:133: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){std::function<ll(int)> rec=[&](int n)->ll {if(n==0)return 0;return a.at(n-1)+rec(n-1);}; return rec(a.size());return (;}\n      |                                                                                                                                     ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:133: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){std::function<ll(int)> rec=[&](int n)->ll {if(n==0)return 0;return a.at(n-1)+rec(n-1);}; return rec(a.size());return (;}\n      |                                                                                                                                    ~^\n      |                                                                                                                                     )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 10,
+    "task": "product",
+    "language": "Python",
+    "kind": "reference",
+    "split": "validation",
+    "sha256": "8f243071dd91d274cb3f6bbb647f9e1dc604b659c4e624b39b632daf3200c90c",
+    "contract": "product; empty 1",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 11,
+    "task": "product",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "validation",
+    "sha256": "6a7d2d273a1a2d2a948320222ff83581654ee861c9ec8a1fde28f4d0e4a605da",
+    "contract": "product; empty 1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 11,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 4,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 12,
+    "task": "product",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "validation",
+    "sha256": "1b506458e944ea35bc4ad0b065b274523b79674d23fcffc189a44ddd4b78bfe1",
+    "contract": "product; empty 1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 12,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 4,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 13,
+    "task": "product",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "validation",
+    "sha256": "d7ec3e4ef36cd36fa2bb5d2c4c118d0c4071006448a6b9ecf617b9ce4cde733c",
+    "contract": "product; empty 1",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 14,
+    "task": "product",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "validation",
+    "sha256": "e3d3baf3192006a0e459c1920e6abc15e9be13c2e8131f43f2312ce031105186",
+    "contract": "product; empty 1",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 15,
+    "task": "product",
+    "language": "C++",
+    "kind": "reference",
+    "split": "validation",
+    "sha256": "6d92111055e7adfafdc8197c0eba56795bba13a3cd4a2f2414f4655d202f28d4",
+    "contract": "product; empty 1",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 16,
+    "task": "product",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "validation",
+    "sha256": "dd359d9598422fd5e73b731bd1d2acd5c1879f714dfc5b5c5de13ab75d3e1b0d",
+    "contract": "product; empty 1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 16,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 4,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 17,
+    "task": "product",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "validation",
+    "sha256": "a3b78d38177c67380dd0c3fea71fab33bcf11ec561c48367ead0ea08c2c4a645",
+    "contract": "product; empty 1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 17,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 4,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 18,
+    "task": "product",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "validation",
+    "sha256": "0bd588be90710ca07414c72ddf86845d376c91dc131a748ae23d644a1d06ba54",
+    "contract": "product; empty 1",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 19,
+    "task": "product",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "validation",
+    "sha256": "b9c201b7cdfe4cc5aa6ad751b23ac3cd27d7a18d3b3801f9bf01a600b275bdef",
+    "contract": "product; empty 1",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:131: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){std::function<ll(int)> rec=[&](int n)->ll{if(n==0)return 1;return a.at(n-1)*rec(n-1);};return rec(a.size());return (;}\n      |                                                                                                                                   ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:131: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){std::function<ll(int)> rec=[&](int n)->ll{if(n==0)return 1;return a.at(n-1)*rec(n-1);};return rec(a.size());return (;}\n      |                                                                                                                                  ~^\n      |                                                                                                                                   )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 20,
+    "task": "positive_count",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "d38fc2792de61a9e9a0d1f8d97ef20c530f250439b508d8a62bd1d10f5cc88b8",
+    "contract": "count positive",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 21,
+    "task": "positive_count",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "9eb2099f6babe1a0273403e37130d014e102d3fdba17e642c57ebeffacb7a3a6",
+    "contract": "count positive",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 21,
+      "input": [
+        -2,
+        0
+      ],
+      "expected": 0,
+      "actual": 1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 22,
+    "task": "positive_count",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "11650189420e0895bf91ef81723555633649339b02312c519b027b58b8763543",
+    "contract": "count positive",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 22,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 23,
+    "task": "positive_count",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "e3da1f55eaa1c8c3292e8c5a3c8bbac8622323f3d5d50038722c7304cc73f515",
+    "contract": "count positive",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 24,
+    "task": "positive_count",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "3be678772b4449fd1b70762b178c40886572d39cc9c340c4bc9f65d0bbc2cd93",
+    "contract": "count positive",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 25,
+    "task": "positive_count",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "fa62999bf78dbbbc5644b2ef43da9dd2dd817a998af366e26209feb24946da59",
+    "contract": "count positive",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 26,
+    "task": "positive_count",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "91b90f960c02a5622786684a1082dcf1be4d92ffd22b9905774e09140984d5f8",
+    "contract": "count positive",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 26,
+      "input": [
+        -2,
+        0
+      ],
+      "expected": 0,
+      "actual": 1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 27,
+    "task": "positive_count",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "b5d52f26e6a9728ee2d0d263c272b209af1a6fd3a03f0e2eb4f6ce8ed96add25",
+    "contract": "count positive",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 27,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 28,
+    "task": "positive_count",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "a0b5b0466f875eb75f46c67ba42cef1a45b0150d0cd2f033a4e74761f9da93a7",
+    "contract": "count positive",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 29,
+    "task": "positive_count",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "8245b5e4c16a2545b03fa2c4307c83f6666602c2741d71987f5bef3a1940a748",
+    "contract": "count positive",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:61: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x>0)++s;return s;return (;}\n      |                                                             ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:61: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x>0)++s;return s;return (;}\n      |                                                            ~^\n      |                                                             )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 30,
+    "task": "even_count",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "5b2f390254db854800c24d3acbc3d02cdfe1094c6dac153ef876d6ada46bc817",
+    "contract": "count even",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 31,
+    "task": "even_count",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "f8408cf97a83d9b99ff9c7aacf7f7e1724f2597fe6ddb95c57d8083775f354da",
+    "contract": "count even",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 31,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 2,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 32,
+    "task": "even_count",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "4cd327f38f68be9b88228a2718d092b1bae6d9dc3d39bc9d56bc16ccefed7072",
+    "contract": "count even",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 32,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 33,
+    "task": "even_count",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "034c9dec8a1f1c4c8742021b2769db50fd5d88baeb85026dc51dfbae3ff2ff3b",
+    "contract": "count even",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 34,
+    "task": "even_count",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "945eba961749ea9f77f050c1f05c907f32892f4dfd26f3a1eee7f35e01bf0bd0",
+    "contract": "count even",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 35,
+    "task": "even_count",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "2621a872d698db25af57e995227d6ebc4fbc87e4b6726dfc417df64a9c73de9c",
+    "contract": "count even",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 36,
+    "task": "even_count",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "891d7db6cae37464f58a116eb7ff5db7758cbc8d6e20114369e3cd672360eb08",
+    "contract": "count even",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 36,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 2,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 37,
+    "task": "even_count",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "dcb912cc2a39dabc9a5ef77d14033f6302cef4c8c23f5ee4904c1ac9b80fb64b",
+    "contract": "count even",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 37,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 38,
+    "task": "even_count",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "985effa5bc522ad927b1fa3989b1bf5253a2b6793e5ed914d9653d80a9987d5d",
+    "contract": "count even",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 39,
+    "task": "even_count",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "d76ff620b2160a3efbd41bde1e9f0c46d80ad806f197984796d2f4014b8155ea",
+    "contract": "count even",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:64: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x%2==0)++s;return s;return (;}\n      |                                                                ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:64: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x%2==0)++s;return s;return (;}\n      |                                                               ~^\n      |                                                                )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 40,
+    "task": "absolute_sum",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "1e8461564c7cbd99a5684d182860befd3013d760a655fa38fecb0e8f3f1255ef",
+    "contract": "sum absolute values",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 41,
+    "task": "absolute_sum",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "a769f63d4142ccba68b5415bb126d0f3579704a59b5b2e27873547948f446c58",
+    "contract": "sum absolute values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 41,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 4,
+      "actual": -4,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 42,
+    "task": "absolute_sum",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "f60e01a21014e872c467474408c7fbdd23d7f4267d914cde0a67a4209661def3",
+    "contract": "sum absolute values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 42,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 4,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 43,
+    "task": "absolute_sum",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "d07fb279c812bf1e4f82e340a1bc00636ad8402c7747069be2e8ceea96eca64f",
+    "contract": "sum absolute values",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 44,
+    "task": "absolute_sum",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "b2d1b1f47b27aa573602dd9ce6ed613fc1b43f8e18653a22e3fdd8b5bda89bf9",
+    "contract": "sum absolute values",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        5
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 5)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 45,
+    "task": "absolute_sum",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "fbc752fd13108783ff6095ff4a31d26665f031f0a12aecbba67bbe02a8191835",
+    "contract": "sum absolute values",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 46,
+    "task": "absolute_sum",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "d5bcd0614990bc19112bcae32026e3edd399d546ae9563856126f85ba5dfbb73",
+    "contract": "sum absolute values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 46,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 4,
+      "actual": -4,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 47,
+    "task": "absolute_sum",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "bd87f5fc3f9ebbd606e46ee16175702be1511335dab75efae275dd931717bb2c",
+    "contract": "sum absolute values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 47,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 4,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 48,
+    "task": "absolute_sum",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "1df899bb7bc4c10063564b7207e4d8c9e83579d2b46b34cd51c4fc2674a0820b",
+    "contract": "sum absolute values",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 49,
+    "task": "absolute_sum",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "6ba9cfa81c268360351af6c52464c721f4a8c0e1a5bb91d1db4b436212871bb8",
+    "contract": "sum absolute values",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:65: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)s+=std::abs(x);return s;return (;}\n      |                                                                 ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:65: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)s+=std::abs(x);return s;return (;}\n      |                                                                ~^\n      |                                                                 )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 50,
+    "task": "square_sum",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "f2c88cb213465afafdc7c5665a07cf865b807b75639b4788db64d121e9960c85",
+    "contract": "sum squares",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 51,
+    "task": "square_sum",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "43ee783cc664529effd88096d7cbaebfc5c8a82dc39cf4cc7979844f1c28c609",
+    "contract": "sum squares",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 51,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 8,
+      "actual": -16,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 52,
+    "task": "square_sum",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "3170f7e462833446a360762c1d5ac9ef0a84a262b069b3676b9eef96186b312c",
+    "contract": "sum squares",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 52,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 8,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 53,
+    "task": "square_sum",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "f2b8fbbcb2ff6c2d3e2bcd91686969446edbf684efeecd8e0cdaed5c3891d72c",
+    "contract": "sum squares",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 54,
+    "task": "square_sum",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "af5ea066c8423782b50c9255260847b107ad9b4f3bbda4adb4e6d3f87aef1e62",
+    "contract": "sum squares",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        5
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 5)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 55,
+    "task": "square_sum",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "f88fb0381cf1e34a9a737c344bcc0d068c6cb419bc975c963841522985e12885",
+    "contract": "sum squares",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 56,
+    "task": "square_sum",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "77c75f155924a6852394bb28b3b26a2b986ab23e9da100afc34b7f2bcda46fa1",
+    "contract": "sum squares",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 56,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 8,
+      "actual": -16,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 57,
+    "task": "square_sum",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "d0a1760b003b3c4588f8d81d31585537bbd7e8533f609cfc398734586aaa3379",
+    "contract": "sum squares",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 57,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 8,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 58,
+    "task": "square_sum",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "5ddbc7857830726d0307f0864a171e44122bae94cc6359d20832192aa55660f4",
+    "contract": "sum squares",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 59,
+    "task": "square_sum",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "83773fb211290446a495b5bba20fccca9b2943d2ed8b64b522668662027406b6",
+    "contract": "sum squares",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:57: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)s+=x*x;return s;return (;}\n      |                                                         ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:57: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)s+=x*x;return s;return (;}\n      |                                                        ~^\n      |                                                         )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 60,
+    "task": "first_zero",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "616fa5aa9f932d354ef598b9ad4109ae5f6ad3bed8454a05377e6a2f4f2bd8d6",
+    "contract": "first zero index or -1",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 61,
+    "task": "first_zero",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "b9ed292147c5c4ff494563e2984f2310076f7b9366791de19b5211385fc46e3e",
+    "contract": "first zero index or -1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 61,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -1,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 62,
+    "task": "first_zero",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "538afa0677d2bd2a4daa482c1243bdc1ba46da2612d1fecf0ddd7f535c3c400f",
+    "contract": "first zero index or -1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 62,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -1,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 63,
+    "task": "first_zero",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "96fdd5a9e4e1cf9f4cffbcbaaa9cf3829e2451eee6f639e1f2e04a09d01aeccf",
+    "contract": "first zero index or -1",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 64,
+    "task": "first_zero",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "fd82c8c7376bf03c76688bba954f1400999a34548b29c9f535161216cff703dc",
+    "contract": "first zero index or -1",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        5
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 5)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 65,
+    "task": "first_zero",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "af93b77ea731e314abf956cd68ad074dcf7eecf9140241fa44894e6c465ae126",
+    "contract": "first zero index or -1",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 66,
+    "task": "first_zero",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "fc71a541160cae982fb74a624520b1cf953d0a8b3b526d4780b821a5d54e7b4e",
+    "contract": "first zero index or -1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 66,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -1,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 67,
+    "task": "first_zero",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "042427d714ce08cda32f53eeb54f4857d70cfe93b0b571bb9f2025310ffc5d4d",
+    "contract": "first zero index or -1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 67,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -1,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 68,
+    "task": "first_zero",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "320a0ec496e294c3d2803beb08292a0b9046dc063b24022f3124cdd7d55dfaf5",
+    "contract": "first zero index or -1",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 69,
+    "task": "first_zero",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "503c06447a9ee721a3368d24acd466eb1a8b09f80738d25f8a66cdd38660c1dd",
+    "contract": "first zero index or -1",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:83: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){for(size_t i=0;i<a.size();++i)if(a[i]==0)return i;return -1;return (;}\n      |                                                                                   ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:83: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){for(size_t i=0;i<a.size();++i)if(a[i]==0)return i;return -1;return (;}\n      |                                                                                  ~^\n      |                                                                                   )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 70,
+    "task": "first_positive",
+    "language": "Python",
+    "kind": "reference",
+    "split": "validation",
+    "sha256": "03d8109bb1b579a6cc87dcb5842f6b19960cdafeaa5353bc4cb5c37e219de843",
+    "contract": "first positive index or -1",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 71,
+    "task": "first_positive",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "validation",
+    "sha256": "696cb4d69a147572563b6b5be72ddf6ee1bbbf2b3a035aee5a998770167ad86d",
+    "contract": "first positive index or -1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 71,
+      "input": [
+        -2,
+        0
+      ],
+      "expected": -1,
+      "actual": 1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 72,
+    "task": "first_positive",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "validation",
+    "sha256": "71057eeae2358e57a99cd80d8b1bbb68f9f5927f6bdd217bec1d61d36ecf187e",
+    "contract": "first positive index or -1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 72,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -1,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 73,
+    "task": "first_positive",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "validation",
+    "sha256": "35f2081fd1aceb0f4890ad40fc18c316f60aa96934994a882d0ccb72b04171b7",
+    "contract": "first positive index or -1",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 74,
+    "task": "first_positive",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "validation",
+    "sha256": "5f990d8aa1b856763b85bf34f043be82526e529f07d7b432189ffce80b7f326d",
+    "contract": "first positive index or -1",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        7
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 7)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 75,
+    "task": "first_positive",
+    "language": "C++",
+    "kind": "reference",
+    "split": "validation",
+    "sha256": "02deafab348fe5bc73dcbc38017f54a4215cc240d512dff40ab94169a371e96b",
+    "contract": "first positive index or -1",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 76,
+    "task": "first_positive",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "validation",
+    "sha256": "62fe9bceb7da4e4c61ec619b3fbb214e80d76a0802afa77a4828365da532505d",
+    "contract": "first positive index or -1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 76,
+      "input": [
+        -2,
+        0
+      ],
+      "expected": -1,
+      "actual": 1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 77,
+    "task": "first_positive",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "validation",
+    "sha256": "35cef0e7cd41a6a5ae92e7eaf2e2af9ed430b872987858a1fc0fc8a35db28446",
+    "contract": "first positive index or -1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 77,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -1,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 78,
+    "task": "first_positive",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "validation",
+    "sha256": "99194dcbcd895748420d9c379c3f37c996fd062b7a23d93b877b41cc6015e35c",
+    "contract": "first positive index or -1",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 79,
+    "task": "first_positive",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "validation",
+    "sha256": "9a7cb225420a53aa4ac66ad7c732670872a6834377b3ba3ac3129e4771520699",
+    "contract": "first positive index or -1",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:88: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){int i=0;while(i<(int)a.size()){if(a[i]>0)return i;++i;}return -1;return (;}\n      |                                                                                        ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:88: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){int i=0;while(i<(int)a.size()){if(a[i]>0)return i;++i;}return -1;return (;}\n      |                                                                                       ~^\n      |                                                                                        )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 80,
+    "task": "minimum",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "6c418dafcc30a958a87e72529adba16f6ec9d7c2bd7750576834d8c5a22be7ce",
+    "contract": "minimum or 0",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 81,
+    "task": "minimum",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "56b9d35cb7d091e54fafd6f4cdea713d968697422cc4adf867a48094ceb3cb48",
+    "contract": "minimum or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 81,
+      "input": [
+        -2,
+        -1
+      ],
+      "expected": -2,
+      "actual": -1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 82,
+    "task": "minimum",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "e398828c15f0c862154eccb27da5472af0d1e761e7a6173a257e2873860cf62a",
+    "contract": "minimum or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 82,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 83,
+    "task": "minimum",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "545d0aa6ed337134979a49f362397186090382547410fc30570265f68ce84a00",
+    "contract": "minimum or 0",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 84,
+    "task": "minimum",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "7818fb62a7ca45d911a563fcb83aeae352d7930d581a5a52dbd3efe8d115091a",
+    "contract": "minimum or 0",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        7
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 7)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 85,
+    "task": "minimum",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "91c14662b6998fd82b27cb5c7913336a78b653c60f055b747e935c4ab36201cf",
+    "contract": "minimum or 0",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 86,
+    "task": "minimum",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "ea86f0624668b688e10763a6abdcf79dd78d162415a46afd87e882e4718e0f4f",
+    "contract": "minimum or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 86,
+      "input": [
+        -2,
+        -1
+      ],
+      "expected": -2,
+      "actual": -1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 87,
+    "task": "minimum",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "5405b716c39420e3a30434912fc12d668b31488a42209b1afff71a732181e603",
+    "contract": "minimum or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 87,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 88,
+    "task": "minimum",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "2ea2d3cd6225c05454425f909e1dff445f56c544df8b422b41de593deb6ad33d",
+    "contract": "minimum or 0",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 89,
+    "task": "minimum",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "87070ff7ab5c50d85af27525412aace5b82b52e23ef3996ee6f3f3970f3bd73a",
+    "contract": "minimum or 0",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:86: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x<m)m=x;return m;return (;}\n      |                                                                                      ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:86: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x<m)m=x;return m;return (;}\n      |                                                                                     ~^\n      |                                                                                      )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 90,
+    "task": "maximum",
+    "language": "Python",
+    "kind": "reference",
+    "split": "validation",
+    "sha256": "56b9d35cb7d091e54fafd6f4cdea713d968697422cc4adf867a48094ceb3cb48",
+    "contract": "maximum or 0",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 91,
+    "task": "maximum",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "validation",
+    "sha256": "6c418dafcc30a958a87e72529adba16f6ec9d7c2bd7750576834d8c5a22be7ce",
+    "contract": "maximum or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 91,
+      "input": [
+        -2,
+        -1
+      ],
+      "expected": -1,
+      "actual": -2,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 92,
+    "task": "maximum",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "validation",
+    "sha256": "6ac80853e3831fe4f2d393c68daec6d21f08a18ff57b64ff549643451a02e93f",
+    "contract": "maximum or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 92,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 93,
+    "task": "maximum",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "validation",
+    "sha256": "948efd4c86c51d59f81ba2d097f77813d8bc83da6cc68af7ff18edf98c3cf9e8",
+    "contract": "maximum or 0",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 94,
+    "task": "maximum",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "validation",
+    "sha256": "ddfce5c95b0b888ee3fd1afdaf5d98a88586c9eee73eb7b6d7e567664385d25d",
+    "contract": "maximum or 0",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        7
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 7)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 95,
+    "task": "maximum",
+    "language": "C++",
+    "kind": "reference",
+    "split": "validation",
+    "sha256": "ea86f0624668b688e10763a6abdcf79dd78d162415a46afd87e882e4718e0f4f",
+    "contract": "maximum or 0",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 96,
+    "task": "maximum",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "validation",
+    "sha256": "91c14662b6998fd82b27cb5c7913336a78b653c60f055b747e935c4ab36201cf",
+    "contract": "maximum or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 96,
+      "input": [
+        -2,
+        -1
+      ],
+      "expected": -1,
+      "actual": -2,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 97,
+    "task": "maximum",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "validation",
+    "sha256": "37ca59c3531eba83de63f14cfd2a27e8c742f7f6bf7e1b52bf80fcb4427ddc42",
+    "contract": "maximum or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 97,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 98,
+    "task": "maximum",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "validation",
+    "sha256": "461f94f823f9d0d50ca1d8658ab7f456f0f975ebbb9d13de021f3c86b80cd0be",
+    "contract": "maximum or 0",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 99,
+    "task": "maximum",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "validation",
+    "sha256": "a018d22c73f0569517824a5ee724df9607096fbe17e667beb64dfe3c2b05e030",
+    "contract": "maximum or 0",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:86: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x>m)m=x;return m;return (;}\n      |                                                                                      ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:86: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x>m)m=x;return m;return (;}\n      |                                                                                     ~^\n      |                                                                                      )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 100,
+    "task": "adjacent_changes",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "f9d41b8cccd84c551c5e0115dd2b16076a04e10ffb0d112aa8155da26daa1b79",
+    "contract": "count unequal adjacent pairs",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 101,
+    "task": "adjacent_changes",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "d5184252a2c06f1a1014c21d3f2d3e2438fa013118ada7a106bd560f8eeedaaf",
+    "contract": "count unequal adjacent pairs",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 101,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": 1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 102,
+    "task": "adjacent_changes",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "3868098011a5b1824486d37a9a4238877c60742e211460d9193f807af764dc57",
+    "contract": "count unequal adjacent pairs",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 102,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 103,
+    "task": "adjacent_changes",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "3a71572c1e812231dea462c38417a11a9f4f90ab648e683ec0b57de60dc79ef0",
+    "contract": "count unequal adjacent pairs",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 104,
+    "task": "adjacent_changes",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "d28e7bf77e52451ddbf461f3abe151b6fa96bd179f5d055674c172dc0ab63c11",
+    "contract": "count unequal adjacent pairs",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 105,
+    "task": "adjacent_changes",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "e0d883bf8d2a27d86a68dd6564d66bbca44057fa96734cad7b77785a838861b8",
+    "contract": "count unequal adjacent pairs",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 106,
+    "task": "adjacent_changes",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "499789d8a70515b6be1026fefe4427833e646128acb83a1f3ab3f4283bda8622",
+    "contract": "count unequal adjacent pairs",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 106,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": 1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 107,
+    "task": "adjacent_changes",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "6e3f7071baf077b25b7702bdbb9a0e20bca35e4cf13dc5055b725a4e7a29be21",
+    "contract": "count unequal adjacent pairs",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 107,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 108,
+    "task": "adjacent_changes",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "997600cca6bc785cedf28fb796f52bea722c25d4c76ca2e9e5f50434cc6fc28e",
+    "contract": "count unequal adjacent pairs",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 109,
+    "task": "adjacent_changes",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "ffdfe462e60ed319bc94615262bb48bc460b862cf4da39f4f3727cc51f3c886a",
+    "contract": "count unequal adjacent pairs",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:89: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(size_t i=1;i<a.size();++i)if(a[i]!=a[i-1])++s;return s;return (;}\n      |                                                                                         ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:89: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(size_t i=1;i<a.size();++i)if(a[i]!=a[i-1])++s;return s;return (;}\n      |                                                                                        ~^\n      |                                                                                         )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 110,
+    "task": "distinct_count",
+    "language": "Python",
+    "kind": "reference",
+    "split": "validation",
+    "sha256": "536ea6b0d7a403d4e31f5e8d590ab6082228a129128b8d6375f863838a06dcb9",
+    "contract": "count distinct values",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 111,
+    "task": "distinct_count",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "validation",
+    "sha256": "f7090ca868cb210238efff688dfbb194262f6c35c12c4496340dee5c5d511770",
+    "contract": "count distinct values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 111,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 1,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 112,
+    "task": "distinct_count",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "validation",
+    "sha256": "d9fb1aeddecc0220cb56e70ccf678c152c2720faae168bedf727913f0e84b14a",
+    "contract": "count distinct values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 112,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 1,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 113,
+    "task": "distinct_count",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "validation",
+    "sha256": "3dcb4021b0e962e164c21ed214a9548522d80f0b39643aa18c9722789fe165c6",
+    "contract": "count distinct values",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 114,
+    "task": "distinct_count",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "validation",
+    "sha256": "acfb09ee9ac34e3417be4ab7ff58fb86c48a6d94610a0e43c865bc6ce37435a5",
+    "contract": "count distinct values",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 115,
+    "task": "distinct_count",
+    "language": "C++",
+    "kind": "reference",
+    "split": "validation",
+    "sha256": "d02e9c6c33e766419b57a72c6f1840ed1b10d317705ecc3c57da5f34966289f5",
+    "contract": "count distinct values",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 116,
+    "task": "distinct_count",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "validation",
+    "sha256": "463c9dd835c551c292841ce4e249c2f78cfe4c07b171571a9786e2fedc9122a5",
+    "contract": "count distinct values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 116,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 1,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 117,
+    "task": "distinct_count",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "validation",
+    "sha256": "030c50e7d649414e291831fc3d0f0d277933b3a81869665db5fdcc2d0700f3cd",
+    "contract": "count distinct values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 117,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 1,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 118,
+    "task": "distinct_count",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "validation",
+    "sha256": "a6ca177fb26237626f54f586b359f0f4a1eaba97dfaeb34156670991cd18033d",
+    "contract": "count distinct values",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 119,
+    "task": "distinct_count",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "validation",
+    "sha256": "c137b5f647b20ea98957f088c2731445bc6d96876663c862f149aa1278e4996a",
+    "contract": "count distinct values",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:130: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){V seen;for(ll x:a)if(std::find(seen.begin(),seen.end(),x)==seen.end())seen.push_back(x);return seen.size();return (;}\n      |                                                                                                                                  ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:130: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){V seen;for(ll x:a)if(std::find(seen.begin(),seen.end(),x)==seen.end())seen.push_back(x);return seen.size();return (;}\n      |                                                                                                                                 ~^\n      |                                                                                                                                  )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 120,
+    "task": "median_lower",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "f8a6b5589501c01257a9780cee6c6883768eab585690f21de23153fc950dbca0",
+    "contract": "lower median or 0",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 121,
+    "task": "median_lower",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "aeccaeaadc4db1e532dcdcadebd8d0768188953d21d1275cf84b4e446573ae15",
+    "contract": "lower median or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 121,
+      "input": [
+        -2,
+        -1
+      ],
+      "expected": -2,
+      "actual": -1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 122,
+    "task": "median_lower",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "f60acab39e5e5c11dae247c16f2ef790c0841f162529e7faea56d6cab14cbed5",
+    "contract": "lower median or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 122,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 123,
+    "task": "median_lower",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "b5cfe05b9ba11ad7cdd7d674479901a39f76b55fef745f83006c9b988bd40e77",
+    "contract": "lower median or 0",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 124,
+    "task": "median_lower",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "fc89da933f01a1dfd4d59800d98909e66379221c66d6e0126a94b077dbbd295d",
+    "contract": "lower median or 0",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        7
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 7)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 125,
+    "task": "median_lower",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "2fe7dea45ac39a25fff53f740772173d35b960d580fffece94c352e9bfc4aca7",
+    "contract": "lower median or 0",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 126,
+    "task": "median_lower",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "28a24f0efcf38df95801dd670f62d9b889a9ef3f101a2b1f2d3f2edc986639af",
+    "contract": "lower median or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 126,
+      "input": [
+        -2,
+        -1
+      ],
+      "expected": -2,
+      "actual": -1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 127,
+    "task": "median_lower",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "36fab28a0a095ee9d6207a51b0d530652fe6e7108c3ee60b2cb259008890b9fb",
+    "contract": "lower median or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 127,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 128,
+    "task": "median_lower",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "d3488691e3f85594fb0351f040ba17728fbfddb2fcaf1a370268cc830adf350b",
+    "contract": "lower median or 0",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 129,
+    "task": "median_lower",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "2c44d618bedf18aeaafe3935e33c09ca4f8d7f3655480ac9be60d4c7f485d8b8",
+    "contract": "lower median or 0",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:162: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){V b=a;for(size_t i=0;i<b.size();++i)for(size_t j=i+1;j<b.size();++j)if(b[j]<b[i])std::swap(b[i],b[j]);return b.empty()?0:b[(b.size()-1)/2];return (;}\n      |                                                                                                                                                                  ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:162: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){V b=a;for(size_t i=0;i<b.size();++i)for(size_t j=i+1;j<b.size();++j)if(b[j]<b[i])std::swap(b[i],b[j]);return b.empty()?0:b[(b.size()-1)/2];return (;}\n      |                                                                                                                                                                 ~^\n      |                                                                                         ",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 130,
+    "task": "second_smallest",
+    "language": "Python",
+    "kind": "reference",
+    "split": "validation",
+    "sha256": "b78e471d898ebeec02781f853d374844f221b392be813e540f4b5ca2840a3088",
+    "contract": "second sorted element or 0 if fewer than two",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 131,
+    "task": "second_smallest",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "validation",
+    "sha256": "b2746d9f7d557f3d550a669417c712bf019098607094d9f71b22c47d96ba5309",
+    "contract": "second sorted element or 0 if fewer than two",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 131,
+      "input": [
+        -2,
+        -1
+      ],
+      "expected": -1,
+      "actual": -2,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 132,
+    "task": "second_smallest",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "validation",
+    "sha256": "332cbec6cedbf704e18e46b099a62830e52ae7fbba1fb8edfb6f7044a4edd871",
+    "contract": "second sorted element or 0 if fewer than two",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 132,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 133,
+    "task": "second_smallest",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "validation",
+    "sha256": "4f90cc73df3e0e692efc5c8976de0708ac5998223872764619560b454bf59c11",
+    "contract": "second sorted element or 0 if fewer than two",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 134,
+    "task": "second_smallest",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "validation",
+    "sha256": "3507e991d478d2138cf811bda65ea87011d6102adb6aced9b7a5137d9ea3eaf9",
+    "contract": "second sorted element or 0 if fewer than two",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        9
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 9)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 135,
+    "task": "second_smallest",
+    "language": "C++",
+    "kind": "reference",
+    "split": "validation",
+    "sha256": "143d0d7ff61fccada304b669211590a6188713a7147462e08fcd35dd174c0e31",
+    "contract": "second sorted element or 0 if fewer than two",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 136,
+    "task": "second_smallest",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "validation",
+    "sha256": "4d5836a661daa9d98303d778decb6cf1278a076e91cd9a75ecf353c6dbaab98e",
+    "contract": "second sorted element or 0 if fewer than two",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 136,
+      "input": [
+        -2,
+        -1
+      ],
+      "expected": -1,
+      "actual": -2,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 137,
+    "task": "second_smallest",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "validation",
+    "sha256": "b6b1a40fa8f3c774c295d610c31bcc1aab2e95fde7ee7167c681f4c41a4aa59d",
+    "contract": "second sorted element or 0 if fewer than two",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 137,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 138,
+    "task": "second_smallest",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "validation",
+    "sha256": "9f42e3e6f8119db4e7061f0a5e0bd776b25af0161bb03d72070b308214352c2f",
+    "contract": "second sorted element or 0 if fewer than two",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 139,
+    "task": "second_smallest",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "validation",
+    "sha256": "be5b8b9f5d86516e079b9cf363b69b94919fb9ef9f59dd2f5ad700fa62627743",
+    "contract": "second sorted element or 0 if fewer than two",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:149: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){V b=a;for(size_t i=1;i<b.size();++i){size_t j=i;while(j>0&&b[j]<b[j-1]){std::swap(b[j],b[j-1]);--j;}}return b.size()>1?b[1]:0;return (;}\n      |                                                                                                                                                     ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:149: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){V b=a;for(size_t i=1;i<b.size();++i){size_t j=i;while(j>0&&b[j]<b[j-1]){std::swap(b[j],b[j-1]);--j;}}return b.size()>1?b[1]:0;return (;}\n      |                                                                                                                                                    ~^\n      |                                                                                                                                             ",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 140,
+    "task": "letter_a_count",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "6f62c18a8f9a89e158bb14ec9a28941e098a92444c748ade34de7334e55cf769",
+    "contract": "map x to a+(x mod 3), count a",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 141,
+    "task": "letter_a_count",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "992b730068bc3c8eb55de7a66f85fba0d63a65a81e3036410a11db1568e342fc",
+    "contract": "map x to a+(x mod 3), count a",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 141,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": 2,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 142,
+    "task": "letter_a_count",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "cf1b3d8724b506dd39f1885dbe181868c70ffcd63804280a64f6d19341703ce5",
+    "contract": "map x to a+(x mod 3), count a",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 142,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 143,
+    "task": "letter_a_count",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "f3cde5dfe6f3ce6f8db414cfa02e65f9d53e11903cccd690b94ac6b486c8b71e",
+    "contract": "map x to a+(x mod 3), count a",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 144,
+    "task": "letter_a_count",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "7c061997c4ddc84fe4a4b89d8fd635499cac0434fc6829ad4e4b1c4ba6d40d06",
+    "contract": "map x to a+(x mod 3), count a",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        7
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 7)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 145,
+    "task": "letter_a_count",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "c4449fd7d493d06748b761387df2c1c9265adf3461a805e816adcc6cfa52ac52",
+    "contract": "map x to a+(x mod 3), count a",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 146,
+    "task": "letter_a_count",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "d045ead70d5658911ef001f2edaebdca2dc8e4e44da804bcaa1b6a81804e3a08",
+    "contract": "map x to a+(x mod 3), count a",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 146,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": 2,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 147,
+    "task": "letter_a_count",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "60391e602ac808be1dca8370ce619a3fc78d69f087dbf102342474903fe43dea",
+    "contract": "map x to a+(x mod 3), count a",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 147,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 148,
+    "task": "letter_a_count",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "d013e700dc067d9ace981130ca46e865a884e9bfd2fccac1d694120e6927fccd",
+    "contract": "map x to a+(x mod 3), count a",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 149,
+    "task": "letter_a_count",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "a9afa2e7d8492aeee35131124af6d8268b833203c234c0e7d052507c2e5e9c94",
+    "contract": "map x to a+(x mod 3), count a",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:113: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);ll n=0;for(char c:s)if(c=='a')++n;return n;return (;}\n      |                                                                                                                 ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:113: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);ll n=0;for(char c:s)if(c=='a')++n;return n;return (;}\n      |                                                                                                                ~^\n      |                                                                                                                 )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 150,
+    "task": "palindrome",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "6a66497cc66c24ec7c68f8cfef5b20f384e4e596a88dba7d750dbaaad3237968",
+    "contract": "map x to a+(x mod 3), palindrome 1 or 0",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 151,
+    "task": "palindrome",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "79aaa05689e5cf3ef2b20012e0d318350f529e56754850d16a2c4ee768fe0f81",
+    "contract": "map x to a+(x mod 3), palindrome 1 or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 151,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 1,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 152,
+    "task": "palindrome",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "d59b9cf6b5a13acd4606b1bea5f7dbab5f25a8ef947f369aac6270a3a3443ade",
+    "contract": "map x to a+(x mod 3), palindrome 1 or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 152,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 1,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 153,
+    "task": "palindrome",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "39b007fe1bbfbad70be0aabca75c45b476a553ddd383ce87049e1a9e92afb558",
+    "contract": "map x to a+(x mod 3), palindrome 1 or 0",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 154,
+    "task": "palindrome",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "005cdb96d1a546ce78dc2244860be2b0b27fb8a8ddae775d07f03dd9788d4bc2",
+    "contract": "map x to a+(x mod 3), palindrome 1 or 0",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 155,
+    "task": "palindrome",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "b5edf1f8b63b73a933dbf584359c57a75c2f31ca0b9e58089bc22193e4abc326",
+    "contract": "map x to a+(x mod 3), palindrome 1 or 0",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 156,
+    "task": "palindrome",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "20ccc4846823f92288993f22bfae4199163cefbfd958025cac378c4d702b6483",
+    "contract": "map x to a+(x mod 3), palindrome 1 or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 156,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 1,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 157,
+    "task": "palindrome",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "8c57fcec19aa3e4c1f69fe0ad412d76c9cd28eb86cae283235215b052d358966",
+    "contract": "map x to a+(x mod 3), palindrome 1 or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 157,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 1,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 158,
+    "task": "palindrome",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "eb916233e9ec58586f3ee6929f8a55bbab9d497921a9b1ced7b68bcf20bbe3a2",
+    "contract": "map x to a+(x mod 3), palindrome 1 or 0",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 159,
+    "task": "palindrome",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "5b08c406ddcf04872c36312c05e5b1ce9273b66889e6b3576a84a5b0958051b2",
+    "contract": "map x to a+(x mod 3), palindrome 1 or 0",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:145: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);for(size_t i=0;i<s.size()/2;++i)if(s[i]!=s[s.size()-1-i])return 0;return 1;return (;}\n      |                                                                                                                                                 ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:145: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);for(size_t i=0;i<s.size()/2;++i)if(s[i]!=s[s.size()-1-i])return 0;return 1;return (;}\n      |                                                                                                                                                ~^\n      |                                                                                                                                                 )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 160,
+    "task": "fleet_object",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "c4d44cac50fd81bf46b4fe84dd196bb29dfe319c6908a73199aee7dfadab1b75",
+    "contract": "sum using fleet object",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 161,
+    "task": "fleet_object",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "199ed3f3d363b2fba3235864957bf1386656932201c2ba17561d8383dd8cdd44",
+    "contract": "sum using fleet object",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 161,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -4,
+      "actual": 4,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 162,
+    "task": "fleet_object",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "74a94ae28d05118d61361ff271654dbbaa30532405995da1b9e3cd91915e9a39",
+    "contract": "sum using fleet object",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 162,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -4,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 163,
+    "task": "fleet_object",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "a422580260fcf2adf6ed8efca97432b6087da10fe3b2b5ce5ac6a15168c63206",
+    "contract": "sum using fleet object",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 164,
+    "task": "fleet_object",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "609d5fff65512819ae9e4d86cbb323b3be8689714b1d1ba64a81abae133a17e9",
+    "contract": "sum using fleet object",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        8
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 8)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 165,
+    "task": "fleet_object",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "df42fc099aa4007fbc5893ade6bd69006f28f24446a96565fd75201ff51a6dd0",
+    "contract": "sum using fleet object",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 166,
+    "task": "fleet_object",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "bbf7cf0a31ae15d5e0c9ff0480d532dfef5ffe89f6c6342eafc7d98d9a1e7ce1",
+    "contract": "sum using fleet object",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 166,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -4,
+      "actual": 4,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 167,
+    "task": "fleet_object",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "e3fcc05cc6f48b5ecf5b7dad4bf15b3afd658f4d8a8f0b7c318abf2f7ba94b29",
+    "contract": "sum using fleet object",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 167,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -4,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 168,
+    "task": "fleet_object",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "4bfd603ac008f53dff2560ac9d5f9d0817846a8b302b016d196ae6c9ebdfbda7",
+    "contract": "sum using fleet object",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 169,
+    "task": "fleet_object",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "880ff5c4e16891f48ee140a8b9e5edfdcdad2767bf4ed32dcfa40c1b93494dc3",
+    "contract": "sum using fleet object",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:117: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){struct Fleet{ll total=0;void add(ll x){total+=x;}};Fleet f;for(ll x:a)f.add(x);return f.total;return (;}\n      |                                                                                                                     ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:117: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){struct Fleet{ll total=0;void add(ll x){total+=x;}};Fleet f;for(ll x:a)f.add(x);return f.total;return (;}\n      |                                                                                                                    ~^\n      |                                                                                                                     )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 170,
+    "task": "counter_object",
+    "language": "Python",
+    "kind": "reference",
+    "split": "validation",
+    "sha256": "1da8f742953a876b41e8db576e5c9c67585562ce12211d471bcb23a0637ac298",
+    "contract": "count negatives using counter object",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 171,
+    "task": "counter_object",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "validation",
+    "sha256": "09a2a1db660878b4570c21dade7301d041fb3acee46acccc9b908a79921d05b4",
+    "contract": "count negatives using counter object",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 171,
+      "input": [
+        -2,
+        0
+      ],
+      "expected": 1,
+      "actual": 2,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 172,
+    "task": "counter_object",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "validation",
+    "sha256": "26f2170376aea727370104044d7a168ceaf4f402500decf4da235b0d179fbaea",
+    "contract": "count negatives using counter object",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 172,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 173,
+    "task": "counter_object",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "validation",
+    "sha256": "0fec2dec970ff7c84fd2a85b674bf69fb3efab8ca91efc4638870f4795045da9",
+    "contract": "count negatives using counter object",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 174,
+    "task": "counter_object",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "validation",
+    "sha256": "ffae7bb7d717097b5134c211ee97c626fefec16b7f3817683eed165f15d8bfe6",
+    "contract": "count negatives using counter object",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        9
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 9)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 175,
+    "task": "counter_object",
+    "language": "C++",
+    "kind": "reference",
+    "split": "validation",
+    "sha256": "2257d0c25d253296cc7fc6f2b0dfc6109f2b2bdbab06ea8172360416d0d5bae3",
+    "contract": "count negatives using counter object",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 176,
+    "task": "counter_object",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "validation",
+    "sha256": "6709b831725c714d50530780db7f563783ebaf639c4569ab6eb91a8f0c27b5cc",
+    "contract": "count negatives using counter object",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 176,
+      "input": [
+        -2,
+        0
+      ],
+      "expected": 1,
+      "actual": 2,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 177,
+    "task": "counter_object",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "validation",
+    "sha256": "2ae27e5644cd5597867080c5c97b7e7db64bf2c5e0c9af55161ca72b844396b0",
+    "contract": "count negatives using counter object",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 177,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 178,
+    "task": "counter_object",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "validation",
+    "sha256": "3d8e8e8221ff6beef83415a92437f644525941b284f162cc5898d658990cdb9a",
+    "contract": "count negatives using counter object",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 179,
+    "task": "counter_object",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "validation",
+    "sha256": "45933f34f8013fa4c39893a6b1c58b71c5c9bcfb5da434476b3c7e38e059b9fe",
+    "contract": "count negatives using counter object",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:115: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){struct Counter{ll n=0;void add(ll x){if(x<0)++n;}};Counter c;for(ll x:a)c.add(x);return c.n;return (;}\n      |                                                                                                                   ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:115: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){struct Counter{ll n=0;void add(ll x){if(x<0)++n;}};Counter c;for(ll x:a)c.add(x);return c.n;return (;}\n      |                                                                                                                  ~^\n      |                                                                                                                   )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 180,
+    "task": "prefix_peak",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "5cc5f1239ef22d11dd17a13af65372a2b4fb3e60038f42cd9680522418b3ee0a",
+    "contract": "maximum prefix sum including empty prefix",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 181,
+    "task": "prefix_peak",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "8f113586338e51bc0a73e5ad20e8c4ea7d2bb91a98f9979589d4b1dd5a8f89f3",
+    "contract": "maximum prefix sum including empty prefix",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 181,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": -4,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 182,
+    "task": "prefix_peak",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "fefa54318572c725ce581f3e154c8d641dcbe4088d2bdc103f35abafc3086ead",
+    "contract": "maximum prefix sum including empty prefix",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 182,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 183,
+    "task": "prefix_peak",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "50c04854dcaa7d921bcf39e426d6f9404d2b6228174207c41b2e546b1907f492",
+    "contract": "maximum prefix sum including empty prefix",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 184,
+    "task": "prefix_peak",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "467352f91faf271f7c74ab15323d4f76122668826057215db7d9c472fd2749f6",
+    "contract": "maximum prefix sum including empty prefix",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        8
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 8)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 185,
+    "task": "prefix_peak",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "43eb887ce9e40958bdc07b283a943970eb75cdd56aa8ff77ebb43ab1fd08861b",
+    "contract": "maximum prefix sum including empty prefix",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 186,
+    "task": "prefix_peak",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "527989d8c1f5208305cdada06f315e37fa0b21f4b745d7435f20725a5e12dc51",
+    "contract": "maximum prefix sum including empty prefix",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 186,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": -4,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 187,
+    "task": "prefix_peak",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "622319263c4825c206a98913d0ee4877c0ad403c9458fc89a54841f0f8a83036",
+    "contract": "maximum prefix sum including empty prefix",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 187,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 188,
+    "task": "prefix_peak",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "5afbf1bc0f85915f2a900839b645ada1c9d3b29f16aa0bd96ff6b6290a9c1bb9",
+    "contract": "maximum prefix sum including empty prefix",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 189,
+    "task": "prefix_peak",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "a28e248b949f39bf86be4dde8b5de68fe3287715dd4ad36172055cc3c5ef037e",
+    "contract": "maximum prefix sum including empty prefix",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:77: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0,m=0;for(ll x:a){s+=x;m=std::max(m,s);}return m;return (;}\n      |                                                                             ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:77: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0,m=0;for(ll x:a){s+=x;m=std::max(m,s);}return m;return (;}\n      |                                                                            ~^\n      |                                                                             )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 190,
+    "task": "xor_parity",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "cd951c2e6701a2a485b8c6802335715f99b24849a484afb1cee1402560523c38",
+    "contract": "XOR of low bits",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 191,
+    "task": "xor_parity",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "cf59b701ccc8a9b67957b85b6394316b4fcf90fa9c80e24c14628c32266cc0ae",
+    "contract": "XOR of low bits",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 191,
+      "input": [
+        -1,
+        -1
+      ],
+      "expected": 0,
+      "actual": 1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 192,
+    "task": "xor_parity",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "02bbaf34ffd371c0d263e987a87931fc6e4435dae0fdc2dc079d54a751360fca",
+    "contract": "XOR of low bits",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 192,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 193,
+    "task": "xor_parity",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "c9faeb4869db0bef6f9c11ffbda58195f3f642066f46ed223a3c91327e953574",
+    "contract": "XOR of low bits",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 194,
+    "task": "xor_parity",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "6aceeffee8d8c149eccd182097bb62ab367a9e2db261b8351eeaaa07288dfd79",
+    "contract": "XOR of low bits",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        5
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 5)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 195,
+    "task": "xor_parity",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "0041bd7d08f3af0196b99ad871b82362ace90a3bd97844fa1d4e9318be768ff1",
+    "contract": "XOR of low bits",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 196,
+    "task": "xor_parity",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "86a95d2af3de8df24760e3f49d8c216585561828c69f12836d78a7ef4fe75aa4",
+    "contract": "XOR of low bits",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 196,
+      "input": [
+        -1,
+        -1
+      ],
+      "expected": 0,
+      "actual": 1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 197,
+    "task": "xor_parity",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "4f438acea54ad3a5a7ef2832a75e6b7c50228418fa5d0903b07cc78849288134",
+    "contract": "XOR of low bits",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 197,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 198,
+    "task": "xor_parity",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "807bce99b3649f299912f2b5ce520df836eddaa6b7172a5a86de334b30b7ba4d",
+    "contract": "XOR of low bits",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 199,
+    "task": "xor_parity",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "7b8b40c3db7e092c0f17613d13381504c202e2ed451c801a766c6417bf80d225",
+    "contract": "XOR of low bits",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:59: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)s^=(x&1);return s;return (;}\n      |                                                           ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:59: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)s^=(x&1);return s;return (;}\n      |                                                          ~^\n      |                                                           )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 200,
+    "task": "negative_count",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "f77136166f98368dbdb35c0383692d5ab61269256e195408be7d5937329d7874",
+    "contract": "count negative",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 201,
+    "task": "negative_count",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "a48c2c1baabb510c5ab284c024bfa294ba3bab5bcc7c8ccf43f4369fb646e216",
+    "contract": "count negative",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 201,
+      "input": [
+        -2,
+        0
+      ],
+      "expected": 1,
+      "actual": 2,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 202,
+    "task": "negative_count",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "1060361d5e4cef35d61318791a9cf105faf133060fa82f3a90fbe2f566d71013",
+    "contract": "count negative",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 202,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 203,
+    "task": "negative_count",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "679bcd6c5402ae48684e496db1cf939f6b95bbe60323b46873141477ab0843c8",
+    "contract": "count negative",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 204,
+    "task": "negative_count",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "c06acad49a440949dd7bbd5562f3715a2c71aa25e4401555c860a8a3cc605a8e",
+    "contract": "count negative",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 205,
+    "task": "negative_count",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "751fd943be2a36fb7cd929f1d7b765341e744d8beb14877e698f23df1e626a2c",
+    "contract": "count negative",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 206,
+    "task": "negative_count",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "a56c31b0891e0d3cd7c94cf47e3fb186ad2e54fd122297d93f2b2c7cf7542bcd",
+    "contract": "count negative",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 206,
+      "input": [
+        -2,
+        0
+      ],
+      "expected": 1,
+      "actual": 2,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 207,
+    "task": "negative_count",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "0147b64fa0ffc69fdcba6371b4114dfbc51087a47b665d45c4362221508876ae",
+    "contract": "count negative",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 207,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 208,
+    "task": "negative_count",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "31441335c4d9fe5b6f54c09912f610bb776e53fbec399a5251ad6e0abf7857c4",
+    "contract": "count negative",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 209,
+    "task": "negative_count",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "b3da2b713c646788cd7807750248bad2f4d28df301d1b325590e939462f5b2f3",
+    "contract": "count negative",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:61: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x<0)++s;return s;return (;}\n      |                                                             ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:61: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x<0)++s;return s;return (;}\n      |                                                            ~^\n      |                                                             )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 210,
+    "task": "odd_count",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "d0588cba66ccf6311d4c4554ef9e2b4b8afe88125148add2a5b4a2228c66d739",
+    "contract": "count odd",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 211,
+    "task": "odd_count",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "7964fe95925982f297fc81dbed1424221478da3b304f20d96cdf375ee3efcc07",
+    "contract": "count odd",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 211,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": 2,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 212,
+    "task": "odd_count",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "5289574cf8fe30c1128754ea172179fb7710b3f42533be055643234a25fbd67f",
+    "contract": "count odd",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 212,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 213,
+    "task": "odd_count",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "c044cc6c9f49b79d11606f2a048f93de4ed7ab4c5d850664555c33d9bde2e357",
+    "contract": "count odd",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 214,
+    "task": "odd_count",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "1ff486c6c1f67372f38b8569ff85bc636f891d98f292c3dc164c5089809afdd0",
+    "contract": "count odd",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 215,
+    "task": "odd_count",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "891d7db6cae37464f58a116eb7ff5db7758cbc8d6e20114369e3cd672360eb08",
+    "contract": "count odd",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 216,
+    "task": "odd_count",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "2621a872d698db25af57e995227d6ebc4fbc87e4b6726dfc417df64a9c73de9c",
+    "contract": "count odd",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 216,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": 2,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 217,
+    "task": "odd_count",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "5981ed3f2926f1b9df9afa76c69088590eb5a08eeb2e0ef33efe08ab558a7c4a",
+    "contract": "count odd",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 217,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 218,
+    "task": "odd_count",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "e4002530ca210380481cc2e4fefe5c287cb8d5b3e11582506d7a27f1e3f64e2b",
+    "contract": "count odd",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 219,
+    "task": "odd_count",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "c29da7ec4b4f366ab2283a7cf1100307e63d8e9bbe0a56695eb7b09aff2a0bb3",
+    "contract": "count odd",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:64: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x%2!=0)++s;return s;return (;}\n      |                                                                ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:64: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x%2!=0)++s;return s;return (;}\n      |                                                               ~^\n      |                                                                )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 220,
+    "task": "last_zero",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "6ad8a54217fb1ed55735a4dcf6201d158ed13dba0e79289baff97ff06532f7c1",
+    "contract": "last zero index or -1",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 221,
+    "task": "last_zero",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "77aca04c49a466409445bc5d06fa79a3d384f41edf9c9d09a9c50c2879b8bc02",
+    "contract": "last zero index or -1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 221,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -1,
+      "actual": 1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 222,
+    "task": "last_zero",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "9b7d9a49b1a2d54e44af68ae1506761a6f0355fad1b361c6d24b126112297c3e",
+    "contract": "last zero index or -1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 222,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -1,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 223,
+    "task": "last_zero",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "0c2c4472953925dca439df516787a0244a2a35369c0b7f2aac3c08f091155b22",
+    "contract": "last zero index or -1",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 224,
+    "task": "last_zero",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "f5ab53fe82311cf2d2f15a6f255eaa187f0439c830b834c7d9f09b802c5fe903",
+    "contract": "last zero index or -1",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 225,
+    "task": "last_zero",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "d4c53bc753fae1d743b99cf742963ac619547c89080c75e28118472a3bff0ebf",
+    "contract": "last zero index or -1",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 226,
+    "task": "last_zero",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "be4f0fa94b8d350855b75db5bf2169b391b562cee32d2ea60076e9b62caad301",
+    "contract": "last zero index or -1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 226,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -1,
+      "actual": 1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 227,
+    "task": "last_zero",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "d177c604ccbe3995fa27d73aaaddebd5f9e1d8e129ba5fb415c402fd09405c85",
+    "contract": "last zero index or -1",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 227,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -1,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 228,
+    "task": "last_zero",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "6a57f5e0ad113a4b77b124e405109fc8a5bb357aa3b29485805e4aa031c6d7d7",
+    "contract": "last zero index or -1",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 229,
+    "task": "last_zero",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "682d5a054449cebbbb24c82389786581ab30ecdaefc48a89babfe6f515f0155f",
+    "contract": "last zero index or -1",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:85: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll r=-1;for(size_t i=0;i<a.size();++i)if(a[i]==0)r=i;return r;return (;}\n      |                                                                                     ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:85: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll r=-1;for(size_t i=0;i<a.size();++i)if(a[i]==0)r=i;return r;return (;}\n      |                                                                                    ~^\n      |                                                                                     )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 230,
+    "task": "range_width",
+    "language": "Python",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "278b0ab3b9a29e44a337849c6ef7fcffbee1f5510518adc4fffa2c1ce885e6c8",
+    "contract": "max minus min or 0",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 231,
+    "task": "range_width",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "d8bd6296cbdfdd2f9ec871934d8b293c847d4ff480d15da97f3784d86a9e70c8",
+    "contract": "max minus min or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 231,
+      "input": [
+        -2,
+        -1
+      ],
+      "expected": 1,
+      "actual": -1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 232,
+    "task": "range_width",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "c061d8e672b7ea79f2ce8b1504a420d1ac4a83ee2fe1ea0e28417349d575f9ae",
+    "contract": "max minus min or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 232,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        3
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 233,
+    "task": "range_width",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "c6d90a19aaed900a7ac129e7e03526ee9d4d69149a6b11f8414b9b9a882ffa6e",
+    "contract": "max minus min or 0",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 234,
+    "task": "range_width",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "faa5b567dff24623115ffcad4385e76277390b0342b772ac739f8445363d804d",
+    "contract": "max minus min or 0",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        8
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 8)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 235,
+    "task": "range_width",
+    "language": "C++",
+    "kind": "reference",
+    "split": "development",
+    "sha256": "5a7ba82d94509127973cccce28e2d817aed6314fcbb959a6833d15d93d9df4ee",
+    "contract": "max minus min or 0",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 236,
+    "task": "range_width",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "development",
+    "sha256": "484d06c86f555e8ff22dfc1a3d3be0de531608efb119ae2235202e13b4d5bb16",
+    "contract": "max minus min or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 236,
+      "input": [
+        -2,
+        -1
+      ],
+      "expected": 1,
+      "actual": -1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 237,
+    "task": "range_width",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "development",
+    "sha256": "27ad5e933388c01fdde114a3e6859a491077fa146356bb3b48e04842d652143c",
+    "contract": "max minus min or 0",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 237,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [
+      [
+        "length_as_index",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 238,
+    "task": "range_width",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "development",
+    "sha256": "1f235e0dbea3c8c426eddabd8cb4d39cd11e003d307b3383c645c7e9ee8d42b7",
+    "contract": "max minus min or 0",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 239,
+    "task": "range_width",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "development",
+    "sha256": "c5a20b4fa11787732145a30aaa4b868430b8880bfcf75c114bf9622b21e360f5",
+    "contract": "max minus min or 0",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:126: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){if(a.empty())return 0;ll lo=a[0],hi=a[0];for(ll x:a){lo=std::min(lo,x);hi=std::max(hi,x);}return hi-lo;return (;}\n      |                                                                                                                              ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:126: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){if(a.empty())return 0;ll lo=a[0],hi=a[0];for(ll x:a){lo=std::min(lo,x);hi=std::max(hi,x);}return hi-lo;return (;}\n      |                                                                                                                             ~^\n      |                                                                                                                              )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 240,
+    "task": "positive_sum",
+    "language": "Python",
+    "kind": "reference",
+    "split": "test",
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "contract": "sum positive values",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 241,
+    "task": "positive_sum",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "test",
+    "sha256": "0ab63f8e19c6a2e99ba3048c704efa1fd77b4dad2f364d839b5719f2317dad32",
+    "contract": "sum positive values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 241,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": -4,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 242,
+    "task": "positive_sum",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "test",
+    "sha256": "c7e6b1b36836eeb6f134cf8a8fdb9f8cd386834912813f2ef948719e5dc330b3",
+    "contract": "sum positive values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 242,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 243,
+    "task": "positive_sum",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "test",
+    "sha256": "ba78581ddf739dbf63c00910a3ea625a655ac247ec48e7ab7e5f8a01bdd791e1",
+    "contract": "sum positive values",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 244,
+    "task": "positive_sum",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "test",
+    "sha256": "b0b600f020c41c0e70f7277eb8a63afae4357d782397ab0bd09f88c603b75084",
+    "contract": "sum positive values",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 245,
+    "task": "positive_sum",
+    "language": "C++",
+    "kind": "reference",
+    "split": "test",
+    "sha256": "4b74ce0fc2c375b3a88399aa6b14c4d4f704896f5b1651ce926b4b82727cda93",
+    "contract": "sum positive values",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 246,
+    "task": "positive_sum",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "test",
+    "sha256": "a4561a7b67631429cc8b4017a203aac50cb0d647098111d0e82612fef65631f5",
+    "contract": "sum positive values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 246,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": -4,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 247,
+    "task": "positive_sum",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "test",
+    "sha256": "bfe3ff6b8dcb688aff234ded431b9e3c9611ae28e22a0549cb9e465bf968fadc",
+    "contract": "sum positive values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 247,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 248,
+    "task": "positive_sum",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "test",
+    "sha256": "bf5086756aaf59c50563c58f1524dd14415858dfa333a26dfd8aa284f25f1e55",
+    "contract": "sum positive values",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 249,
+    "task": "positive_sum",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "test",
+    "sha256": "8c99923c8423f475a88e5ea749cee51c1275276fec5916732abe192bdb70bffa",
+    "contract": "sum positive values",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:62: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x>0)s+=x;return s;return (;}\n      |                                                              ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:62: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x>0)s+=x;return s;return (;}\n      |                                                             ~^\n      |                                                              )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 250,
+    "task": "negative_sum",
+    "language": "Python",
+    "kind": "reference",
+    "split": "test",
+    "sha256": "0ab63f8e19c6a2e99ba3048c704efa1fd77b4dad2f364d839b5719f2317dad32",
+    "contract": "sum negative values",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 251,
+    "task": "negative_sum",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "test",
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "contract": "sum negative values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 251,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -4,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 252,
+    "task": "negative_sum",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "test",
+    "sha256": "477da1e562da379e120d861ca4ba8b400e91816dca58658dbb8041747c50a5e4",
+    "contract": "sum negative values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 252,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -4,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 253,
+    "task": "negative_sum",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "test",
+    "sha256": "f4d12058b4f7dfdb459f08e0800344ae0be642c69ba20e6b8673c9e6f4bd311d",
+    "contract": "sum negative values",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 254,
+    "task": "negative_sum",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "test",
+    "sha256": "97d8ae483afaa970b7b6b3f0d8b13e88ff92cc2af6918efe0a6ec52d464bf7a7",
+    "contract": "sum negative values",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 255,
+    "task": "negative_sum",
+    "language": "C++",
+    "kind": "reference",
+    "split": "test",
+    "sha256": "a4561a7b67631429cc8b4017a203aac50cb0d647098111d0e82612fef65631f5",
+    "contract": "sum negative values",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 256,
+    "task": "negative_sum",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "test",
+    "sha256": "4b74ce0fc2c375b3a88399aa6b14c4d4f704896f5b1651ce926b4b82727cda93",
+    "contract": "sum negative values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 256,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -4,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 257,
+    "task": "negative_sum",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "test",
+    "sha256": "1f74cc57ee7b001fd68cab0df942f7f135fea716b4314871aa9d017d263ef647",
+    "contract": "sum negative values",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 257,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -4,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 258,
+    "task": "negative_sum",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "test",
+    "sha256": "a0419cd3a11ffbdf54d9a7af1464733bdb7f02e80714afd6b64875c14dc10f65",
+    "contract": "sum negative values",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 259,
+    "task": "negative_sum",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "test",
+    "sha256": "077686406c4c85151e6271007870311b12065700dd889b42fd7ad4eb6eec3f81",
+    "contract": "sum negative values",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:62: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x<0)s+=x;return s;return (;}\n      |                                                              ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:62: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x<0)s+=x;return s;return (;}\n      |                                                             ~^\n      |                                                              )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 260,
+    "task": "zero_count",
+    "language": "Python",
+    "kind": "reference",
+    "split": "test",
+    "sha256": "0891290662c4de4eabd85304b4c87dbe2217b6a9f21bdb0fcd9ac381a9136347",
+    "contract": "count zero",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 261,
+    "task": "zero_count",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "test",
+    "sha256": "bbce63aa7538238f644f0d7a2b6548be6a91ae0145478481894becd3d259ba52",
+    "contract": "count zero",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 261,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": 2,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 262,
+    "task": "zero_count",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "test",
+    "sha256": "6c6a7b4780431e8025bfa92d021f74146a4512f612cd7395d0ac2ca841ed36c9",
+    "contract": "count zero",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 262,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 263,
+    "task": "zero_count",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "test",
+    "sha256": "67f74f3b61dee2bca05955923a08ba94babf221c4457334ae52890c6f90258a8",
+    "contract": "count zero",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 264,
+    "task": "zero_count",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "test",
+    "sha256": "2fac9c52607b1ce2f9fb795b4f9cc7184c1e92107d2f518d6cf121e5b1502913",
+    "contract": "count zero",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 265,
+    "task": "zero_count",
+    "language": "C++",
+    "kind": "reference",
+    "split": "test",
+    "sha256": "621a3b364b2c933e0f099ebd1a0cdd56920b2d1537e34f4456f01bad48eb174f",
+    "contract": "count zero",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 266,
+    "task": "zero_count",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "test",
+    "sha256": "49f23411c662764955dbd6eb7c192115540893534080eb7f75e9bd8f732ca42b",
+    "contract": "count zero",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 266,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": 2,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 267,
+    "task": "zero_count",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "test",
+    "sha256": "58f7d0796254e5b06bad63f72a0e88074cc1b2aacce3a05a69a70e0b527a058a",
+    "contract": "count zero",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 267,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 268,
+    "task": "zero_count",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "test",
+    "sha256": "0dd892ee1fdd5292f2b3d19c8b07cc7a03fce4eb27806d7b8c68b2c7b8cdbaa4",
+    "contract": "count zero",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 269,
+    "task": "zero_count",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "test",
+    "sha256": "f2f8a316ff431b45dc0925e43261c99f58d3f6e47f588949f114aa046e16c0da",
+    "contract": "count zero",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:62: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x==0)++s;return s;return (;}\n      |                                                              ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:62: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x==0)++s;return s;return (;}\n      |                                                             ~^\n      |                                                              )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 270,
+    "task": "descending_pairs",
+    "language": "Python",
+    "kind": "reference",
+    "split": "test",
+    "sha256": "61103e6b7fdcd9039cb811df75c5b534aa9cf602b009fb8e7721ab338b61f0c8",
+    "contract": "count descending adjacent pairs",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 271,
+    "task": "descending_pairs",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "test",
+    "sha256": "1b18c240eaa52a120273cce0e25fb56288697c8e4249cd913192a89473fb3a69",
+    "contract": "count descending adjacent pairs",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 271,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": 1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 272,
+    "task": "descending_pairs",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "test",
+    "sha256": "903cb0cce151387a72bb61e6b59172cac75ea1a542e45dabbc4baa9febc15fed",
+    "contract": "count descending adjacent pairs",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 272,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 273,
+    "task": "descending_pairs",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "test",
+    "sha256": "6197b1ed9dbb66cd5fd514d4527ddf3b5d587685d0ad6c98106df911744086a9",
+    "contract": "count descending adjacent pairs",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 274,
+    "task": "descending_pairs",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "test",
+    "sha256": "fc93da548f7066790c47b813af416d9ae0c121d06703a5f5148fbb66da74ae1f",
+    "contract": "count descending adjacent pairs",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 275,
+    "task": "descending_pairs",
+    "language": "C++",
+    "kind": "reference",
+    "split": "test",
+    "sha256": "b5920daea8e3607071af9547d35ae4a71bb2d3a58e85a8e3c761e40985950ff4",
+    "contract": "count descending adjacent pairs",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 276,
+    "task": "descending_pairs",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "test",
+    "sha256": "28ee14418abb611bb0e6cbc186a58f4b2c5bc98a7b43db1c3735a03649b526cd",
+    "contract": "count descending adjacent pairs",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 276,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": 1,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 277,
+    "task": "descending_pairs",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "test",
+    "sha256": "fa452d698d1aae18f98d2eef919534bbee9ec62ec96b95e991e7640db2ee4889",
+    "contract": "count descending adjacent pairs",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 277,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 0,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 278,
+    "task": "descending_pairs",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "test",
+    "sha256": "146a6674fca4f7f3b46e105d214e50ee5d9b6b7edebeb0a11db82c4141268062",
+    "contract": "count descending adjacent pairs",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 279,
+    "task": "descending_pairs",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "test",
+    "sha256": "fbc592f825c3ac6332be654117c8777deb840b6be9e91b4a892d8bf67f0566d1",
+    "contract": "count descending adjacent pairs",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:88: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(size_t i=1;i<a.size();++i)if(a[i-1]>a[i])++s;return s;return (;}\n      |                                                                                        ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:88: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(size_t i=1;i<a.size();++i)if(a[i-1]>a[i])++s;return s;return (;}\n      |                                                                                       ~^\n      |                                                                                        )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 280,
+    "task": "nonzero_count",
+    "language": "Python",
+    "kind": "reference",
+    "split": "test",
+    "sha256": "bbce63aa7538238f644f0d7a2b6548be6a91ae0145478481894becd3d259ba52",
+    "contract": "count nonzero",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 281,
+    "task": "nonzero_count",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "test",
+    "sha256": "0891290662c4de4eabd85304b4c87dbe2217b6a9f21bdb0fcd9ac381a9136347",
+    "contract": "count nonzero",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 281,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 2,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 282,
+    "task": "nonzero_count",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "test",
+    "sha256": "634d93e4cd987da7b7a60561f757c587116f35fd61ab13c8a3ce09bcc2de5222",
+    "contract": "count nonzero",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 282,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 283,
+    "task": "nonzero_count",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "test",
+    "sha256": "b17e5780d463b42a90f93efbd55cc55c3587cef559c8a1aa5687e298f0b156b6",
+    "contract": "count nonzero",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 284,
+    "task": "nonzero_count",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "test",
+    "sha256": "d3a77302fa28e20f1314d37d38edbf7c711957d799e5d62775f7082512e9da7f",
+    "contract": "count nonzero",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        6
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 6)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 285,
+    "task": "nonzero_count",
+    "language": "C++",
+    "kind": "reference",
+    "split": "test",
+    "sha256": "49f23411c662764955dbd6eb7c192115540893534080eb7f75e9bd8f732ca42b",
+    "contract": "count nonzero",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 286,
+    "task": "nonzero_count",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "test",
+    "sha256": "621a3b364b2c933e0f099ebd1a0cdd56920b2d1537e34f4456f01bad48eb174f",
+    "contract": "count nonzero",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 286,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 2,
+      "actual": 0,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 287,
+    "task": "nonzero_count",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "test",
+    "sha256": "3cf6c9496e6321c94316e90c457b13ddc979550bb9bfc6f7045d4bed726ca930",
+    "contract": "count nonzero",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 287,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": 2,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 288,
+    "task": "nonzero_count",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "test",
+    "sha256": "96a9a4dfb8ea5f357c328c48395cfccf098faa807cdbe20cfc5c8984cd5dfaf8",
+    "contract": "count nonzero",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 289,
+    "task": "nonzero_count",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "test",
+    "sha256": "1fca7b9dde14d6302d0ffdba8aff392b5066a52de824e38b75fe18eebbf9a73b",
+    "contract": "count nonzero",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:62: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x!=0)++s;return s;return (;}\n      |                                                              ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:62: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)if(x!=0)++s;return s;return (;}\n      |                                                             ~^\n      |                                                              )\n",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 290,
+    "task": "sum_cubes",
+    "language": "Python",
+    "kind": "reference",
+    "split": "test",
+    "sha256": "137dc42a657fccd6d21617716603f4597c30d1b3d5a1ce568e3addf70828ab24",
+    "contract": "sum cubes",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 291,
+    "task": "sum_cubes",
+    "language": "Python",
+    "kind": "internal_mutation",
+    "split": "test",
+    "sha256": "0181c6ee9035bea9b803245ee6dfd52b685fa2055161236a8e9fc6a40a44701c",
+    "contract": "sum cubes",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 291,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -16,
+      "actual": 8,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 292,
+    "task": "sum_cubes",
+    "language": "Python",
+    "kind": "boundary_mutation",
+    "split": "test",
+    "sha256": "e118cb6b5c253a2b6b281c1b4e79af214c23d401587a6ef1475f04d671910a29",
+    "contract": "sum cubes",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 292,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -16,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 293,
+    "task": "sum_cubes",
+    "language": "Python",
+    "kind": "neutral_mutation",
+    "split": "test",
+    "sha256": "000a8be0f58cfed37b639dcbdbd9df41854e5cbc4aa5d609996f64e07395f92f",
+    "contract": "sum cubes",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 294,
+    "task": "sum_cubes",
+    "language": "Python",
+    "kind": "syntax_mutation",
+    "split": "test",
+    "sha256": "cafaeea228d9bff87dadccbe9e6690382ae78eac4861d7f42f5944159ac0a6d2",
+    "contract": "sum cubes",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "syntax_error",
+        5
+      ]
+    ],
+    "legacy": [
+      "syntax_error"
+    ],
+    "compile_ok": false,
+    "compiler_diagnostic": "'(' was never closed (<fixture>, line 5)",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 295,
+    "task": "sum_cubes",
+    "language": "C++",
+    "kind": "reference",
+    "split": "test",
+    "sha256": "77c75f155924a6852394bb28b3b26a2b986ab23e9da100afc34b7f2bcda46fa1",
+    "contract": "sum cubes",
+    "label": "reference",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 296,
+    "task": "sum_cubes",
+    "language": "C++",
+    "kind": "internal_mutation",
+    "split": "test",
+    "sha256": "f88fb0381cf1e34a9a737c344bcc0d068c6cb419bc975c963841522985e12885",
+    "contract": "sum cubes",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 296,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -16,
+      "actual": 8,
+      "status": "wrong_output"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 297,
+    "task": "sum_cubes",
+    "language": "C++",
+    "kind": "boundary_mutation",
+    "split": "test",
+    "sha256": "2ba9971bb05995b88fa345e0ea42425eb1371622091fef5368c2b1d10ce3258a",
+    "contract": "sum cubes",
+    "label": "confirmed_defective",
+    "witness": {
+      "id": 297,
+      "input": [
+        -2,
+        -2
+      ],
+      "expected": -16,
+      "actual": null,
+      "status": "runtime_exception"
+    },
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": true
+  },
+  {
+    "id": 298,
+    "task": "sum_cubes",
+    "language": "C++",
+    "kind": "neutral_mutation",
+    "split": "test",
+    "sha256": "612bd5c6aaac47c5fa0fe8fbf87aee04b1d44386c8b41478b8473d924880ff21",
+    "contract": "sum cubes",
+    "label": "equivalent_by_construction",
+    "witness": null,
+    "static": [],
+    "legacy": [],
+    "compile_ok": true,
+    "compiler_diagnostic": "",
+    "infra": null,
+    "functional_flag": false
+  },
+  {
+    "id": 299,
+    "task": "sum_cubes",
+    "language": "C++",
+    "kind": "syntax_mutation",
+    "split": "test",
+    "sha256": "0dbbc6a4585b55889f5278603e8dda93f0fb87c1815a0455e57475fcce860ec7",
+    "contract": "sum cubes",
+    "label": "syntax_invalid",
+    "witness": null,
+    "static": [
+      [
+        "delimiter_mismatch",
+        0
+      ],
+      [
+        "delimiter_mismatch",
+        1
+      ]
+    ],
+    "legacy": [],
+    "compile_ok": false,
+    "compiler_diagnostic": "/tmp/tmpwjgwu_8l/invalid.cpp: In function \u2018ll solve(V)\u2019:\n/tmp/tmpwjgwu_8l/invalid.cpp:8:59: error: expected primary-expression before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)s+=x*x*x;return s;return (;}\n      |                                                           ^\n/tmp/tmpwjgwu_8l/invalid.cpp:8:59: error: expected \u2018)\u2019 before \u2018;\u2019 token\n    8 | ll solve(V a){ll s=0;for(ll x:a)s+=x*x*x;return s;return (;}\n      |                                                          ~^\n      |                                                           )\n",
+    "infra": null,
+    "functional_flag": false
+  }
+]
