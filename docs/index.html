@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeCoach — Interactive Apps</title>
+<style>
+:root{--bg:#ffffff;--panel:#f4f8fd;--line:#bcd4ea;--text:#12365e;--muted:#48688c;--accent:#1e5fa8;--accent2:#3f85d4;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Times New Roman',Times,serif;min-height:100vh;padding:34px 22px;max-width:1000px;margin:0 auto}
+h1{font-size:1.7rem}
+.sub{color:var(--muted);font-size:1rem;margin-top:8px;line-height:1.55}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+a.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-decoration:none;color:var(--text);transition:border-color .15s}
+a.card:hover{border-color:var(--accent)}
+a.card h2{font-size:1.1rem;color:var(--accent);margin-bottom:8px}
+a.card p{font-size:.93rem;line-height:1.55;color:var(--text)}
+a.card .tag{display:inline-block;margin-top:10px;font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:#fff}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:.88rem;color:var(--muted);margin-top:24px;line-height:1.6}
+footer{color:var(--muted);font-size:.82rem;margin-top:26px;line-height:1.6;text-align:center}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<h1>CodeCoach — Interactive Apps</h1>
+<div class="sub">Student-facing applications built on the TLT multi-agent learning assistant research platform (V3–V5). Everything runs in your browser; Python executes in a WebAssembly sandbox and no code is sent to any server.</div>
+<div class="grid">
+  <a class="card" href="student_test_lab.html">
+    <h2>CodeCoach Arena V4</h2>
+    <p>Solve the 30 research catalog tasks against the frozen V4 analyzer and the exact 30 scored research cases per task. Challenge mode, Mutant Hunt, six-detector dashboard, XP and badges.</p>
+    <span class="tag">V4 · challenge game · Python runs in-browser</span>
+  </a>
+  <a class="card" href="code_clinic.html">
+    <h2>CodeCoach Code Clinic</h2>
+    <p>Paste any Python or C++ code: validate it, verify it with your own test cases, find the bug with highlighted lines, and fix it with progressive hints. C++ compilation needs the optional local compile service.</p>
+    <span class="tag">free-form debugging workbench</span>
+  </a>
+  <a class="card" href="codecoach_arena.html">
+    <h2>CodeCoach Arena (V3)</h2>
+    <p>The original arena: practice and bug-hunt modes over the V3 research task catalog with the AI agent pipeline.</p>
+    <span class="tag">V3 · original arena</span>
+  </a>
+  <a class="card" href="Code_Coach_v5.html">
+    <h2>Code_Coach_v5 — Run Report</h2>
+    <p>Full V5 rebuild report: Clang AST diagnostics (12/12), OS isolation checks (7/7), Unicode and object-lifecycle tests, external-data pilot, curriculum alignment and LLM model integration.</p>
+    <span class="tag">V5 · research report</span>
+  </a>
+</div>
+<div class="note">Note for the Code Clinic: the in-browser Python path works everywhere. The C++ compile-and-run path calls a local service on your machine (<code>py compile_server.py</code>, port 8174, from the repository's <code>v4/</code> folder); without it the Clinic falls back to static lexical review automatically.</div>
+<footer>CodeCoach research prototype — not a grading system · source: <a href="https://github.com/recentblockchain/Code_Coach">github.com/recentblockchain/Code_Coach</a></footer>
+</body>
+</html>

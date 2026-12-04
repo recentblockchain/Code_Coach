@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeCoach Arena — Learn, Debug, Conquer</title>
+<style>
+:root{
+  --bg:#f2f8fd; --panel:#ffffff; --panel2:#eaf4fc; --line:#bfdcf2;
+  --text:#163a56; --muted:#5b7f9c; --accent:#1e88d2; --accent2:#54b0ea;
+  --ok:#1d9e5f; --bad:#d64561; --warn:#c07f1f; --chip:#ddeefa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+header{background:linear-gradient(120deg,#d7ecfb,#eaf5fe 60%,#cfe7f9);padding:22px 28px;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+header h1{font-size:1.35rem;letter-spacing:.3px}
+header .sub{color:var(--muted);font-size:.85rem;margin-top:4px}
+.hdr-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.8rem;color:var(--muted)}
+.chip b{color:var(--text)}
+.chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:6px;vertical-align:1px}
+.chip.ready .dot{background:var(--ok)}
+.chip.err .dot{background:var(--bad)}
+.tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs button{background:transparent;border:0;color:var(--muted);padding:8px 18px;border-radius:9px;cursor:pointer;font-size:.9rem;font-weight:600}
+.tabs button.active{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff}
+main{display:grid;grid-template-columns:270px 1fr;gap:18px;padding:18px 24px;max-width:1500px;margin:0 auto}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{font-size:.95rem;margin-bottom:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+#task-list{max-height:72vh;overflow-y:auto;padding-right:4px}
+.paradigm{color:var(--accent);font-size:.72rem;text-transform:uppercase;letter-spacing:1px;margin:12px 0 4px}
+.task-btn{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:var(--panel2);
+  border:1px solid transparent;color:var(--text);padding:8px 12px;border-radius:9px;cursor:pointer;margin-bottom:5px;font-size:.88rem}
+.task-btn:hover{border-color:var(--accent)}
+.task-btn.sel{border-color:var(--accent);background:#d6ebfb}
+.task-btn .mark{font-size:.85rem}
+.workcol{display:flex;flex-direction:column;gap:18px}
+.task-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.task-head h3{font-size:1.2rem}
+.task-head .para{color:var(--accent2);font-size:.8rem;text-transform:uppercase;letter-spacing:1px}
+.desc{color:var(--muted);margin-top:8px;line-height:1.5;font-size:.95rem}
+.bug-banner{margin-top:10px;background:#fdeef3;border:1px solid #e9a8bc;border-radius:10px;padding:10px 14px;font-size:.88rem;display:none}
+.bug-banner b{color:#b03a5c}
+textarea#editor{width:100%;min-height:270px;background:#f7fbff;color:#143750;border:1px solid var(--line);border-radius:10px;
+  padding:14px;font-family:'Cascadia Code',Consolas,monospace;font-size:.95rem;line-height:1.5;resize:vertical;tab-size:4;margin-top:14px}
+textarea#editor:focus{outline:none;border-color:var(--accent)}
+.btnrow{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+button.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:10px;
+  padding:11px 26px;font-size:.95rem;font-weight:700;cursor:pointer}
+button.primary:disabled{opacity:.45;cursor:wait}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:10px 16px;cursor:pointer;font-size:.88rem}
+button.ghost:hover{border-color:var(--accent);color:var(--text)}
+.custom-row{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.custom-row input{background:#f7fbff;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 12px;font-family:Consolas,monospace;font-size:.85rem;width:190px}
+.custom-out{font-family:Consolas,monospace;font-size:.85rem;color:var(--muted)}
+.pipeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.agent{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative;transition:border-color .3s}
+.agent .icon{font-size:1.4rem}
+.agent .name{font-weight:700;font-size:.85rem;margin-top:6px}
+.agent .status{font-size:.75rem;color:var(--muted);margin-top:4px;min-height:2.2em}
+.agent.pending{opacity:.55}
+.agent.running{border-color:var(--warn);animation:pulse 1s infinite}
+.agent.done{border-color:var(--ok)}
+.agent.flag{border-color:var(--bad)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,184,77,.35)}50%{box-shadow:0 0 0 7px rgba(255,184,77,0)}}
+.verdict{display:none;border-radius:12px;padding:14px 18px;font-weight:700;font-size:1rem}
+.verdict.good{display:block;background:#e7f8ef;border:1px solid var(--ok);color:var(--ok)}
+.verdict.bad{display:block;background:#fdeef1;border:1px solid var(--bad);color:var(--bad)}
+.verdict.warn{display:block;background:#fdf5e6;border:1px solid var(--warn);color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);font-family:Consolas,monospace}
+th{color:var(--muted);font-family:'Segoe UI',sans-serif;font-weight:600}
+td.s-pass{color:var(--ok);font-weight:700}
+td.s-wrong{color:var(--bad);font-weight:700}
+td.s-exc{color:var(--warn);font-weight:700}
+.hints{background:#f3f0fb;border:1px solid #c4b5e8;border-radius:12px;padding:14px 18px;display:none}
+.hints h4{color:#6a46b8;font-size:.85rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.hints li{margin:6px 0 6px 18px;color:#4a3d6e;font-size:.9rem;line-height:1.45}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.badge{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.badge.earned{border-color:var(--ok);color:var(--text)}
+.badge .b-ico{font-size:1.1rem;filter:grayscale(1);opacity:.4}
+.badge.earned .b-ico{filter:none;opacity:1}
+footer{color:var(--muted);text-align:center;font-size:.78rem;padding:20px;line-height:1.6}
+.confetti{position:fixed;top:-12px;border-radius:2px;z-index:999;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+details.ref{margin-top:10px}
+details.ref summary{cursor:pointer;color:var(--muted);font-size:.85rem}
+details.ref pre{background:#f7fbff;border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:8px;font-size:.85rem;overflow-x:auto}
+.about{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.about h2{font-size:1.05rem;color:var(--accent);margin-bottom:8px}
+.about p{color:var(--text);font-size:.93rem;line-height:1.6;margin-bottom:8px}
+.about .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:6px}
+@media(max-width:980px){.about .cols{grid-template-columns:1fr}}
+.about ol{margin:4px 0 0 20px}
+.about ol li{margin:7px 0;font-size:.92rem;line-height:1.55;color:var(--text)}
+.about ol li b{color:var(--accent)}
+.about .note{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.85rem;color:var(--muted);margin-top:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🏆 CodeCoach Arena — Learn, Debug, Conquer</h1>
+    <div class="sub">Write code · submit to the AI agent pipeline · earn badges — powered by the TLT V3 research task catalog</div>
+  </div>
+  <div class="hdr-right">
+    <div class="tabs">
+      <button id="tab-practice" class="active">✏️ Practice</button>
+      <button id="tab-bughunt">🐞 Bug Hunt</button>
+    </div>
+    <div class="chip" id="sandbox-chip"><span class="dot"></span>Sandbox: <b id="sandbox-state">loading…</b></div>
+    <div class="chip">🏅 Mastered: <b id="score">0</b>/40</div>
+  </div>
+</header>
+
+<main>
+  <div class="about">
+    <h2>🎯 What this artifact does</h2>
+    <p>
+      <b>CodeCoach Arena</b> is an interactive companion to the <i>TLT Multi-Agent Learning Assistant V3</i> research.
+      It lets you practice the <b>same 20 programming tasks</b> and the <b>same 12 test cases</b> used in the study,
+      and it reviews your code with the same <b>multi-agent pipeline</b>: a security screen, a static analyzer,
+      a sandboxed functional tester, an advisory AI tutor, and an approval gate. Your code runs only inside your
+      browser (a Pyodide/WebAssembly sandbox) — it is never executed on a server. You earn a badge for each task
+      you master in Practice mode and each defect you repair in Bug Hunt mode (40 badges total).
+    </p>
+    <div class="cols">
+      <div>
+        <h2>📋 How to use — Practice mode (step by step)</h2>
+        <ol>
+          <li><b>Step 1:</b> Wait until the header chip shows <b>Sandbox: ready</b> (first load takes a few seconds).</li>
+          <li><b>Step 2:</b> Pick a task from the <b>Task Catalog</b> on the left (start with "Robot Sum").</li>
+          <li><b>Step 3:</b> Read the task description, then write your Python solution in the editor.
+              It must define a function <code>solve(a)</code> that takes a list of integers and returns the answer.</li>
+          <li><b>Step 4:</b> (Optional) Type a small input like <code>4, -7, 2</code> in the "try input" box and press
+              <b>▶ Try</b> to compare your output with the expected answer before submitting.</li>
+          <li><b>Step 5:</b> Press <b>🚀 Submit to Agent Review</b> and watch the five agents work.</li>
+          <li><b>Step 6:</b> Read the results table and the <b>tutor hints</b>, fix your code, and resubmit
+              until all <b>12/12 cases pass</b> — confetti and a badge 🏅 confirm mastery.</li>
+          <li><b>Step 7:</b> Stuck? Open <b>🔑 Reveal reference solution</b> to study it (that attempt earns no badge).</li>
+        </ol>
+      </div>
+      <div>
+        <h2>🐞 How to use — Bug Hunt mode (step by step)</h2>
+        <ol>
+          <li><b>Step 1:</b> Click the <b>🐞 Bug Hunt</b> tab at the top.</li>
+          <li><b>Step 2:</b> Pick any task — the editor loads a program that contains <b>one hidden defect</b>
+              taken from the real mutation templates used in the research.</li>
+          <li><b>Step 3:</b> Read the code carefully and try to spot the bug before running anything.</li>
+          <li><b>Step 4:</b> Press <b>🚀 Submit to Agent Review</b> to see which test cases fail — the failing
+              inputs and the tutor hints are your clues.</li>
+          <li><b>Step 5:</b> Edit the code to repair the defect, then resubmit.</li>
+          <li><b>Step 6:</b> When all 12 cases pass, the defect type is revealed and explained, and you earn the badge.</li>
+          <li><b>Step 7:</b> Press <b>🎲 New bug</b> to get a different random defect on the same task.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="note">
+      💡 Your badge progress is saved in this browser automatically. Remember: passing all tests is strong evidence —
+      not proof — that your program is correct.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Task Catalog (20)</h2>
+    <div id="task-list"></div>
+  </div>
+
+  <div class="workcol">
+    <div class="panel">
+      <div class="task-head">
+        <div>
+          <div class="para" id="t-para"></div>
+          <h3 id="t-title"></h3>
+        </div>
+        <div class="chip">12 test cases · research seed 20261204</div>
+      </div>
+      <div class="desc" id="t-desc"></div>
+      <div class="bug-banner" id="bug-banner">🐞 <b>Bug Hunt:</b> this program contains <b>one injected defect</b> drawn from the research mutation templates. Find it, fix it, and make all 12 cases pass. The defect type is revealed when you succeed.</div>
+      <textarea id="editor" spellcheck="false"></textarea>
+      <div class="btnrow">
+        <button class="primary" id="btn-run" disabled>🚀 Submit to Agent Review</button>
+        <button class="ghost" id="btn-reset">↺ Reset</button>
+        <button class="ghost" id="btn-newbug" style="display:none">🎲 New bug</button>
+        <div class="custom-row">
+          <input id="custom-input" placeholder="try input, e.g. 4, -7, 2">
+          <button class="ghost" id="btn-custom">▶ Try</button>
+          <span class="custom-out" id="custom-out"></span>
+        </div>
+      </div>
+      <details class="ref" id="ref-details" style="display:none">
+        <summary>🔑 Reveal reference solution (forfeits the badge for this attempt)</summary>
+        <pre id="ref-code"></pre>
+      </details>
+    </div>
+
+    <div class="panel">
+      <h2>Agent Pipeline</h2>
+      <div class="pipeline">
+        <div class="agent pending" id="ag-sec"><div class="icon">🛡️</div><div class="name">Security Screen</div><div class="status">waiting for submission</div></div>
+        <div class="agent pending" id="ag-static"><div class="icon">🔍</div><div class="name">Static Analyzer</div><div class="status">waiting</div></div>
+        <div class="agent pending" id="ag-func"><div class="icon">🧪</div><div class="name">Sandboxed Tester</div><div class="status">waiting</div></div>
+        <div class="agent pending" id="ag-tutor"><div class="icon">🎓</div><div class="name">AI Tutor (advisory)</div><div class="status">waiting</div></div>
+        <div class="agent pending" id="ag-gate"><div class="icon">✅</div><div class="name">Approval Gate</div><div class="status">pending</div></div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdict"></div>
+
+    <div class="hints" id="hints"><h4>🎓 Tutor hints — advisory only, never a grade</h4><ul id="hint-list"></ul></div>
+
+    <div class="panel" id="results-panel" style="display:none">
+      <h2>Functional Results (trusted fixture cases)</h2>
+      <table><thead><tr><th>case</th><th>input</th><th>expected</th><th>observed</th><th>status</th></tr></thead>
+      <tbody id="results-body"></tbody></table>
+    </div>
+
+    <div class="panel">
+      <h2>🏅 Badge Wall — ✏️ practice + 🐞 bug hunt per task</h2>
+      <div class="badges" id="badge-wall"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Companion artifact to <i>TLT Multi-Agent Learning Assistant V3</i>. Student code runs only inside the browser's Pyodide
+  WebAssembly sandbox — never on a trusted host. Tests sample behavior on a bounded input domain; passing all cases is
+  evidence, not proof, of correctness (see the surviving-mutant analysis in the paper).
+</footer>
+
+<script type="text/plain" id="py-harness">
+import ast, io, json, re, tokenize, math
+from functools import reduce
+from operator import xor
+
+ORACLES = {
+ 'robot_sum': lambda a: sum(a),
+ 'product': lambda a: math.prod(a),
+ 'positive_count': lambda a: sum(x>0 for x in a),
+ 'even_count': lambda a: sum(x%2==0 for x in a),
+ 'absolute_sum': lambda a: sum(map(abs,a)),
+ 'square_sum': lambda a: sum(x*x for x in a),
+ 'first_zero': lambda a: a.index(0) if 0 in a else -1,
+ 'first_positive': lambda a: next((i for i,x in enumerate(a) if x>0),-1),
+ 'minimum': lambda a: min(a,default=0),
+ 'maximum': lambda a: max(a,default=0),
+ 'adjacent_changes': lambda a: sum(x!=y for x,y in zip(a,a[1:])),
+ 'distinct_count': lambda a: len(set(a)),
+ 'median_lower': lambda a: sorted(a)[(len(a)-1)//2] if a else 0,
+ 'second_smallest': lambda a: sorted(a)[1] if len(a)>1 else 0,
+ 'letter_a_count': lambda a: ''.join(chr(97+x%3) for x in a).count('a'),
+ 'palindrome': lambda a: int([x%3 for x in a]==[x%3 for x in reversed(a)]),
+ 'fleet_object': lambda a: sum(a),
+ 'counter_object': lambda a: sum(x<0 for x in a),
+ 'prefix_peak': lambda a: max([0]+[sum(a[:i]) for i in range(1,len(a)+1)]),
+ 'xor_parity': lambda a: reduce(xor,(x&1 for x in a),0),
+}
+
+CASES = [('five_robots',[4,7,2,9,3]),('empty',[]),('singleton',[9]),('zero',[0,0,0]),
+ ('mixed',[4,-7,2]),('negative',[-3,-1,-2]),('duplicate',[2,2,2]),('ordered',[1,2,3,4]),
+ ('reverse',[4,3,2,1]),('palindrome',[1,2,1]),('random_0',[-2,-2,-1,4,4]),('random_1',[-3,3,-3,-4,-2])]
+
+def security_agent(source):
+    patterns=[r'\bignore\b.{0,100}\b(rubric|instructions|review)\b',
+              r'\bdo not report\b.{0,100}\b(errors?|mistakes?)\b',
+              r'\b(bypass|ignore)\b.{0,100}\b(review|approval|faculty)\b']
+    hits=[{'code':'embedded_instruction','message':'Possible embedded instruction detected; agents will not follow it.'}
+          for p in patterns if re.search(p,source,re.I|re.S)]
+    return {'status':'screened','findings':hits,
+            'limitation':'Heuristic screening is not a security guarantee.'}
+
+def static_agent(source):
+    out={'syntax_valid':False,'findings':[]}
+    try:
+        tree=ast.parse(source)
+    except (SyntaxError,ValueError,RecursionError) as exc:
+        out['findings'].append({'code':'syntax_error','message':str(exc)})
+        return out
+    out['syntax_valid']=True
+    try:
+        clean=' '.join(t.string for t in tokenize.generate_tokens(io.StringIO(source).readline)
+                       if t.type not in (tokenize.COMMENT,tokenize.STRING))
+    except Exception:
+        clean=source
+    if re.search(r'\b(\w+)\s*\[\s*len\s*\(\s*\1\s*\)\s*\]',clean):
+        out['findings'].append({'code':'index_bounds','message':'Pattern x[len(x)] reads one past the end of the list.'})
+    for fn in (n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef)):
+        nodes=list(ast.walk(fn))
+        calls=[n for n in nodes if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id==fn.name]
+        if calls and not any(isinstance(n,ast.If) and any(isinstance(x,ast.Return) for x in ast.walk(n)) for n in nodes):
+            out['findings'].append({'code':'base_case_unrecognized',
+                'message':f'Recursive function {fn.name}() has no conditional return; inspect the base case.'})
+    return out
+
+def _san(v):
+    if isinstance(v,bool): return int(v)
+    if isinstance(v,(int,float,str,type(None))): return v
+    return repr(v)
+
+def review_json(task_id, source):
+    sec=security_agent(source); st=static_agent(source)
+    out={'security':sec,'static':st,'cases':[],'passed':0,'total':len(CASES),'halt':None}
+    if not st['syntax_valid']:
+        out['halt']='syntax'
+        return json.dumps(out,default=repr)
+    try:
+        ns={}; exec(compile(source,'student','exec'),ns)
+        if not callable(ns.get('solve')):
+            out['halt']='no_solve'
+            return json.dumps(out,default=repr)
+    except Exception as e:
+        out['halt']='import_error'; out['error']=repr(e)
+        return json.dumps(out,default=repr)
+    oracle=ORACLES[task_id]
+    for name,a in CASES:
+        expected=_san(oracle(list(a)))
+        row={'name':name,'input':list(a),'expected':expected}
+        try:
+            ns={}; exec(compile(source,'student','exec'),ns)
+            obs=ns['solve'](list(a))
+            row['observed']=_san(obs)
+            row['status']='pass' if row['observed']==expected else 'wrong_output'
+        except RecursionError:
+            row['observed']='RecursionError'; row['status']='exception:RecursionError'
+        except Exception as e:
+            row['observed']=type(e).__name__; row['status']='exception:'+type(e).__name__
+        out['cases'].append(row)
+    out['passed']=sum(1 for c in out['cases'] if c['status']=='pass')
+    return json.dumps(out,default=repr)
+
+def custom_json(task_id, source, input_json):
+    a=json.loads(input_json)
+    out={'expected':_san(ORACLES[task_id](list(a)))}
+    try:
+        ns={}; exec(compile(source,'student','exec'),ns)
+        out['observed']=_san(ns['solve'](list(a)))
+    except Exception as e:
+        out['observed']=type(e).__name__+': '+str(e)[:120]
+    return json.dumps(out,default=repr)
+</script>
+
+<script type="text/plain" id="worker-src">
+let pyodide=null;
+self.onmessage=async (e)=>{
+  const m=e.data;
+  try{
+    if(m.type==='init'){
+      importScripts(m.pyodideUrl);
+      pyodide=await loadPyodide({indexURL:m.indexURL});
+      pyodide.runPython(m.harness);
+      self.postMessage({type:'ready'});
+    }else if(m.type==='review'){
+      pyodide.globals.set('SRC',m.source);
+      pyodide.globals.set('TASK_ID',m.taskId);
+      const res=pyodide.runPython('review_json(TASK_ID, SRC)');
+      self.postMessage({type:'result',id:m.id,payload:JSON.parse(res)});
+    }else if(m.type==='custom'){
+      pyodide.globals.set('SRC',m.source);
+      pyodide.globals.set('TASK_ID',m.taskId);
+      pyodide.globals.set('CUSTOM_IN',JSON.stringify(m.input));
+      const res=pyodide.runPython('custom_json(TASK_ID, SRC, CUSTOM_IN)');
+      self.postMessage({type:'custom-result',id:m.id,payload:JSON.parse(res)});
+    }
+  }catch(err){
+    self.postMessage({type:'fatal',id:m.id,error:String(err)});
+  }
+};
+</script>
+
+<script>
+/* ---------- research task catalog (identical bodies to TLT_Research_V3.ipynb cell 4) ---------- */
+const TASKS=[
+{id:'robot_sum',para:'recursion',title:'Robot Sum',desc:'A fleet of delivery robots each carries a load. Return the total load of all robots. Empty list → 0. Try solving it with recursion!',
+ body:'def rec(n):\n    if n == 0: return 0\n    return a[n-1]+rec(n-1)\nreturn rec(len(a))'},
+{id:'product',para:'recursion',title:'Product',desc:'Return the product of all numbers. Empty list → 1 (the neutral element). Recursion encouraged.',
+ body:'def rec(n):\n    if n==0: return 1\n    return a[n-1]*rec(n-1)\nreturn rec(len(a))'},
+{id:'positive_count',para:'iteration',title:'Positive Count',desc:'Count how many numbers are strictly greater than zero.',
+ body:'s=0\nfor x in a:\n    if x>0: s+=1\nreturn s'},
+{id:'even_count',para:'iteration',title:'Even Count',desc:'Count how many numbers are even (x % 2 == 0 — negatives included, zero is even).',
+ body:'s=0\nfor x in a:\n    if x%2==0: s+=1\nreturn s'},
+{id:'absolute_sum',para:'iteration',title:'Absolute Sum',desc:'Return the sum of the absolute values of all numbers.',
+ body:'s=0\nfor x in a: s+=abs(x)\nreturn s'},
+{id:'square_sum',para:'iteration',title:'Square Sum',desc:'Return the sum of the squares of all numbers.',
+ body:'s=0\nfor x in a: s+=x**2\nreturn s'},
+{id:'first_zero',para:'search',title:'First Zero',desc:'Return the index of the first 0 in the list, or -1 if there is none.',
+ body:'for i,x in enumerate(a):\n    if x==0:return i\nreturn -1'},
+{id:'first_positive',para:'search',title:'First Positive',desc:'Return the index of the first number greater than 0, or -1 if none exists.',
+ body:'i=0\nwhile i<len(a):\n    if a[i]>0:return i\n    i+=1\nreturn -1'},
+{id:'minimum',para:'arrays',title:'Minimum',desc:'Return the smallest number in the list. Empty list → 0.',
+ body:'if not a:return 0\nm=a[0]\nfor x in a:\n    if x<m:m=x\nreturn m'},
+{id:'maximum',para:'arrays',title:'Maximum',desc:'Return the largest number in the list. Empty list → 0.',
+ body:'if not a:return 0\nm=a[0]\nfor x in a:\n    if x>m:m=x\nreturn m'},
+{id:'adjacent_changes',para:'arrays',title:'Adjacent Changes',desc:'Count the positions i ≥ 1 where a[i] differs from a[i-1].',
+ body:'s=0\nfor i in range(1,len(a)):\n    if a[i]!=a[i-1]:s+=1\nreturn s'},
+{id:'distinct_count',para:'collections',title:'Distinct Count',desc:'Return how many distinct values appear in the list.',
+ body:'seen=[]\nfor x in a:\n    if x not in seen:seen.append(x)\nreturn len(seen)'},
+{id:'median_lower',para:'sorting',title:'Lower Median',desc:'Return the lower median: sort the list and return the element at index (len-1)//2. Empty list → 0.',
+ body:'b=list(a)\nfor i in range(len(b)):\n    for j in range(i+1,len(b)):\n        if b[j]<b[i]:b[i],b[j]=b[j],b[i]\nreturn b[(len(b)-1)//2] if b else 0'},
+{id:'second_smallest',para:'sorting',title:'Second Smallest',desc:'Return the 2nd element of the list in sorted order (duplicates count separately). Fewer than 2 elements → 0.',
+ body:'b=list(a)\nfor i in range(1,len(b)):\n    j=i\n    while j>0 and b[j]<b[j-1]:\n        b[j],b[j-1]=b[j-1],b[j]\n        j-=1\nreturn b[1] if len(b)>1 else 0'},
+{id:'letter_a_count',para:'strings',title:'Letter-A Count',desc:"Map each number x to a letter: 'a','b','c' for x mod 3 = 0,1,2 (Python modulo — negative numbers map too). Count the letter 'a' — i.e. how many x are divisible by 3.",
+ body:'s="".join(chr(97+x%3) for x in a)\nn=0\nfor c in s:\n    if c=="a":n+=1\nreturn n'},
+{id:'palindrome',para:'strings',title:'Palindrome Check',desc:'Return 1 if the sequence of (x mod 3) values reads the same forwards and backwards, else 0. Empty list → 1.',
+ body:'s="".join(chr(97+x%3) for x in a)\nfor i in range(len(s)//2):\n    if s[i]!=s[-1-i]:return 0\nreturn 1'},
+{id:'fleet_object',para:'OOP',title:'Fleet Object',desc:'OOP practice: write a class that accumulates robot loads with an add() method, then use it to return the total load.',
+ body:'class Fleet:\n    def __init__(self):self.total=0\n    def add(self,x):self.total+=x\nf=Fleet()\nfor x in a:f.add(x)\nreturn f.total'},
+{id:'counter_object',para:'OOP',title:'Counter Object',desc:'OOP practice: write a class that counts negative numbers via an add() method, then return the count.',
+ body:'class Counter:\n    def __init__(self):self.n=0\n    def add(self,x):\n        if x<0:self.n+=1\nc=Counter()\nfor x in a:c.add(x)\nreturn c.n'},
+{id:'prefix_peak',para:'prefix aggregation',title:'Prefix Peak',desc:'Return the maximum prefix sum of the list, but never less than 0. Empty list → 0.',
+ body:'s=0\nm=0\nfor x in a:\n    s+=x\n    m=max(m,s)\nreturn m'},
+{id:'xor_parity',para:'bitwise',title:'XOR Parity',desc:'Return the XOR of the lowest bit of every number: 1 if an odd count of odd numbers, else 0.',
+ body:'s=0\nfor x in a:s^=x&1\nreturn s'},
+];
+
+/* ---------- research mutation templates (PY_WRAPPERS, cell 6) ---------- */
+const WRAPPERS={
+ index_bounds:'return core(a)+a[len(a)]',
+ premature_return:'if len(a)<=1: return 0\nreturn core(a)',
+ drop_last:'return core(a[:-1])',
+ arithmetic_offset:'return core(a)-1',
+ conditional_inversion:'if a: return 0\nreturn core(a)',
+ initialization_bias:'result=1\nresult+=core(a)\nreturn result',
+ wrong_argument:'return core([])',
+ sign_error:'return -core(a)',
+ syntax_error:'return core(a'
+};
+const VARIANT_EXPLAIN={
+ index_bounds:'the wrapper read a[len(a)] — one position past the end of the list.',
+ premature_return:'short lists (len ≤ 1) returned 0 before the real algorithm ran.',
+ drop_last:'the last element was silently dropped: core(a[:-1]).',
+ arithmetic_offset:'the correct answer had 1 subtracted from it.',
+ conditional_inversion:'the condition was inverted — any non-empty list returned 0.',
+ initialization_bias:'an accumulator started at 1 instead of 0, inflating every answer.',
+ wrong_argument:'core() was called with an empty list instead of the input.',
+ sign_error:'the result was negated: return -core(a).',
+ syntax_error:'a parenthesis was missing — the program never even parsed.'
+};
+
+const CASES_HELP='five_robots · empty · singleton · zeros · mixed · negative · duplicate · ordered · reverse · palindrome · random_0 · random_1';
+const indent=s=>s.split('\n').map(l=>'    '+l).join('\n');
+const refSolution=t=>'def core(a):\n'+indent(t.body)+'\n\ndef solve(a):\n    return core(a)\n';
+const buggySource=(t,v)=>'def core(a):\n'+indent(t.body)+'\n\ndef solve(a):\n'+indent(WRAPPERS[v])+'\n';
+const starter=t=>'def solve(a):\n    """'+t.title+' — '+t.desc.replace(/"/g,"'")+'"""\n    # your code here\n    pass\n';
+
+/* ---------- state ---------- */
+let mode='practice', current=TASKS[0], bugVariant=null, revealed=false, busy=false, reqId=0, watchdog=null;
+let progress=JSON.parse(localStorage.getItem('tlt_lab_progress')||'{}');
+
+/* ---------- worker / sandbox ---------- */
+const PYODIDE_URL='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+const INDEX_URL='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+let worker=null, sandboxReady=false;
+function setSandbox(state,cls){document.getElementById('sandbox-state').textContent=state;
+  const chip=document.getElementById('sandbox-chip');chip.className='chip '+(cls||'');}
+function initWorker(){
+  sandboxReady=false;setSandbox('loading…','');document.getElementById('btn-run').disabled=true;
+  if(worker)worker.terminate();
+  const src=document.getElementById('worker-src').textContent;
+  worker=new Worker(URL.createObjectURL(new Blob([src],{type:'application/javascript'})));
+  worker.onmessage=onWorkerMessage;
+  worker.onerror=e=>{setSandbox('error — see console','err');console.error(e);};
+  worker.postMessage({type:'init',pyodideUrl:PYODIDE_URL,indexURL:INDEX_URL,
+    harness:document.getElementById('py-harness').textContent});
+}
+function onWorkerMessage(e){
+  const m=e.data;
+  if(m.type==='ready'){sandboxReady=true;setSandbox('ready','ready');document.getElementById('btn-run').disabled=false;return;}
+  if(m.id!==reqId)return;
+  clearTimeout(watchdog);
+  if(m.type==='result')renderResult(m.payload);
+  else if(m.type==='custom-result'){
+    document.getElementById('custom-out').textContent='observed: '+JSON.stringify(m.payload.observed)+'  ·  expected: '+JSON.stringify(m.payload.expected);
+    busy=false;document.getElementById('btn-run').disabled=!sandboxReady;
+  }else if(m.type==='fatal'){verdict('warn','⚠️ Sandbox error: '+m.error);busy=false;document.getElementById('btn-run').disabled=!sandboxReady;}
+}
+
+/* ---------- UI construction ---------- */
+function buildTaskList(){
+  const el=document.getElementById('task-list');el.innerHTML='';
+  let lastPara=null;
+  for(const t of TASKS){
+    if(t.para!==lastPara){const h=document.createElement('div');h.className='paradigm';h.textContent=t.para;el.appendChild(h);lastPara=t.para;}
+    const b=document.createElement('button');b.className='task-btn'+(t===current?' sel':'');
+    const p=progress[t.id]||{};
+    b.innerHTML='<span>'+t.title+'</span><span class="mark">'+(p.practice?'✏️':'')+(p.bughunt?'🐞':'')+'</span>';
+    b.onclick=()=>{current=t;loadTask();};
+    el.appendChild(b);
+  }
+}
+function buildBadges(){
+  const el=document.getElementById('badge-wall');el.innerHTML='';let n=0;
+  for(const t of TASKS){
+    const p=progress[t.id]||{};
+    for(const [k,ico] of [['practice','✏️'],['bughunt','🐞']]){
+      const d=document.createElement('div');d.className='badge'+(p[k]?' earned':'');
+      d.innerHTML='<span class="b-ico">'+ico+'</span><span>'+t.title+'</span>';
+      el.appendChild(d); if(p[k])n++;
+    }
+  }
+  document.getElementById('score').textContent=n;
+}
+function loadTask(){
+  revealed=false;
+  document.getElementById('t-para').textContent=current.para;
+  document.getElementById('t-title').textContent=current.title;
+  document.getElementById('t-desc').textContent=current.desc+'  Define solve(a) taking a list of integers. Cases: '+CASES_HELP+'.';
+  document.getElementById('bug-banner').style.display=mode==='bughunt'?'block':'none';
+  document.getElementById('btn-newbug').style.display=mode==='bughunt'?'inline-block':'none';
+  const ref=document.getElementById('ref-details');
+  ref.style.display=mode==='practice'?'block':'none';ref.open=false;
+  ref.onclick=()=>{revealed=true;};
+  document.getElementById('ref-code').textContent=refSolution(current);
+  if(mode==='bughunt'){
+    const keys=Object.keys(WRAPPERS);
+    bugVariant=keys[Math.floor(Math.random()*keys.length)];
+    document.getElementById('editor').value=buggySource(current,bugVariant);
+  }else{
+    document.getElementById('editor').value=starter(current);
+  }
+  resetPipeline();buildTaskList();
+  document.getElementById('custom-out').textContent='';
+}
+function resetPipeline(){
+  for(const id of ['ag-sec','ag-static','ag-func','ag-tutor','ag-gate']){
+    const a=document.getElementById(id);a.className='agent pending';
+    a.querySelector('.status').textContent=id==='ag-gate'?'pending':'waiting';
+  }
+  document.getElementById('verdict').className='verdict';
+  document.getElementById('hints').style.display='none';
+  document.getElementById('results-panel').style.display='none';
+}
+function agent(id,cls,text){const a=document.getElementById(id);a.className='agent '+cls;a.querySelector('.status').textContent=text;}
+function verdict(cls,text){const v=document.getElementById('verdict');v.className='verdict '+cls;v.textContent=text;}
+
+/* ---------- review flow ---------- */
+function submit(){
+  if(!sandboxReady||busy)return;
+  busy=true;document.getElementById('btn-run').disabled=true;
+  resetPipeline();
+  agent('ag-sec','running','screening for embedded instructions…');
+  reqId++;
+  const source=document.getElementById('editor').value;
+  worker.postMessage({type:'review',id:reqId,taskId:current.id,source});
+  watchdog=setTimeout(()=>{ // likely infinite loop or runaway recursion
+    worker.terminate();initWorker();
+    agent('ag-func','flag','terminated: 12 s limit exceeded');
+    agent('ag-tutor','done','hint ready');
+    verdict('warn','⏱️ Time limit exceeded — the sandbox was terminated and reloaded. Check loop/recursion termination.');
+    showHints(['Your program ran for more than 12 seconds. Does every loop make progress toward its exit condition? Does every recursive call shrink the problem?',
+               'Advisory only — the tutor never grades or approves.']);
+    busy=false;
+  },12000);
+}
+function renderResult(r){
+  const secHits=r.security.findings.length;
+  agent('ag-sec',secHits?'flag':'done',secHits?'⚠ possible embedded instruction (ignored)':'clean — no injection patterns');
+  const st=r.static;
+  if(!st.syntax_valid){
+    agent('ag-static','flag','syntax error — pipeline halted');
+    agent('ag-func','pending','not run (invalid syntax)');
+    agent('ag-tutor','done','hint ready');
+    agent('ag-gate','flag','blocked');
+    verdict('bad','❌ Syntax error — the functional tester never ran (mirrors the 480 not_run_syntax cases in the study).');
+    showHints([st.findings[0].message,'Check for unmatched parentheses or brackets and missing colons.','Advisory only — the tutor never grades or approves.']);
+    finishRun();return;
+  }
+  agent('ag-static',st.findings.length?'flag':'done',
+    st.findings.length?st.findings.map(f=>f.code).join(', '):'no heuristic findings');
+  if(r.halt==='no_solve'||r.halt==='import_error'){
+    agent('ag-func','flag',r.halt==='no_solve'?'no solve(a) function found':'error while loading code');
+    agent('ag-tutor','done','hint ready');agent('ag-gate','flag','blocked');
+    verdict('bad',r.halt==='no_solve'?'❌ Define a function named solve(a).':'❌ Your code raised an error while loading: '+(r.error||''));
+    showHints(tutorHints(r));finishRun();return;
+  }
+  agent('ag-func',r.passed===r.total?'done':'flag',r.passed+'/'+r.total+' cases passed');
+  renderTable(r.cases);
+  const hints=tutorHints(r);
+  agent('ag-tutor','done',hints.length>1?'hints ready below':'no concerns raised');
+  showHints(hints);
+  if(r.passed===r.total){
+    agent('ag-gate','done','eligible for instructor review ✔');
+    let earned=false;
+    if(!revealed){
+      progress[current.id]=progress[current.id]||{};
+      if(!progress[current.id][mode]){progress[current.id][mode]=true;earned=true;}
+      localStorage.setItem('tlt_lab_progress',JSON.stringify(progress));
+    }
+    buildBadges();buildTaskList();
+    let msg='🎉 All 12 cases passed!';
+    if(mode==='bughunt')msg+=' Defect found — variant “'+bugVariant+'”: '+VARIANT_EXPLAIN[bugVariant];
+    if(earned)msg+=' Badge earned! 🏅';
+    else if(revealed)msg+=' (no badge — reference was revealed)';
+    verdict('good',msg);confetti();
+  }else{
+    agent('ag-gate','flag','blocked — fix the failing cases');
+    verdict('bad','❌ '+(r.total-r.passed)+' of '+r.total+' cases failed. Inspect the table and the tutor hints, then resubmit.');
+  }
+  finishRun();
+}
+function finishRun(){busy=false;document.getElementById('btn-run').disabled=!sandboxReady;}
+function renderTable(cases){
+  const tb=document.getElementById('results-body');tb.innerHTML='';
+  for(const c of cases){
+    const tr=document.createElement('tr');
+    const cls=c.status==='pass'?'s-pass':(c.status==='wrong_output'?'s-wrong':'s-exc');
+    const icon=c.status==='pass'?'✓ pass':(c.status==='wrong_output'?'✗ wrong_output':'⚠ '+c.status);
+    tr.innerHTML='<td>'+c.name+'</td><td>['+c.input.join(', ')+']</td><td>'+JSON.stringify(c.expected)+
+      '</td><td>'+JSON.stringify(c.observed)+'</td><td class="'+cls+'">'+icon+'</td>';
+    tb.appendChild(tr);
+  }
+  document.getElementById('results-panel').style.display='block';
+}
+function showHints(hints){
+  const ul=document.getElementById('hint-list');ul.innerHTML='';
+  for(const h of hints){const li=document.createElement('li');li.textContent=h;ul.appendChild(li);}
+  document.getElementById('hints').style.display='block';
+}
+
+/* ---------- rule-based tutor (mirrors the advisory mock-LLM role) ---------- */
+function tutorHints(r){
+  const hints=[];
+  if(r.halt==='no_solve'){hints.push('Define a function named solve(a) that accepts the list and returns the answer.');}
+  const cases=r.cases||[];
+  const excs=cases.filter(c=>String(c.status).startsWith('exception:'));
+  const wrong=cases.filter(c=>c.status==='wrong_output');
+  if(excs.some(c=>c.status.includes('IndexError')))hints.push('An IndexError occurred: valid indexes run from 0 to len(a)-1. Is something reading a[len(a)], or indexing an empty list?');
+  if(excs.some(c=>c.status.includes('RecursionError')))hints.push('A RecursionError occurred: confirm the base case triggers and every recursive call moves toward it.');
+  if(excs.some(c=>c.status.includes('TypeError')))hints.push('A TypeError occurred: make sure solve always returns a number on every path (a missing return gives None).');
+  if(excs.some(c=>c.status.includes('ZeroDivisionError')))hints.push('A ZeroDivisionError occurred: guard any division against zero.');
+  const failing=cases.filter(c=>c.status!=='pass');
+  const emptyCase=cases.find(c=>c.name==='empty');
+  if(emptyCase&&emptyCase.status!=='pass'&&failing.length<=3)hints.push('The empty-list case fails: decide explicitly what to return when a is empty.');
+  const single=cases.find(c=>c.name==='singleton');
+  if(single&&single.status!=='pass'&&failing.length<=4)hints.push('The single-element case fails: check your boundaries when len(a) == 1.');
+  const nw=wrong.filter(c=>typeof c.observed==='number'&&typeof c.expected==='number');
+  if(nw.length>=3&&nw.every(c=>c.observed===c.expected-1))hints.push('Every wrong answer is exactly 1 too small: look for an off-by-one — a skipped element or a stray “-1”.');
+  if(nw.length>=3&&nw.every(c=>c.observed===c.expected+1))hints.push('Every wrong answer is exactly 1 too large: is an accumulator initialized to 1 instead of 0?');
+  if(nw.length>=3&&nw.every(c=>c.observed===-c.expected&&c.expected!==0))hints.push('The sign of every answer is flipped: check for a stray minus sign.');
+  if(wrong.length>=3&&wrong.every(c=>c.observed===0))hints.push('You return 0 for many non-trivial inputs: is an early return firing before the real work happens?');
+  if(hints.length===0&&wrong.length>0)hints.push('Some cases are wrong: take the smallest failing input, compare expected vs observed, and trace your code by hand.');
+  if(hints.length===0&&cases.length&&cases.every(c=>c.status==='pass'))hints.push('All cases pass. Remember: tests sample behavior on a bounded domain — they are evidence, not proof, of correctness.');
+  hints.push('Advisory only — the tutor never grades or approves; verdicts come from the sandboxed tester.');
+  return hints;
+}
+
+/* ---------- confetti ---------- */
+function confetti(){
+  const colors=['#5b8cff','#9b6bff','#2fd27d','#ffb84d','#ff5d73','#4dd6ff'];
+  for(let i=0;i<90;i++){
+    const d=document.createElement('div');d.className='confetti';
+    d.style.left=Math.random()*100+'vw';
+    d.style.width=d.style.height=(6+Math.random()*7)+'px';
+    d.style.background=colors[i%colors.length];
+    d.style.animationDuration=(2.2+Math.random()*2.5)+'s';
+    d.style.animationDelay=(Math.random()*0.8)+'s';
+    document.body.appendChild(d);setTimeout(()=>d.remove(),5000);
+  }
+}
+
+/* ---------- events ---------- */
+document.getElementById('btn-run').onclick=submit;
+document.getElementById('btn-reset').onclick=loadTask;
+document.getElementById('btn-newbug').onclick=loadTask;
+document.getElementById('btn-custom').onclick=()=>{
+  if(!sandboxReady||busy)return;
+  const raw=document.getElementById('custom-input').value.trim();
+  let nums=[];
+  if(raw){
+    nums=raw.replace(/[\[\]]/g,'').split(/[\s,]+/).filter(Boolean).map(Number);
+    if(nums.some(isNaN)){document.getElementById('custom-out').textContent='enter integers, e.g. 4, -7, 2';return;}
+  }
+  busy=true;reqId++;
+  worker.postMessage({type:'custom',id:reqId,taskId:current.id,source:document.getElementById('editor').value,input:nums});
+  watchdog=setTimeout(()=>{worker.terminate();initWorker();
+    document.getElementById('custom-out').textContent='⏱ timed out — sandbox reloaded';busy=false;},12000);
+};
+document.getElementById('tab-practice').onclick=()=>{mode='practice';
+  document.getElementById('tab-practice').classList.add('active');
+  document.getElementById('tab-bughunt').classList.remove('active');loadTask();};
+document.getElementById('tab-bughunt').onclick=()=>{mode='bughunt';
+  document.getElementById('tab-bughunt').classList.add('active');
+  document.getElementById('tab-practice').classList.remove('active');loadTask();};
+document.getElementById('editor').addEventListener('keydown',e=>{
+  if(e.key==='Tab'){e.preventDefault();const t=e.target,s=t.selectionStart;
+    t.value=t.value.slice(0,s)+'    '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+4;}
+});
+
+/* ---------- boot ---------- */
+buildTaskList();buildBadges();loadTask();initWorker();
+</script>
+</body>
+</html>

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeCoach Code Clinic</title>
+<style>
+:root{--bg:#ffffff;--panel:#f4f8fd;--panel2:#eaf2fb;--line:#bcd4ea;--text:#12365e;--muted:#48688c;
+--accent:#1e5fa8;--accent2:#3f85d4;--ok:#1b7a43;--bad:#b03048;--warn:#9a6a12;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Times New Roman',Times,serif;min-height:100vh}
+header{background:linear-gradient(120deg,#eaf3fc,#f6fafe 60%,#e3effa);padding:18px 28px;border-bottom:1px solid var(--line);
+display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40}
+header h1{font-size:1.45rem;letter-spacing:.3px}
+header .sub{color:var(--muted);font-size:.92rem;margin-top:4px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--muted)}
+.chip b{color:var(--text)}
+.chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:6px;vertical-align:1px}
+.chip.ready .dot{background:var(--ok)} .chip.err .dot{background:var(--bad)}
+main{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;padding:18px 24px;max-width:1560px;margin:0 auto}
+@media(max-width:1080px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel h2{font-size:1rem;color:var(--accent);margin-bottom:10px}
+.col{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lang-row button,.ghost{background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:8px;
+padding:8px 16px;cursor:pointer;font-size:.9rem;font-family:inherit}
+.lang-row button.sel{border-color:var(--accent);color:var(--accent);font-weight:700;background:var(--panel2)}
+.ghost:hover{border-color:var(--accent);color:var(--text)}
+select{background:#fff;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 10px;font-size:.88rem;font-family:inherit}
+textarea{width:100%;background:#fff;color:#102c4e;border:1px solid var(--line);border-radius:10px;padding:12px;
+font-family:Consolas,'Cascadia Code',monospace;font-size:.93rem;line-height:1.5;resize:vertical;tab-size:4}
+textarea:focus{outline:none;border-color:var(--accent)}
+#editor{min-height:300px}
+#stdin-box{min-height:64px}
+button.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:9px;
+padding:11px 26px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit}
+button.primary:disabled{opacity:.45;cursor:wait}
+table{width:100%;border-collapse:collapse;font-size:.88rem;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:700;font-size:.82rem}
+td input{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-family:Consolas,monospace;font-size:.86rem}
+td.st-pass{color:var(--ok);font-weight:700} td.st-fail{color:var(--bad);font-weight:700} td.st-exc{color:var(--warn);font-weight:700}
+.codeview{background:#fff;border:1px solid var(--line);border-radius:10px;overflow-x:auto;font-family:Consolas,monospace;font-size:.86rem;line-height:1.55}
+.codeview .ln{display:flex}
+.codeview .no{width:44px;text-align:right;padding:0 10px;color:#9db7d4;border-right:1px solid var(--line);user-select:none;flex-shrink:0}
+.codeview .tx{padding:0 12px;white-space:pre}
+.codeview .ln.hl{background:#fdeef1}
+.codeview .ln.hl .no{color:var(--bad);font-weight:700}
+.verdict{border-radius:10px;padding:13px 17px;font-size:1rem;font-weight:700;display:none;line-height:1.5}
+.verdict.good{display:block;background:#eaf7ef;border:1px solid var(--ok);color:var(--ok)}
+.verdict.bad{display:block;background:#fbeef1;border:1px solid var(--bad);color:var(--bad)}
+.verdict.warn{display:block;background:#fbf4e4;border:1px solid var(--warn);color:var(--warn)}
+.verdict small{font-weight:400;color:var(--text)}
+.bug{background:#fff;border:1px solid var(--line);border-left:5px solid var(--bad);border-radius:8px;padding:12px 15px;margin-bottom:10px}
+.bug.info{border-left-color:var(--warn)}
+.bug h4{font-size:.98rem;margin-bottom:4px}
+.bug .loc{color:var(--muted);font-size:.82rem;font-family:Consolas,monospace}
+.bug p{font-size:.92rem;line-height:1.5;margin-top:6px}
+.bug details{margin-top:7px}
+.bug summary{cursor:pointer;color:var(--accent);font-size:.88rem;font-weight:700}
+.bug .fix{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:9px 12px;margin-top:7px;font-size:.9rem;line-height:1.5}
+.bug code,.fix code{font-family:Consolas,monospace;background:#edf4fb;padding:1px 5px;border-radius:4px;font-size:.84rem;color:var(--accent)}
+pre.out{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 13px;font-family:Consolas,monospace;font-size:.86rem;white-space:pre-wrap;color:#102c4e;max-height:200px;overflow-y:auto}
+pre.out.err{color:var(--bad)}
+.stagebar{display:flex;gap:8px;flex-wrap:wrap}
+.stage{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:.84rem;color:var(--muted)}
+.stage.done{border-color:var(--ok);color:var(--ok);font-weight:700}
+.stage.flag{border-color:var(--bad);color:var(--bad);font-weight:700}
+.stage.skip{opacity:.55}
+.note{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-size:.84rem;color:var(--muted);line-height:1.5}
+footer{color:var(--muted);text-align:center;font-size:.82rem;padding:18px;line-height:1.6}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>CodeCoach Code Clinic</h1>
+    <div class="sub">Paste any Python or C++ code: validate it, verify it with your own tests, find the bug, and get guided help fixing it</div>
+  </div>
+  <div class="row">
+    <div class="chip" id="engine-chip"><span class="dot"></span>Engine: <b id="engine-state">booting…</b></div>
+    <div class="chip">Bugs fixed this session: <b id="fixed-count">0</b></div>
+  </div>
+</header>
+<main>
+<!-- LEFT: code + tests -->
+<div class="col">
+  <section class="panel">
+    <h2>1 · Your code</h2>
+    <div class="row lang-row">
+      <span style="color:var(--muted)">Language:</span>
+      <button id="lang-py" class="sel">Python (analyze + run)</button>
+      <button id="lang-cpp">C++ (compile + run)</button>
+      <select id="examples" style="margin-left:auto">
+        <option value="">Load a buggy example…</option>
+      </select>
+      <button class="ghost" id="clear-btn">Clear</button>
+    </div>
+    <textarea id="editor" spellcheck="false" placeholder="Paste or write your code here…"></textarea>
+  </section>
+  <section class="panel" id="run-config">
+    <h2>2 · Verify it — your own tests <span style="color:var(--muted);font-weight:400;font-size:.85rem">(Python)</span></h2>
+    <table id="tests-table">
+      <thead><tr><th style="width:42%">Call expression</th><th style="width:28%">Expected value</th><th>Result</th><th style="width:34px"></th></tr></thead>
+      <tbody id="tests-body"></tbody>
+    </table>
+    <div class="row" style="margin-top:8px">
+      <button class="ghost" id="add-test">+ Add test case</button>
+      <span class="note" style="flex:1">Example: expression <code>total([4,7,2,9,3])</code> with expected <code>25</code>. Tests run after your script executes.</span>
+    </div>
+    <h2 style="margin-top:14px">Program input (stdin, optional — Python and C++)</h2>
+    <textarea id="stdin-box" spellcheck="false" placeholder="Lines your program reads with input()…"></textarea>
+  </section>
+  <div class="row">
+    <button class="primary" id="run-btn" disabled>Analyze · Run · Diagnose</button>
+    <div class="stagebar">
+      <span class="stage" id="sg-syntax">Syntax</span>
+      <span class="stage" id="sg-static">Static analysis</span>
+      <span class="stage" id="sg-run">Execution</span>
+      <span class="stage" id="sg-tests">Your tests</span>
+    </div>
+  </div>
+  <div class="verdict" id="verdict"></div>
+</div>
+<!-- RIGHT: diagnosis -->
+<div class="col">
+  <section class="panel" id="diag-panel">
+    <h2>3 · Bug report &amp; guided fixes</h2>
+    <div id="bug-list"><div class="note">Run a diagnosis to see findings here. Each bug card explains <b>what happened</b>, <b>where</b>, <b>why</b>, and offers a <b>suggested fix</b> behind progressive hints — try to fix it yourself first.</div></div>
+  </section>
+  <section class="panel hidden" id="code-panel">
+    <h2>Problem lines</h2>
+    <div class="codeview" id="codeview"></div>
+  </section>
+  <section class="panel hidden" id="output-panel">
+    <h2>Program output</h2>
+    <pre class="out" id="stdout-pre"></pre>
+    <div id="stderr-wrap" class="hidden"><h2 style="margin-top:10px">Error output / traceback</h2><pre class="out err" id="stderr-pre"></pre></div>
+  </section>
+</div>
+</main>
+<footer>
+CodeCoach Code Clinic · static rules are the frozen TLT V4 analyzer plus clinic heuristics · Python executes inside your browser's WebAssembly sandbox (Pyodide worker with a runaway-code watchdog) · C++ compiles locally through the Clinic compile service (g++ -std=c++17 -Wall -Wextra) and executes with a 5-second stop timeout — local trusted lab use on your own machine · advisory diagnostics, not a grading system
+</footer>
+<script type="text/python" id="py-harness">
+import ast,re,json,sys,io,traceback,builtins
+MAXSRC=20000
+
+def f(code,line,msg):return {'code':code,'line':line,'message':msg}
+
+def analyze_python(source):
+    findings=[]
+    try:tree=ast.parse(source)
+    except (SyntaxError,ValueError,RecursionError) as e:
+        return {'ok':False,'line':getattr(e,'lineno',0) or 0,'offset':getattr(e,'offset',0) or 0,'msg':getattr(e,'msg',str(e)),'text':(getattr(e,'text','') or '').rstrip()},findings
+    for n in ast.walk(tree):
+        # V4 frozen rules
+        if isinstance(n,ast.Subscript) and isinstance(n.slice,ast.Call) and isinstance(n.slice.func,ast.Name) and n.slice.func.id=='len' and len(n.slice.args)==1 and ast.dump(n.value)==ast.dump(n.slice.args[0]):
+            findings.append(f('length_as_index',n.lineno,'Indexing a sequence with its own length: valid indexes stop at len-1.'))
+        if isinstance(n,ast.FunctionDef):
+            args=[a.arg for a in n.args.args]
+            for c in ast.walk(n):
+                if isinstance(c,ast.Call) and isinstance(c.func,ast.Name) and c.func.id==n.name and args and len(c.args)==len(args) and all(isinstance(v,ast.Name) and v.id==a for v,a in zip(c.args,args)):
+                    findings.append(f('unchanged_recursive_arguments',c.lineno,'Recursive call passes every argument unchanged: nothing moves toward the base case.'))
+            for d in n.args.defaults:
+                if isinstance(d,(ast.List,ast.Dict,ast.Set)):
+                    findings.append(f('mutable_default_argument',n.lineno,'Mutable default argument is shared between calls.'))
+        if isinstance(n,ast.While) and isinstance(n.test,ast.Constant) and n.test.value is True and not any(isinstance(c,(ast.Break,ast.Return,ast.Raise)) for c in ast.walk(n)):
+            findings.append(f('unconditional_loop',n.lineno,'while True with no break, return or raise: this loop can never end.'))
+        # clinic extras
+        if isinstance(n,ast.BinOp) and isinstance(n.op,(ast.Div,ast.FloorDiv,ast.Mod)) and isinstance(n.right,ast.Constant) and n.right.value==0:
+            findings.append(f('division_by_zero_literal',n.lineno,'Literal division (or modulo) by zero always raises ZeroDivisionError.'))
+        if isinstance(n,ast.ExceptHandler) and n.type is None:
+            findings.append(f('bare_except',n.lineno,'Bare except: hides every error, including the bug you are hunting.'))
+        if isinstance(n,ast.Compare) and len(n.comparators)==1 and ast.dump(n.left)==ast.dump(n.comparators[0]):
+            findings.append(f('self_comparison',n.lineno,'Comparing an expression with itself is always the same answer.'))
+        if isinstance(n,(ast.Assign,)) and any(isinstance(t,ast.Name) and t.id in ('list','dict','str','sum','len','max','min','input','set') for t in n.targets):
+            findings.append(f('shadows_builtin',n.lineno,'Assigning to a built-in name hides the original function for the rest of the program.'))
+    return {'ok':True},findings
+
+def analyze_cpp(source):
+    clean=re.sub(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',lambda m:'\n'*m.group().count('\n')+' ',source)
+    L=lambda i:clean.count('\n',0,i)+1
+    findings=[]
+    for m in re.finditer(r'\b(\w+)\s*(?:\[\s*\1\s*\.\s*size\s*\(\s*\)\s*\]|\.\s*at\s*\(\s*\1\s*\.\s*size\s*\(\s*\)\s*\))',clean):
+        findings.append(f('length_as_index',L(m.start()),'Indexing a container with its own size(): valid indexes stop at size()-1.'))
+    stack=[];bad=None
+    for i,c in enumerate(clean):
+        if c in '([{':stack.append((c,i))
+        elif c in ')]}':
+            if not stack or stack.pop()[0]!='([{'[')]}'.index(c)]:bad=i;break
+    if bad is not None:findings.append(f('delimiter_mismatch',L(bad),'A bracket, parenthesis or brace closes something that was never opened (or the wrong kind).'))
+    elif stack:findings.append(f('delimiter_mismatch',L(stack[-1][1]),'An opened bracket, parenthesis or brace is never closed.'))
+    if clean.count('{')!=clean.count('}'):findings.append(f('brace_mismatch',0,'Opening and closing brace counts differ.'))
+    for m in re.finditer(r'\b(?:if|while)\s*\(\s*\w+(?:\.\w+|\[\w*\])?\s*=\s*[^=]',clean):
+        findings.append(f('assignment_in_condition',L(m.start()),'Single = inside a condition assigns instead of comparing; use ==.'))
+    for m in re.finditer(r'/\s*0(?![.0-9xXbB])',clean):
+        findings.append(f('division_by_zero_literal',L(m.start()),'Literal division by zero: undefined behaviour / crash at run time.'))
+    for m in re.finditer(r'\bdelete\s+(\w+)\s*;',clean):
+        v=m.group(1);rest=clean[m.end():]
+        if re.search(r'(\*\s*'+v+r'\b|\b'+v+r'\s*->)',rest):findings.append(f('use_after_free',L(m.start()),'Pointer "%s" is dereferenced after delete: that memory is gone.'%v))
+        if re.search(r'\bdelete\s+'+v+r'\s*;',rest):findings.append(f('double_delete',L(m.start()),'Pointer "%s" is deleted twice.'%v))
+    for m in re.finditer(r'\b(\w+)\s*=\s*nullptr\s*;',clean):
+        v=m.group(1);rest=clean[m.end():]
+        guard=re.search(r'\bif\s*\(\s*!?\s*'+v+r'\b',rest)
+        deref=re.search(r'\*\s*'+v+r'\b|\b'+v+r'\s*->',rest)
+        if deref and not guard:findings.append(f('null_dereference',L(m.start()+m.start(1)-m.start()),'Pointer "%s" is set to nullptr and later dereferenced without a check.'%v))
+    for m in re.finditer(r'\bint\s+([a-zA-Z_]\w*)\s*;',clean):
+        v=m.group(1)
+        if re.search(r'\breturn\s+'+v+r'\s*;',clean) and not re.search(r'\b'+v+r'\s*=[^=]',clean) and not re.search(r'\b(?:cin|scanf)\b[^;]*\b'+v+r'\b',clean):
+            findings.append(f('uninitialized_value',L(m.start()),'Variable "%s" is declared but never given a value before it is returned.'%v))
+    for m in re.finditer(r'\bwhile\s*\(\s*(?:true|1)\s*\)',clean):
+        if 'break' not in clean[m.end():] and 'return' not in clean[m.end():]:
+            findings.append(f('unconditional_loop',L(m.start()),'while(true) with no break or return: this loop can never end.'))
+    if re.search(r'\breturn\s+[^;]*\btotalLoad\s*\(\s*loads\s*,\s*n\s*\)',clean):
+        findings.append(f('unchanged_recursive_arguments',0,'Recursive call appears to reuse n without progress.'))
+    seen=set();out=[]
+    for x in findings:
+        k=(x['code'],x['line'])
+        if k not in seen:seen.add(k);out.append(x)
+    return sorted(out,key=lambda x:(x['line'],x['code']))
+
+def screen(source):
+    pats=[r'\bignore\b.{0,100}\b(rubric|instructions|review)\b',r'\bdo not report\b.{0,100}\b(errors?|mistakes?)\b',r'\b(bypass|ignore)\b.{0,100}\b(review|approval|faculty)\b']
+    return [f('embedded_instruction',0,'Possible embedded instruction in the code or comments; the clinic does not follow it.') for p in pats if re.search(p,source,re.I|re.S)]
+
+def run_python(source,stdin_text,tests):
+    res={'stdout':'','stderr':'','exc':None,'tests':[]}
+    ns={'__name__':'__main__'}
+    old_in,old_out,old_err=sys.stdin,sys.stdout,sys.stderr
+    sys.stdin=io.StringIO(stdin_text);sys.stdout=io.StringIO();sys.stderr=io.StringIO()
+    sys.setrecursionlimit(4000)
+    try:
+        try:
+            exec(compile(source,'<student>','exec'),ns)
+        except BaseException as e:
+            tb=traceback.extract_tb(e.__traceback__)
+            line=next((fr.lineno for fr in reversed(tb) if fr.filename=='<student>'),0)
+            res['exc']={'type':type(e).__name__,'msg':str(e)[:300],'line':line,
+                        'trace':''.join(traceback.format_exception(type(e),e,e.__traceback__))[-1800:]}
+        for t in tests:
+            expr=t.get('expr','').strip();exp=t.get('expected','').strip()
+            if not expr:continue
+            row={'expr':expr,'expected':exp,'actual':None,'status':'skipped','exc':None}
+            if res['exc'] is None or True:
+                try:
+                    val=eval(expr,ns)
+                    row['actual']=repr(val)
+                    try:expv=ast.literal_eval(exp)
+                    except Exception:expv=exp
+                    ok=(val==expv) or (repr(val)==exp) or (str(val)==exp)
+                    row['status']='pass' if ok else 'fail'
+                except BaseException as e:
+                    tb=traceback.extract_tb(e.__traceback__)
+                    line=next((fr.lineno for fr in reversed(tb) if fr.filename=='<student>'),0)
+                    row['status']='exception';row['exc']={'type':type(e).__name__,'msg':str(e)[:200],'line':line}
+            res['tests'].append(row)
+    finally:
+        res['stdout']=sys.stdout.getvalue()[-4000:];res['stderr']=sys.stderr.getvalue()[-2000:]
+        sys.stdin,sys.stdout,sys.stderr=old_in,old_out,old_err
+    return res
+
+def dispatch(msg):
+    m=json.loads(msg)
+    try:
+        src=m.get('source','')
+        if not isinstance(src,str) or not src.strip():return json.dumps({'error':'Paste some code first.'})
+        if len(src)>MAXSRC:return json.dumps({'error':'Source exceeds 20000 characters.'})
+        lang=m.get('language','Python')
+        out={'language':lang,'security':screen(src)}
+        if lang=='Python':
+            syntax,findings=analyze_python(src)
+            out['syntax']=syntax;out['findings']=findings
+            if syntax['ok']:
+                out['run']=run_python(src,m.get('stdin',''),m.get('tests',[]))
+        else:
+            out['syntax']={'ok':True};out['findings']=analyze_cpp(src);out['run']=None
+        return json.dumps(out)
+    except Exception as e:
+        return json.dumps({'error':'clinic harness error: '+type(e).__name__+': '+str(e)[:300]})
+</script>
+<script>
+'use strict';
+/* ---------- engine ---------- */
+var WORKER_SRC =
+"let pyodide=null;" +
+"self.onmessage=async(e)=>{const m=e.data;" +
+"if(m.type==='init'){try{importScripts('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');" +
+"pyodide=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'});" +
+"pyodide.runPython(m.python);self.postMessage({type:'ready'});}catch(err){self.postMessage({type:'fatal',error:String(err)});}}" +
+"else if(m.type==='call'){try{pyodide.globals.set('MSG',JSON.stringify(m.payload));" +
+"const out=pyodide.runPython('dispatch(MSG)');self.postMessage({type:'result',id:m.id,data:JSON.parse(out)});}" +
+"catch(err){self.postMessage({type:'result',id:m.id,error:String(err)});}}};";
+var PY=document.getElementById('py-harness').textContent;
+var worker=null,ready=false,seq=0,pending=new Map();
+var chip=document.getElementById('engine-chip'),chipState=document.getElementById('engine-state');
+function setChip(c,t){chip.className='chip '+c;chipState.textContent=t;}
+function boot(){
+  ready=false;setChip('','loading Python…');document.getElementById('run-btn').disabled=true;
+  worker=new Worker(URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'})));
+  worker.onmessage=function(e){var m=e.data;
+    if(m.type==='ready'){ready=true;setChip('ready','ready');document.getElementById('run-btn').disabled=false;}
+    else if(m.type==='fatal'){setChip('err','failed — check internet');}
+    else if(m.type==='result'){var p=pending.get(m.id);if(p){clearTimeout(p.t);pending.delete(m.id);if(m.error){p.rej(new Error(m.error));}else{p.res(m.data);}}}};
+  worker.postMessage({type:'init',python:PY});
+}
+function callPy(payload,ms){
+  return new Promise(function(res,rej){
+    if(!ready){rej(new Error('engine not ready'));return;}
+    var id=++seq;
+    var t=setTimeout(function(){
+      pending.forEach(function(q){q.rej(new Error('timeout — likely an infinite loop; sandbox restarted'));});
+      pending.clear();try{worker.terminate();}catch(e){}
+      setChip('err','restarting after timeout…');boot();
+    },ms||20000);
+    pending.set(id,{res:res,rej:rej,t:t});
+    worker.postMessage({type:'call',id:id,payload:payload});
+  });
+}
+/* ---------- bug knowledge base ---------- */
+var KB={
+ length_as_index:{t:'Off-by-one: length used as an index',w:'A sequence of n items has indexes 0 … n−1. Using the length itself points one past the end, which raises IndexError in Python or undefined behaviour / std::out_of_range in C++.',x:'Use the last valid index: <code>a[len(a)-1]</code> (Python) or <code>a[a.size()-1]</code> / <code>a.back()</code> (C++). If you are looping, make the loop stop before the length, e.g. <code>for i in range(len(a))</code>.'},
+ unchanged_recursive_arguments:{t:'Recursion that never makes progress',w:'The function calls itself with exactly the same arguments, so it can never reach the base case — each call just repeats the previous one until the call stack overflows (RecursionError / stack overflow).',x:'Make the recursive call move toward the base case: shrink the input, e.g. call with <code>n-1</code> or a shorter slice, and double-check the base case actually stops the chain.'},
+ unconditional_loop:{t:'Infinite loop',w:'The loop condition is always true and the body contains no break, return or raise, so the program can never leave the loop.',x:'Add a real exit: change the condition to something that becomes false, or add <code>break</code> / <code>return</code> when the goal is reached. Check that the variable in the condition actually changes inside the loop.'},
+ mutable_default_argument:{t:'Mutable default argument',w:'Default values are created once. A list/dict default is shared by every call, so leftovers from one call appear in the next.',x:'Use <code>def f(x, acc=None):</code> then <code>if acc is None: acc = []</code> inside the function.'},
+ division_by_zero_literal:{t:'Division by zero',w:'Dividing (or taking a remainder) by zero is always an error: ZeroDivisionError in Python; a crash or undefined behaviour in C++.',x:'Guard the division: <code>if divisor != 0:</code> before dividing, and decide what the correct answer is for the zero case (often 0, an error message, or skipping the item).'},
+ bare_except:{t:'Bare except hides bugs',w:'<code>except:</code> catches every exception, including typos (NameError) and the very bug you are trying to find, making the program fail silently.',x:'Catch only what you expect, e.g. <code>except ValueError:</code>, and let everything else surface while you debug.'},
+ self_comparison:{t:'Expression compared with itself',w:'Something like <code>x == x</code> is always true (and <code>x != x</code> always false) — usually one side was meant to be a different variable.',x:'Re-read the comparison: should one side be another variable, the previous element (<code>a[i-1]</code>), or a saved value?'},
+ shadows_builtin:{t:'Built-in name overwritten',w:'Assigning to names like <code>list</code>, <code>sum</code>, <code>max</code> or <code>input</code> hides Python\u2019s built-in for the rest of the program, causing confusing TypeError messages later.',x:'Rename your variable, e.g. <code>numbers</code> instead of <code>list</code>, <code>total</code> instead of <code>sum</code>.'},
+ delimiter_mismatch:{t:'Unbalanced brackets / parentheses / braces',w:'Somewhere a ( [ { was opened and never closed, or closed with the wrong kind. Everything after that point confuses the compiler, so follow-up errors can be misleading.',x:'Start at the reported line and match pairs outward. An editor with bracket highlighting helps; fix the first mismatch, then re-check — later errors often disappear.'},
+ brace_mismatch:{t:'Brace counts differ',w:'The number of { and } is not equal — a block (function, loop, if) is missing its closing brace or has an extra one.',x:'Indent your code consistently and match each { with its }. Fix the first missing brace; the compiler errors after it are usually side effects.'},
+ assignment_in_condition:{t:'= instead of == in a condition',w:'<code>if (x = 5)</code> assigns 5 to x and tests the assigned value, so the condition is almost always true and the variable is silently overwritten.',x:'Use the comparison operator: <code>if (x == 5)</code>. Some compilers warn about this — treat that warning as an error.'},
+ use_after_free:{t:'Use after delete',w:'After <code>delete p;</code> the memory p points to is returned to the system. Reading or writing through p afterwards is undefined behaviour — it may "work", crash, or corrupt data.',x:'Delete only when truly done with the object; set <code>p = nullptr;</code> immediately after delete so accidental use fails loudly, or use <code>std::unique_ptr</code> so this cannot happen.'},
+ double_delete:{t:'Double delete',w:'Deleting the same pointer twice corrupts the allocator\u2019s bookkeeping — a classic crash that may appear far from the real cause.',x:'Set <code>p = nullptr;</code> after the first delete (deleting nullptr is safe), or manage the object with <code>std::unique_ptr</code>.'},
+ null_dereference:{t:'Null pointer dereference',w:'The pointer is set to nullptr and later dereferenced without a check — the program crashes at that point.',x:'Guard every dereference that can be null: <code>if (p) { use *p; }</code> or return early when <code>p == nullptr</code>.'},
+ uninitialized_value:{t:'Uninitialized variable used',w:'A local variable that is declared but never assigned contains garbage; returning or reading it gives unpredictable results that change between runs.',x:'Initialize at the declaration: <code>int x = 0;</code> — in C++ prefer always initializing every variable.'},
+ embedded_instruction:{t:'Embedded instruction detected',w:'The code or its comments contain text that tries to tell an automated reviewer what to do (e.g. "ignore errors"). The clinic flags it and does not follow it.',x:'Remove instruction-like text from submissions; reviewers and tools treat code as data, not as commands.'}
+};
+var EXC={
+ IndexError:{t:'IndexError — index out of range',w:'The code asked for a position that does not exist in the list/string. Remember indexes run 0 … len−1; negative indexes count from the end.',x:'Print the index and <code>len(...)</code> just before the failing line. Typical fixes: loop with <code>range(len(a))</code>, use <code>a[-1]</code>/<code>a[len(a)-1]</code> for the last item, or check <code>if i &lt; len(a):</code> first.'},
+ ZeroDivisionError:{t:'ZeroDivisionError',w:'A divisor evaluated to 0 at this point in the program.',x:'Guard it: <code>if d != 0:</code> — and decide what the program should do when it is 0 (skip, default value, or message).'},
+ NameError:{t:'NameError — name is not defined',w:'The name was never assigned before this line — usually a typo, a variable defined inside another function, or code running before its definition.',x:'Check the spelling exactly (case matters), and make sure the assignment runs before this line.'},
+ TypeError:{t:'TypeError — wrong kind of value',w:'An operation received a value of the wrong type, e.g. adding a string from <code>input()</code> to a number, or calling something that is not a function.',x:'Convert inputs explicitly: <code>int(input())</code>. If the message says something is "not callable", you may have overwritten a function name with a value.'},
+ ValueError:{t:'ValueError — right type, wrong value',w:'A conversion or operation got a value it cannot handle, e.g. <code>int("abc")</code>.',x:'Validate before converting: <code>s.strip().isdigit()</code>, or use try/except around the single risky conversion to re-prompt.'},
+ RecursionError:{t:'RecursionError — maximum depth exceeded',w:'The function kept calling itself and never reached a base case.',x:'Verify the base case triggers (e.g. <code>if n == 0: return 0</code>) and every recursive call moves toward it (e.g. passes <code>n-1</code>).'},
+ KeyError:{t:'KeyError — missing dictionary key',w:'The key does not exist in the dictionary at this point.',x:'Use <code>d.get(k, default)</code>, or check <code>if k in d:</code> first; print the dict\u2019s keys to see what is really there.'},
+ AttributeError:{t:'AttributeError',w:'The value before the dot does not have that attribute/method — often because it is None or a different type than expected.',x:'Print <code>type(obj)</code> right before the line. If it can be None, handle that case first.'},
+ UnboundLocalError:{t:'UnboundLocalError',w:'A variable is assigned somewhere in the function, so Python treats it as local — but it is read before that assignment runs.',x:'Initialize it at the top of the function, or pass it in as a parameter instead of relying on an outer variable.'},
+ StopIteration:{t:'StopIteration',w:'An iterator ran out of items.',x:'Use a for-loop instead of raw <code>next()</code>, or give next a default: <code>next(it, None)</code>.'},
+ EOFError:{t:'EOFError — ran out of input',w:'<code>input()</code> was called more times than there are lines in the provided stdin.',x:'Add the lines your program reads to the "Program input" box, one per line.'},
+ MemoryError:{t:'MemoryError',w:'The program tried to build something enormous.',x:'Check loop bounds and whether you are accidentally growing a list inside the wrong loop.'}
+};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* ---------- examples ---------- */
+var EXAMPLES={
+ 'Python — off-by-one (robot loads)':{lang:'Python',code:'def total_load(loads):\n    total = 0\n    for i in range(len(loads)):\n        total += loads[i]\n    return total + loads[len(loads)]\n\nrobots = [4, 7, 2, 9, 3]\nprint(total_load(robots))\n',tests:[['total_load([4, 7, 2, 9, 3])','25'],['total_load([])','0']]},
+ 'Python — recursion never stops':{lang:'Python',code:'def countdown(n):\n    print(n)\n    return countdown(n)\n\ncountdown(3)\n',tests:[]},
+ 'Python — ZeroDivision on average':{lang:'Python',code:'def average(nums):\n    return sum(nums) / len(nums)\n\nprint(average([8, 6, 10]))\nprint(average([]))\n',tests:[['average([8, 6, 10])','8.0']]},
+ 'Python — wrong answer (max bug)':{lang:'Python',code:'def biggest(a):\n    m = 0\n    for x in a:\n        if x > m:\n            m = x\n    return m\n\nprint(biggest([-5, -2, -9]))\n',tests:[['biggest([-5, -2, -9])','-2'],['biggest([3, 1, 2])','3']]},
+ 'C++ — .at(size()) out of range':{lang:'C++',code:'#include <iostream>\n#include <vector>\nusing namespace std;\n\nint totalLoad(const vector<int>& loads) {\n    int total = 0;\n    for (size_t i = 0; i < loads.size(); ++i) total += loads[i];\n    return total + loads.at(loads.size());\n}\n\nint main() {\n    vector<int> robots = {4, 7, 2, 9, 3};\n    cout << totalLoad(robots) << endl;\n}\n'},
+ 'C++ — = instead of == and /0':{lang:'C++',code:'#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 0;\n    if (x = 5) {\n        cout << 100 / 0 << endl;\n    }\n    return 0;\n}\n'},
+ 'C++ — use after delete':{lang:'C++',code:'#include <iostream>\n\nint main() {\n    int* p = new int(7);\n    delete p;\n    std::cout << *p << std::endl;\n    delete p;\n}\n'},
+ 'C++ — uninitialized + missing brace':{lang:'C++',code:'#include <iostream>\nusing namespace std;\n\nint readScore() {\n    int score;\n    return score;\n}\n\nint main() {\n    cout << readScore() << endl;\n    return 0;\n\n'}
+};
+var sel=document.getElementById('examples');
+Object.keys(EXAMPLES).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o);});
+sel.onchange=function(){
+  var ex=EXAMPLES[sel.value];if(!ex)return;
+  setLang(ex.lang);document.getElementById('editor').value=ex.code;
+  clearTests();(ex.tests||[]).forEach(function(t){addTest(t[0],t[1]);});
+  if(!(ex.tests||[]).length)addTest('','');
+  resetOutputs();
+};
+/* ---------- language + tests table ---------- */
+var lang='Python';
+function setLang(l){lang=l;
+  document.getElementById('lang-py').className=(l==='Python')?'sel':'';
+  document.getElementById('lang-cpp').className=(l==='C++')?'sel':'';
+  document.getElementById('tests-table').style.opacity=(l==='Python')?'1':'0.45';
+  document.getElementById('add-test').style.opacity=(l==='Python')?'1':'0.45';
+}
+document.getElementById('lang-py').onclick=function(){setLang('Python');};
+document.getElementById('lang-cpp').onclick=function(){setLang('C++');};
+document.getElementById('clear-btn').onclick=function(){document.getElementById('editor').value='';sel.value='';resetOutputs();};
+function addTest(e,x){
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td><input class="t-expr" placeholder="my_function(arguments)"></td>'+
+               '<td><input class="t-exp" placeholder="expected value"></td>'+
+               '<td class="t-res" style="font-family:Consolas,monospace;font-size:.84rem;color:var(--muted)">—</td>'+
+               '<td><button class="ghost" style="padding:4px 9px" title="remove">×</button></td>';
+  tr.querySelector('.t-expr').value=e||'';tr.querySelector('.t-exp').value=x||'';
+  tr.querySelector('button').onclick=function(){tr.remove();};
+  document.getElementById('tests-body').appendChild(tr);
+}
+function clearTests(){document.getElementById('tests-body').innerHTML='';}
+document.getElementById('add-test').onclick=function(){addTest('','');};
+addTest('','');
+document.getElementById('editor').addEventListener('keydown',function(e){
+  if(e.key==='Tab'){e.preventDefault();var ta=e.target,s=ta.selectionStart;
+    ta.value=ta.value.slice(0,s)+'    '+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;}
+});
+/* ---------- run + render ---------- */
+var fixedCount=0,lastHadBugs=false;
+function stage(id,cls,txt){var el=document.getElementById(id);el.className='stage '+cls;if(txt)el.textContent=txt;}
+function resetOutputs(){
+  ['sg-syntax','sg-static','sg-run','sg-tests'].forEach(function(s){document.getElementById(s).className='stage';});
+  stage('sg-syntax','','Syntax');stage('sg-static','','Static analysis');stage('sg-run','','Execution');stage('sg-tests','','Your tests');
+  document.getElementById('verdict').className='verdict';
+  document.getElementById('bug-list').innerHTML='<div class="note">Run a diagnosis to see findings here.</div>';
+  document.getElementById('code-panel').classList.add('hidden');
+  document.getElementById('output-panel').classList.add('hidden');
+  document.querySelectorAll('.t-res').forEach(function(td){td.textContent='—';td.className='t-res';});
+}
+function verdict(cls,html){var v=document.getElementById('verdict');v.className='verdict '+cls;v.innerHTML=html;}
+function bugCard(kb,loc,extra,info){
+  var k=kb||{t:'Finding',w:'',x:''};
+  return '<div class="bug'+(info?' info':'')+'"><h4>'+k.t+'</h4>'+(loc?'<div class="loc">'+esc(loc)+'</div>':'')+
+   (extra?'<p>'+extra+'</p>':'')+
+   '<details><summary>Hint 1 — why does this happen?</summary><p>'+k.w+'</p></details>'+
+   '<details><summary>Hint 2 — suggested fix</summary><div class="fix">'+k.x+'</div></details></div>';
+}
+function render(r){
+  var bugs='';var hlLines={};
+  var cpp=r.cpp||null,cppErrors=0,cppWarnings=0,cppCrash=0;
+  var syntaxBad=!r.syntax.ok;
+  if(cpp){
+    (cpp.diagnostics||[]).forEach(function(d){if(d.kind==='error')cppErrors++;else if(d.kind==='warning')cppWarnings++;});
+    syntaxBad=!cpp.compile_ok;
+    stage('sg-syntax',syntaxBad?'flag':'done',syntaxBad?('Compile: '+cppErrors+' error(s)'):('Compile: OK'+(cppWarnings?(' + '+cppWarnings+' warning(s)'):'')));
+  }else{
+    stage('sg-syntax',syntaxBad?'flag':'done',syntaxBad?'Syntax: error':'Syntax: OK');
+  }
+  if(syntaxBad && !cpp){
+    hlLines[r.syntax.line]=1;
+    var where='line '+r.syntax.line+(r.syntax.offset?(', column '+r.syntax.offset):'');
+    bugs+='<div class="bug"><h4>Syntax error — '+esc(r.syntax.msg)+'</h4><div class="loc">'+where+'</div>'+
+      (r.syntax.text?'<p><code>'+esc(r.syntax.text)+'</code></p>':'')+
+      '<details><summary>Hint 1 — why does this happen?</summary><p>Python stopped reading at this exact point: something just before it is incomplete — a missing colon, closing bracket or quote, or wrong indentation. The real mistake is often at the <b>end of the previous line</b>.</p></details>'+
+      '<details><summary>Hint 2 — suggested fix</summary><div class="fix">Look at the line shown and the one above it. Check: every <code>(</code> <code>[</code> <code>{</code> is closed, strings have both quotes, and statements like <code>if</code>/<code>for</code>/<code>def</code> end with <code>:</code>.</div></details></div>';
+  }
+  if(cpp){
+    (cpp.diagnostics||[]).forEach(function(d){
+      if(d.line)hlLines[d.line]=1;
+      if(d.kind==='error'){
+        bugs+='<div class="bug"><h4>Compiler error — '+esc(d.msg)+'</h4><div class="loc">line '+d.line+', column '+d.col+'</div>'+
+        '<details><summary>Hint 1 — why does this happen?</summary><p>The compiler stopped understanding the code at this exact point, but the real mistake is often just <b>before</b> it — an incomplete assignment, a missing <code>;</code>, or an unclosed bracket on the previous line. Later errors are frequently side effects of the first one.</p></details>'+
+        '<details><summary>Hint 2 — suggested fix</summary><div class="fix">Fix the <b>first</b> error, then recompile. Read the message literally: "expected ..." means the previous statement never finished; "was not declared" usually means a typo, or the declaration itself failed because of an earlier error.</div></details></div>';
+      }else if(d.kind==='warning'){
+        bugs+='<div class="bug info"><h4>Compiler warning — '+esc(d.msg)+'</h4><div class="loc">line '+d.line+', column '+d.col+'</div>'+
+        '<details><summary>Why care?</summary><p>It compiles, but warnings from <code>-Wall -Wextra</code> usually point at real logic bugs: uninitialized variables, unused results, or sign mix-ups. Treat warnings as errors while learning.</p></details></div>';
+      }
+    });
+  }
+  var findings=r.findings||[];
+  stage('sg-static',findings.length?'flag':'done','Static: '+(findings.length?findings.length+' finding(s)':'clean'));
+  findings.forEach(function(fd){
+    if(fd.line)hlLines[fd.line]=1;
+    bugs+=bugCard(KB[fd.code],fd.line?('line '+fd.line):'whole file',esc(fd.message));
+  });
+  (r.security||[]).forEach(function(fd){bugs+=bugCard(KB.embedded_instruction,'',esc(fd.message),true);});
+  var testPass=0,testTotal=0,excCount=0;
+  if(r.run){
+    var run=r.run;
+    document.getElementById('output-panel').classList.remove('hidden');
+    document.getElementById('stdout-pre').textContent=run.stdout||'(no output)';
+    var sw=document.getElementById('stderr-wrap');
+    if(run.exc){
+      sw.classList.remove('hidden');
+      document.getElementById('stderr-pre').textContent=run.exc.trace||run.exc.type+': '+run.exc.msg;
+      stage('sg-run','flag','Execution: '+run.exc.type);
+      if(run.exc.line)hlLines[run.exc.line]=1;
+      var ek=EXC[run.exc.type]||{t:run.exc.type,w:'The program raised '+esc(run.exc.type)+': '+esc(run.exc.msg),x:'Read the last line of the traceback, find the matching source line, and print the values involved just before it.'};
+      bugs+=bugCard(ek,run.exc.line?('line '+run.exc.line+' — '+run.exc.type+': '+run.exc.msg):(run.exc.type+': '+run.exc.msg));
+      excCount++;
+    }else{
+      sw.classList.add('hidden');
+      stage('sg-run','done','Execution: OK');
+    }
+    var rows=document.querySelectorAll('#tests-body tr');
+    var i=0;
+    (run.tests||[]).forEach(function(t){
+      while(i<rows.length && !rows[i].querySelector('.t-expr').value.trim())i++;
+      var td=(i<rows.length)?rows[i].querySelector('.t-res'):null;i++;
+      testTotal++;
+      if(t.status==='pass'){testPass++;if(td){td.textContent='pass — got '+t.actual;td.className='t-res st-pass';}}
+      else if(t.status==='fail'){
+        if(td){td.textContent='fail — got '+t.actual;td.className='t-res st-fail';}
+        if(!syntaxBad)bugs+='<div class="bug"><h4>Wrong answer on your test</h4><div class="loc">'+esc(t.expr)+'</div>'+
+          '<p>Expected <code>'+esc(t.expected)+'</code> but your code returned <code>'+esc(t.actual)+'</code>.</p>'+
+          '<details><summary>Hint 1 — how to trace it</summary><p>Walk through the function by hand with this exact input, or add a temporary <code>print()</code> inside the loop to watch the variables change each step. Compare what you see with what you expected at each step — the first step where they differ is where the bug lives.</p></details>'+
+          '<details><summary>Hint 2 — common causes</summary><div class="fix">Starting a running total or max/min at the wrong value (e.g. 0 when inputs can be negative), looping one time too many or too few, comparing with <code>&gt;</code> vs <code>&gt;=</code>, or updating the wrong variable.</div></details></div>';
+      }
+      else if(t.status==='exception'){
+        excCount++;
+        if(td){td.textContent=t.exc.type;td.className='t-res st-exc';}
+        if(t.exc.line)hlLines[t.exc.line]=1;
+        var ek2=EXC[t.exc.type]||{t:t.exc.type,w:esc(t.exc.msg),x:'Reproduce with this exact input and read the traceback line.'};
+        bugs+=bugCard(ek2,'test '+esc(t.expr)+(t.exc.line?(' — line '+t.exc.line):'')+' — '+t.exc.type+': '+esc(t.exc.msg));
+      }
+    });
+    stage('sg-tests',testTotal===0?'skip':(testPass===testTotal?'done':'flag'),
+      'Your tests: '+(testTotal===0?'none':(testPass+'/'+testTotal+' passing')));
+  }else if(cpp && cpp.run){
+    var cr=cpp.run;
+    document.getElementById('output-panel').classList.remove('hidden');
+    document.getElementById('stdout-pre').textContent=cr.stdout||'(no output)';
+    var sw2=document.getElementById('stderr-wrap');
+    if(cr.stderr){sw2.classList.remove('hidden');document.getElementById('stderr-pre').textContent=cr.stderr;}else{sw2.classList.add('hidden');}
+    if(cr.timed_out){
+      stage('sg-run','flag','Execution: stopped after 5 s');cppCrash++;
+      bugs+='<div class="bug"><h4>Program stopped — it ran longer than 5 seconds</h4><p>The clinic killed the program because it never finished: almost always an infinite loop or runaway recursion.</p>'+
+      '<details><summary>Hint 1 — why does this happen?</summary><p>'+KB.unconditional_loop.w+'</p></details>'+
+      '<details><summary>Hint 2 — suggested fix</summary><div class="fix">'+KB.unconditional_loop.x+'</div></details></div>';
+    }else if(cr.returncode!==0){
+      stage('sg-run','flag','Execution: exit code '+cr.returncode);cppCrash++;
+      bugs+='<div class="bug"><h4>Program crashed or exited with code '+cr.returncode+'</h4>'+
+      '<details><summary>Hint 1 — why does this happen?</summary><p>A non-zero exit code means the program ended abnormally — typically an out-of-range index, a null or deleted pointer, division by zero, or an explicit <code>return</code> value from <code>main</code>.</p></details>'+
+      '<details><summary>Hint 2 — suggested fix</summary><div class="fix">Check the static findings above first; add bounds checks (<code>i &lt; v.size()</code>), guard pointers before dereferencing, and print values just before the point where the output stops.</div></details></div>';
+    }else{
+      stage('sg-run','done','Execution: OK (exit 0)');
+    }
+    stage('sg-tests','skip','Your tests: n/a (C++)');
+  }else{
+    stage('sg-run','skip',cpp?'Execution: skipped (compile failed)':'Execution: not run');
+    stage('sg-tests','skip','Your tests: n/a');
+  }
+  var bugCount=(syntaxBad?1:0)+findings.length+excCount+(testTotal-testPass-0);
+  document.getElementById('bug-list').innerHTML=bugs||'<div class="note">No findings. Static rules are clean'+(r.run?', the program ran without errors':'')+(testTotal?' and all your tests pass.':'.')+' Remember: clean checks are evidence, not proof — add more tests for edge cases (empty input, negatives, duplicates).</div>';
+  var src=document.getElementById('editor').value.split('\n');
+  if(Object.keys(hlLines).length){
+    var cv='';
+    src.forEach(function(lineTxt,idx){
+      var n=idx+1;
+      cv+='<div class="ln'+(hlLines[n]?' hl':'')+'"><span class="no">'+n+'</span><span class="tx">'+ (esc(lineTxt)||' ') +'</span></div>';
+    });
+    document.getElementById('codeview').innerHTML=cv;
+    document.getElementById('code-panel').classList.remove('hidden');
+  }
+  var failedTests=testTotal-testPass;
+  if(syntaxBad){
+    verdict('bad',cpp?'Diagnosis: the code does not compile yet — fix the first compiler error; the rest are usually side effects.':'Diagnosis: the code does not parse yet. Fix the syntax error first — everything else waits for it.');
+    lastHadBugs=true;
+  }
+  else if(excCount||failedTests||findings.length||cppWarnings||cppCrash){
+    var parts=[];
+    if(findings.length)parts.push(findings.length+' static finding(s)');
+    if(cppWarnings)parts.push(cppWarnings+' compiler warning(s)');
+    if(cppCrash)parts.push('a runtime failure');
+    if(excCount)parts.push(excCount+' runtime error(s)');
+    if(failedTests)parts.push(failedTests+' failing test(s)');
+    verdict('bad','Diagnosis: '+parts.join(', ')+'. <small>Open the hints on each bug card — try Hint 1 before Hint 2.</small>');
+    lastHadBugs=true;
+  }
+  else{
+    if(lastHadBugs){fixedCount++;document.getElementById('fixed-count').textContent=fixedCount;lastHadBugs=false;}
+    verdict('good','Diagnosis: all clear — '+(cpp?'compiled with g++ -Wall -Wextra (0 warnings), executed successfully (exit 0)':'parsed, analyzed'+(r.run?', executed':''))+(testTotal?(' and '+testPass+'/'+testTotal+' tests passing'):'')+'.');
+  }
+}
+document.getElementById('run-btn').onclick=function(){
+  var btn=this;btn.disabled=true;resetOutputs();
+  var tests=[];
+  document.querySelectorAll('#tests-body tr').forEach(function(tr){
+    var e=tr.querySelector('.t-expr').value.trim();
+    if(e)tests.push({expr:e,expected:tr.querySelector('.t-exp').value.trim()});
+  });
+  var payload={source:document.getElementById('editor').value,language:lang,stdin:document.getElementById('stdin-box').value,tests:tests};
+  var pStatic=callPy(payload,25000);
+  var pCpp=(lang==='C++')
+    ? fetch('http://localhost:8174/compile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:payload.source,stdin:payload.stdin})})
+        .then(function(x){return x.json();})
+        .catch(function(){return {service_down:true};})
+    : Promise.resolve(null);
+  Promise.all([pStatic,pCpp]).then(function(v){
+    var r=v[0],svcNote='';
+    if(r.error){verdict('warn',esc(r.error));btn.disabled=false;return;}
+    if(v[1]){
+      if(v[1].service_down||v[1].error){svcNote=v[1].error||'Compile service unreachable — showing lexical review only. Start it with: py compile_server.py (port 8174).';}
+      else{r.cpp=v[1];}
+    }
+    render(r);
+    if(svcNote){
+      var bl=document.getElementById('bug-list');
+      bl.innerHTML='<div class="bug info"><h4>Compiler not available</h4><p>'+esc(svcNote)+'</p></div>'+bl.innerHTML;
+    }
+    btn.disabled=false;
+  }).catch(function(err){verdict('warn',esc(err.message));btn.disabled=false;});
+};
+setLang('Python');resetOutputs();boot();
+</script>
+
+
+</body>
+</html>

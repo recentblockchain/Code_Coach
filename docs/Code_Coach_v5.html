@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code_Coach_v5</title><style>
+:root{--bg:#ffffff;--panel:#f4f8fd;--line:#bcd4ea;--text:#12365e;--muted:#48688c;--accent:#1e5fa8;--ok:#1e5fa8;--bad:#a83a4e}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:'Times New Roman',Times,serif;padding:26px;max-width:1300px;margin:0 auto}
+h1{font-size:1.5rem}h1 small{color:var(--muted);font-weight:400;font-size:.95rem;display:block;margin-top:6px}
+h2{color:var(--accent);font-size:1.05rem;margin:28px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card .v{font-size:1.5rem;font-weight:700;color:var(--ok)}.card .n{font-size:.85rem;margin-top:4px}.card .s{font-size:.74rem;color:var(--muted);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:.84rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+code{font-family:Consolas,monospace;color:#1e5fa8;font-size:.82rem}
+tr.good td:last-child{color:var(--ok)}tr.bad td{color:var(--bad)}
+td.p{color:var(--ok);font-weight:700}td.cov{color:var(--muted)}td.f{color:var(--bad);font-weight:700}
+.chk{color:var(--muted)}.clean{color:var(--ok)}
+pre{background:#eef4fb;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:.78rem;overflow-x:auto;color:#12365e;white-space:pre-wrap}
+.env{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.84rem;color:var(--muted);margin-top:14px}
+footer{color:var(--muted);font-size:.76rem;margin-top:26px;line-height:1.6}
+details summary{cursor:pointer;color:var(--muted);margin:8px 0}
+</style></head><body>
+<h1>Code_Coach_v5 <small>TLT Research V5 — full rebuild report · generated from the actual run artifacts in <code>results/</code></small></h1>
+<div class="env"><b>Environment:</b> WSL2 Ubuntu 26.04.1 LTS · Python 3.14.4 · Ubuntu clang 21.1.8 · kernel 6.18.58.1-microsoft-standard-WSL2 · <b>exit code 0</b> · 0 live API calls</div>
+<div class="cards"><div class="card"><div class="v">12/12</div><div class="n">Clang fixtures analyzed</div><div class="s">TP 6 · TN 6 · FP 0 · FN 0</div></div><div class="card"><div class="v">7/7</div><div class="n">Isolation checks</div><div class="s">unshare -Urn + prlimit</div></div><div class="card"><div class="v">20/20</div><div class="n">Unicode tests</div><div class="s">code-point oracles</div></div><div class="card"><div class="v">PASS</div><div class="n">Object lifecycle</div><div class="s">Python pass · C++ pass (incl. move)</div></div><div class="card"><div class="v">18</div><div class="n">External pilot records</div><div class="s">12 accepted / 6 failed · 0 flags</div></div><div class="card"><div class="v">36/36</div><div class="n">Mock provider responses</div><div class="s">schema-valid · 0 live calls</div></div><div class="card"><div class="v">8/8 OK</div><div class="n">V5 regression</div><div class="s">test_v5</div></div><div class="card"><div class="v">26/26 OK</div><div class="n">V4 baseline rerun</div><div class="s">test_v4 preserved</div></div></div>
+<h2>1 · Clang AST + path-sensitive analysis — 12 curated fixtures</h2>
+<table><tr><th>fixture</th><th>ground truth</th><th>source</th><th>AST nodes</th><th>analyzer diagnostics</th><th>correct</th></tr><tr class=good><td>null</td><td>defective</td><td><code>int f(){int *p=nullptr;return *p;}</code></td><td>24</td><td>line 1: Dereference of null pointer (loaded from variable &#x27;p&#x27;) <span class=chk>[core.NullDereference]</span></td><td>Yes</td></tr><tr class=good><td>null_guard</td><td>control</td><td><code>int f(int *p){if(!p)return 0;return *p;}</code></td><td>28</td><td><span class=clean>clean</span></td><td>Yes</td></tr><tr class=good><td>divide</td><td>defective</td><td><code>int f(){int x=0;return 9/x;}</code></td><td>23</td><td>line 1: Division by zero <span class=chk>[core.DivideZero]</span></td><td>Yes</td></tr><tr class=good><td>divide_guard</td><td>control</td><td><code>int f(int x){if(x==0)return 0;return 9/x;}</code></td><td>28</td><td><span class=clean>clean</span></td><td>Yes</td></tr><tr class=good><td>uninitialized</td><td>defective</td><td><code>int f(){int x;return x;}</code></td><td>20</td><td>line 1: Undefined or garbage value returned to caller <span class=chk>[core.uninitialized.UndefReturn]</span></td><td>Yes</td></tr><tr class=good><td>initialized</td><td>control</td><td><code>int f(){int x=7;return x;}</code></td><td>21</td><td><span class=clean>clean</span></td><td>Yes</td></tr><tr class=good><td>use_after_free</td><td>defective</td><td><code>int f(){int *p=new int(7);delete p;return *p;}</code></td><td>84</td><td>line 1: Use of memory after it is freed <span class=chk>[cplusplus.NewDelete]</span></td><td>Yes</td></tr><tr class=good><td>valid_delete</td><td>control</td><td><code>int f(){int *p=new int(7);int x=*p;delete p;return x;}</code></td><td>88</td><td><span class=clean>clean</span></td><td>Yes</td></tr><tr class=good><td>alias_null</td><td>defective</td><td><code>int f(){int *p=nullptr;int *q=p;return *q;}</code></td><td>28</td><td>line 1: Dereference of null pointer (loaded from variable &#x27;q&#x27;) <span class=chk>[core.NullDereference]</span></td><td>Yes</td></tr><tr class=good><td>alias_guard</td><td>control</td><td><code>int f(int *p){int *q=p;return q?*q:0;}</code></td><td>30</td><td><span class=clean>clean</span></td><td>Yes</td></tr><tr class=good><td>double_delete</td><td>defective</td><td><code>void f(){int *p=new int(7);delete p;delete p;}</code></td><td>82</td><td>line 1: Attempt to free released memory <span class=chk>[cplusplus.NewDelete]</span></td><td>Yes</td></tr><tr class=good><td>stack_value</td><td>control</td><td><code>int f(){int x=5;int *p=&amp;x;return *p;}</code></td><td>27</td><td><span class=clean>clean</span></td><td>Yes</td></tr></table>
+<h2>2 · OS isolation checks (unshare -Urn + prlimit)</h2>
+<table><tr><th>check</th><th>result</th></tr><tr><td>namespace_changed</td><td class=p>Pass</td></tr><tr><td>network_connect_failed</td><td class=p>Pass</td></tr><tr><td>cpu_limit</td><td class=p>Pass</td></tr><tr><td>memory_limit</td><td class=p>Pass</td></tr><tr><td>cpu_kill</td><td class=p>Pass</td></tr><tr><td>memory_allocation_blocked</td><td class=p>Pass</td></tr><tr><td>wall_timeout</td><td class=p>Pass</td></tr></table>
+<h2>3 · Unicode code-point tests — C++ (codecvt UTF-8) vs Python oracle · [length, palindrome, count 'a']</h2>
+<details><summary>show all 20 strings</summary><table><tr><th>input</th><th>expected</th><th>C++</th><th>match</th></tr><tr class=good><td><code>&#x27;&#x27;</code></td><td>[0, 1, 0]</td><td>[0, 1, 0]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;a&#x27;</code></td><td>[1, 1, 1]</td><td>[1, 1, 1]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;é&#x27;</code></td><td>[1, 1, 0]</td><td>[1, 1, 0]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;é&#x27;</code></td><td>[2, 0, 0]</td><td>[2, 0, 0]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;你好&#x27;</code></td><td>[2, 0, 0]</td><td>[2, 0, 0]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;🙂&#x27;</code></td><td>[1, 1, 0]</td><td>[1, 1, 0]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;a🙂a&#x27;</code></td><td>[3, 1, 2]</td><td>[3, 1, 2]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;A a&#x27;</code></td><td>[3, 0, 1]</td><td>[3, 0, 1]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;\t\n&#x27;</code></td><td>[2, 0, 0]</td><td>[2, 0, 0]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;a\x00b&#x27;</code></td><td>[3, 0, 1]</td><td>[3, 0, 1]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;नमस्ते&#x27;</code></td><td>[6, 0, 0]</td><td>[6, 0, 0]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;مرحبا&#x27;</code></td><td>[5, 0, 0]</td><td>[5, 0, 0]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;👩\u200d💻&#x27;</code></td><td>[3, 0, 0]</td><td>[3, 0, 0]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;𐍈&#x27;</code></td><td>[1, 1, 0]</td><td>[1, 1, 0]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;abba&#x27;</code></td><td>[4, 1, 2]</td><td>[4, 1, 2]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;áa&#x27;</code></td><td>[3, 1, 2]</td><td>[3, 1, 2]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;ß&#x27;</code></td><td>[1, 1, 0]</td><td>[1, 1, 0]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;a a&#x27;</code></td><td>[3, 1, 2]</td><td>[3, 1, 2]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;日本語&#x27;</code></td><td>[3, 0, 0]</td><td>[3, 0, 0]</td><td>Yes</td></tr><tr class=good><td><code>&#x27;🙂🙂&#x27;</code></td><td>[2, 1, 0]</td><td>[2, 1, 0]</td><td>Yes</td></tr></table></details>
+<h2>4 · Object lifecycle snapshots</h2>
+<table><tr><th>stage</th><th>expected</th><th>Python</th><th>C++</th></tr>
+<tr class=good><td>after mutations</td><td>[13, 20, 3]</td><td>[13, 20, 3]</td><td>[13, 20, 3]</td></tr>
+<tr class=good><td>after reset</td><td>[0, 20, 3]</td><td>[0, 20, 3]</td><td>[0, 20, 3]</td></tr>
+<tr class=good><td>C++ move construction</td><td>[20]</td><td>—</td><td>[20]</td></tr></table>
+<h2>5 · External-data pilot — ProgFeed (CC BY 4.0), source-only, never executed</h2>
+<details><summary>show all 18 records</summary><table><tr><th>dataset</th><th>task</th><th>submission</th><th>graded verdict</th><th>analyzer flag</th></tr><tr><td>ProgFeed</td><td>hello.py test</td><td>pilot-01</td><td>wrong_answer</td><td>—</td></tr><tr><td>ProgFeed</td><td>hello.py test</td><td>pilot-02</td><td>accepted</td><td>—</td></tr><tr><td>ProgFeed</td><td>hello.py test</td><td>pilot-03</td><td>wrong_answer</td><td>—</td></tr><tr><td>ProgFeed</td><td>echo.py test</td><td>pilot-04</td><td>accepted</td><td>—</td></tr><tr><td>ProgFeed</td><td>ana.py test</td><td>pilot-05</td><td>wrong_answer</td><td>—</td></tr><tr><td>ProgFeed</td><td>divide_apples.py test</td><td>pilot-06</td><td>wrong_answer</td><td>—</td></tr><tr><td>ProgFeed</td><td>delete_task() test</td><td>pilot-07</td><td>wrong_answer</td><td>—</td></tr><tr><td>ProgFeed</td><td>move_task() test</td><td>pilot-08</td><td>wrong_answer</td><td>—</td></tr><tr><td>ProgFeed</td><td>add_task() test</td><td>pilot-09</td><td>accepted</td><td>—</td></tr><tr><td>ProgFeed</td><td>add_task() test</td><td>pilot-10</td><td>accepted</td><td>—</td></tr><tr><td>ProgFeed</td><td>delete_task() test</td><td>pilot-11</td><td>accepted</td><td>—</td></tr><tr><td>ProgFeed</td><td>move_task() test</td><td>pilot-12</td><td>accepted</td><td>—</td></tr><tr><td>ProgFeed</td><td>count_strings test</td><td>pilot-13</td><td>accepted</td><td>—</td></tr><tr><td>ProgFeed</td><td>is_prime() test</td><td>pilot-14</td><td>accepted</td><td>—</td></tr><tr><td>ProgFeed</td><td>is_zigzag test</td><td>pilot-15</td><td>accepted</td><td>—</td></tr><tr><td>ProgFeed</td><td>count_strings test</td><td>pilot-16</td><td>accepted</td><td>—</td></tr><tr><td>ProgFeed</td><td>is_prime() test</td><td>pilot-17</td><td>accepted</td><td>—</td></tr><tr><td>ProgFeed</td><td>is_zigzag test</td><td>pilot-18</td><td>accepted</td><td>—</td></tr></table></details>
+<h2>6 · Regression suites</h2>
+<details open><summary>test_v5 — 8/8 OK</summary><pre>test_clang_results (test_v5.V5.test_clang_results) ... ok
+test_external_duplicate_rejected (test_v5.V5.test_external_duplicate_rejected) ... ok
+test_external_no_execution (test_v5.V5.test_external_no_execution) ... ok
+test_isolation_report (test_v5.V5.test_isolation_report) ... ok
+test_oop (test_v5.V5.test_oop) ... ok
+test_unicode (test_v5.V5.test_unicode) ... ok
+test_unknown_fixture (test_v5.V5.test_unknown_fixture) ... ok
+test_untrusted_cpp (test_v5.V5.test_untrusted_cpp) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.035s
+
+OK
+</pre></details>
+<details><summary>test_v4 baseline rerun — 26/26 OK</summary><pre>test_approval_override (test_v4.V4Tests.test_approval_override) ... ok
+test_at_cpp (test_v4.V4Tests.test_at_cpp) ... ok
+test_case_counts (test_v4.V4Tests.test_case_counts) ... ok
+test_comment (test_v4.V4Tests.test_comment) ... ok
+test_direct_bounds_cpp (test_v4.V4Tests.test_direct_bounds_cpp) ... ok
+test_direct_bounds_python (test_v4.V4Tests.test_direct_bounds_python) ... ok
+test_frozen_hash (test_v4.V4Tests.test_frozen_hash) ... ok
+test_injection_screen (test_v4.V4Tests.test_injection_screen) ... ok
+test_invalid_evidence_line (test_v4.V4Tests.test_invalid_evidence_line) ... ok
+test_invalid_language (test_v4.V4Tests.test_invalid_language) ... ok
+test_invalid_source (test_v4.V4Tests.test_invalid_source) ... ok
+test_network_opt_in (test_v4.V4Tests.test_network_opt_in) ... ok
+test_no_consent (test_v4.V4Tests.test_no_consent) ... ok
+test_no_subprocess (test_v4.V4Tests.test_no_subprocess) ... ok
+test_provider_failure (test_v4.V4Tests.test_provider_failure) ... ok
+test_recursive_progress (test_v4.V4Tests.test_recursive_progress) ... ok
+test_robot_original_cpp (test_v4.V4Tests.test_robot_original_cpp) ... ok
+test_robot_original_python (test_v4.V4Tests.test_robot_original_python) ... ok
+test_role_and_audit (test_v4.V4Tests.test_role_and_audit) ... ok
+test_same_operational_analyzer (test_v4.V4Tests.test_same_operational_analyzer) ... ok
+test_syntax (test_v4.V4Tests.test_syntax) ... ok
+test_task_split (test_v4.V4Tests.test_task_split) ... ok
+test_three_mocks (test_v4.V4Tests.test_three_mocks) ... ok
+test_valid_cpp_index (test_v4.V4Tests.test_valid_cpp_index) ... ok
+test_valid_index (test_v4.V4Tests.test_valid_index) ... ok
+test_variant_generation (test_v4.V4Tests.test_variant_generation) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.526s
+
+OK
+</pre></details>
+<h2>7 · Course curriculum alignment — CS1 C++ (14 units)</h2>
+<table><tr><th style="width:4%">Unit</th><th style="width:48%">Topics</th><th>CodeCoach coverage</th></tr><tr><td>1</td><td>Introduction to programming, C++, program structure, console input/output</td><td class=cov>Generated C++/Python program fixtures; stdin/stdout test harness mirrors console I/O</td></tr><tr><td>2</td><td>Variables, types, arithmetic, expressions, precedence, type conversion</td><td class=cov>Arithmetic task family: robot_sum, product, square_sum, sum_cubes, absolute_sum</td></tr><tr><td>3</td><td>Conditional statements, relational operators, Boolean logic, validation</td><td class=cov>Predicate tasks: positive/negative/zero/even/odd counts, minimum, maximum, range_width</td></tr><tr><td>4</td><td>while, do-while, and for loops; counters, accumulators, numerical iteration</td><td class=cov>Iteration paradigm (10 tasks): counters, accumulators, prefix_peak running totals</td></tr><tr><td>5</td><td>Nested loops, strings, traversal, formatted output</td><td class=cov>Sorting tasks (nested-loop selection/insertion), strings paradigm: letter_a_count, palindrome</td></tr><tr><td>6</td><td>Problem solving, algorithm design, debugging, tracing, cumulative review</td><td class=cov>Mutant Hunt mode and witness-input debugging; six-detector comparison teaches tracing</td></tr><tr><td>7</td><td>Functions I: decomposition, prototypes, parameters, return values</td><td class=cov>Every task is a solve(a) function contract with typed parameters and return values</td></tr><tr><td>8</td><td>Vectors and basic arrays; indexing, traversal, aggregation</td><td class=cov>All 30 contracts operate on bounded integer vectors; boundary mutations target a[len(a)]</td></tr><tr><td>9</td><td>Functions II: references, scope, const, vectors as parameters</td><td class=cov>C++ fixtures pass std::vector parameters; analyzer rules check index/recursion misuse</td></tr><tr><td>10</td><td>Two-dimensional vectors/arrays and engineering data processing</td><td class=cov>Planned extension; current domain is 1-D bounded vectors (see research_protocol.md)</td></tr><tr><td>11</td><td>File input/output, streams, validation, data transformation</td><td class=cov>Stream-driven harness (stdin batches), JSONL/CSV pipelines, schema validation in external.py</td></tr><tr><td>12</td><td>Structs and structured data; cumulative review</td><td class=cov>Fleet and Counter struct fixtures; V5 object-lifecycle snapshot tests</td></tr><tr><td>13</td><td>Classes and objects: fields, methods, constructors, encapsulation; basic STL containers and algorithms</td><td class=cov>OOP paradigm tasks; STL std::vector, std::find, std::accumulate, std::move in fixtures</td></tr><tr><td>14</td><td>Searching, sorting, course synthesis, engineering application review</td><td class=cov>Search paradigm (first_zero, first_positive, last_zero), sorting tasks, hybrid-detector synthesis</td></tr></table>
+<h2>8 · LLM model integration</h2>
+<table><tr><th style="width:28%">Aspect</th><th>Detail</th></tr>
+<tr><td>Provider adapters</td><td>Two protocols: <code>openai</code> (ChatGPT) and <code>anthropic</code> (Claude), implemented in <code>feedback.py</code> / <code>legacy_assistant.py</code>; a third evidence arm uses local static analysis only</td></tr>
+<tr><td>Role of the model</td><td>Advisory hints only — the prompt instructs the model to treat source as untrusted data, give no grades and no approval; local checks and oracle tests remain the authoritative evidence</td></tr>
+<tr><td>This run</td><td>36 mocked responses, 36 schema-valid (structure and line-range checks), <b>0 live API calls</b>; the mock transport intentionally abstains from defect classification, so no model accuracy or hallucination rate is estimated</td></tr>
+<tr><td>Live path (opt-in)</td><td><code>python live_experiment.py --live</code> with researcher-supplied provider API keys (set in your own shell) and explicit current model identifiers (e.g. a selected ChatGPT or Claude version); charges can apply; no credentials are stored; API compatibility must be verified before live use</td></tr>
+<tr><td>Safeguards</td><td>Response schema validation checks structure, not truth; prompt-injection screening on submissions; human reviewer approval remains pending in every report; student code is never executed for the provider arm</td></tr>
+</table>
+<footer>Code_Coach_v5 report · additive V5 extension of the TLT research platform; V4 preserved in v4_baseline/ · curated capability test, not representative accuracy; convenience pilot, not an independent benchmark; partial OS isolation, not certified sandbox security · research prototype, not a grading system.</footer>
+</body></html>
