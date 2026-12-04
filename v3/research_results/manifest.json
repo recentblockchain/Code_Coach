@@ -1,0 +1,3602 @@
+[
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "bac51893fb90a38357ac5a478b91d7439e18390a9d5431493e65d6d77500bbf1",
+    "source": "def core(a):\n    def rec(n):\n        if n == 0: return 0\n        return a[n-1]+rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "d98bc7c26671662fd9a49e341704643ba41efdd302825a224cafb09613095350",
+    "source": "def core(a):\n    def rec(n):\n        if n == 0: return 0\n        return a[n-1]+rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "92839c45579d8388083d0b058106587637a421afb185a6bdd823ad7bba731bdd",
+    "source": "def core(a):\n    def rec(n):\n        if n == 0: return 0\n        return a[n-1]+rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "3ac1d349b7918e59436a05166e219ac2c9abb9754eeda638f44b60cd98b6e0c8",
+    "source": "def core(a):\n    def rec(n):\n        if n == 0: return 0\n        return a[n-1]+rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "541f329b02b44d4ad2f641e62e808f785ab3251e4d3e38d89c6f1991b273cd0d",
+    "source": "def core(a):\n    def rec(n):\n        if n == 0: return 0\n        return a[n-1]+rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "80a32dc9f9e258104f836b21319b9dfb1e48069571fcd06c169b499a0b1f1abf",
+    "source": "def core(a):\n    def rec(n):\n        if n == 0: return 0\n        return a[n-1]+rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "ca3bf94a5f81d9008083ee934cb2c6b627bfedb6ac7a9286c0280b1ea2013aa1",
+    "source": "def core(a):\n    def rec(n):\n        if n == 0: return 0\n        return a[n-1]+rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "976d6cef3f657c466e13e6c107e7ce6d204dc38d3cd850e8719ffab4da11cdfd",
+    "source": "def core(a):\n    def rec(n):\n        if n == 0: return 0\n        return a[n-1]+rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "b632a0532adfb20f659d9b7d6e5263c93dfe038ef830aca0b95c9a4b96f04910",
+    "source": "def core(a):\n    def rec(n):\n        if n == 0: return 0\n        return a[n-1]+rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "cf0976834bbc621c5539942948fc2b66f1d4bafef3214acfd00ef277e4b00f12",
+    "source": "def core(a):\n    def rec(n):\n        if n == 0: return 0\n        return a[n-1]+rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "06064e9f0765d45b6d0ef218e57edc641ab8e111d1aa5d2dda2e235583fc2c71",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll {if(n==0)return 0;return a.at(n-1)+rec(n-1);}; return rec(a.size());}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "570d777b3072276943902961727baaa76a2b59b67a8d1409f1c37d7b0b3f2cc1",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll {if(n==0)return 0;return a.at(n-1)+rec(n-1);}; return rec(a.size());}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "5bd411c34dd05eec1e454f3c71dec5d9732747160904db9040e25ee510ca825a",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll {if(n==0)return 0;return a.at(n-1)+rec(n-1);}; return rec(a.size());}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "d445d29b70b90739e2a78619faec4d8fd14360a28147c87283ccff2c531c0bc3",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll {if(n==0)return 0;return a.at(n-1)+rec(n-1);}; return rec(a.size());}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "c190b214081b934f257a71b5ff42c907879dfc3f8b7902d88f22769bc8fb9329",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll {if(n==0)return 0;return a.at(n-1)+rec(n-1);}; return rec(a.size());}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "34121d936adcf62ee5f37a62eb82463ceafb76a83ec781452da778ca281f2c1d",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll {if(n==0)return 0;return a.at(n-1)+rec(n-1);}; return rec(a.size());}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "324d052a5ee4b69d20851ac2bf73133472f9a69d7f32068a1b046d6222b19432",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll {if(n==0)return 0;return a.at(n-1)+rec(n-1);}; return rec(a.size());}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "0a5ef7ca174c3ddc11400efbac2e511cb969b3ca9dd7efe4bebeac31b1496e70",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll {if(n==0)return 0;return a.at(n-1)+rec(n-1);}; return rec(a.size());}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "ecd7083fb377cdff4b4f94e18adb7591b71a1ce1f75d1e6173d7782d33b06492",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll {if(n==0)return 0;return a.at(n-1)+rec(n-1);}; return rec(a.size());}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "robot_sum",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "61fa9a944250ea1007ba107450c756bea9d140bcdff8083e95fd69eaca7c14ed",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll {if(n==0)return 0;return a.at(n-1)+rec(n-1);}; return rec(a.size());}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "6110a6d7c07f972e9f9d8f3345c5b62a24fc75b6661f02bab8bb68dbc3edd619",
+    "source": "def core(a):\n    def rec(n):\n        if n==0: return 1\n        return a[n-1]*rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "5b5109c986bb415417fb08de7528c904fecce7cfd4e1662e5c3953af40b4c7e4",
+    "source": "def core(a):\n    def rec(n):\n        if n==0: return 1\n        return a[n-1]*rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "ae5b135a8546d4ef2c1b2b34ef0590a9418515388113c41b8cdcd50d6f02870c",
+    "source": "def core(a):\n    def rec(n):\n        if n==0: return 1\n        return a[n-1]*rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "132254f3062aef6a179b3fe16ada91984f447146ba328846a90ce14bc2b97454",
+    "source": "def core(a):\n    def rec(n):\n        if n==0: return 1\n        return a[n-1]*rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "cb432a930388d6027ba53af1a7c40b14ae657d75dda82941fda86b6ebb7994eb",
+    "source": "def core(a):\n    def rec(n):\n        if n==0: return 1\n        return a[n-1]*rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "381e273e0f4e44e832d895669cfde85aa811473853e3a4e2b49535763c0dabc0",
+    "source": "def core(a):\n    def rec(n):\n        if n==0: return 1\n        return a[n-1]*rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "a86a70581be4dfc3eaef2084a21e2cbcb6ad35e618098ff766b582cf19c55f72",
+    "source": "def core(a):\n    def rec(n):\n        if n==0: return 1\n        return a[n-1]*rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "325e5aad78017290ef387e2260db5d3c0d6c753ec2c74dff067c94aebb7d8734",
+    "source": "def core(a):\n    def rec(n):\n        if n==0: return 1\n        return a[n-1]*rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "4aeffd0f7b4e7ac1f52addd5a674a7b41c6a0c03ed825f1b427cdfc442e38bf7",
+    "source": "def core(a):\n    def rec(n):\n        if n==0: return 1\n        return a[n-1]*rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "9bdd116dfde303cc3238b07a298757c6cf5f2a4720027e745a50e81026eb7550",
+    "source": "def core(a):\n    def rec(n):\n        if n==0: return 1\n        return a[n-1]*rec(n-1)\n    return rec(len(a))\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "2e94d7949a197171d1b050281a1a4c6ed885a744aaf5c3970b42afa364e6a8e2",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll{if(n==0)return 1;return a.at(n-1)*rec(n-1);};return rec(a.size());}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "240be68f6939ab209b18e9c8a203bb8151ccd49a22bd125201001f6819ae6910",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll{if(n==0)return 1;return a.at(n-1)*rec(n-1);};return rec(a.size());}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "faab0a965dfefd7681df338cfb73529d6bd04e0f746d3bae96e2cea5fc327600",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll{if(n==0)return 1;return a.at(n-1)*rec(n-1);};return rec(a.size());}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "d3bec11ef84ceffc0fe83841aad98a0db3513340e5d2e3b22396e6f61b04218e",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll{if(n==0)return 1;return a.at(n-1)*rec(n-1);};return rec(a.size());}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "c35afb44f6046a36f8fd61128785ccc37477a454d4bfb011f7418e4386d9da01",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll{if(n==0)return 1;return a.at(n-1)*rec(n-1);};return rec(a.size());}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "6579e416508c7b7b14be677aa1c490028785c568077f97060cc3ade9b86710f2",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll{if(n==0)return 1;return a.at(n-1)*rec(n-1);};return rec(a.size());}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "0ad8b85078da7712587126dd8c5e8f7f2fc4a3edbc3097e96ecb2e6ca997c6d1",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll{if(n==0)return 1;return a.at(n-1)*rec(n-1);};return rec(a.size());}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "ae0363f7115263e9c5f51f7de25f9d14b55ca1f27588832285dedb455c368bc8",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll{if(n==0)return 1;return a.at(n-1)*rec(n-1);};return rec(a.size());}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "f998df2e39155cf4734327b607c403a7c34d7be38142bc3c2ab098742b4e2af1",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll{if(n==0)return 1;return a.at(n-1)*rec(n-1);};return rec(a.size());}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "product",
+    "paradigm": "recursion",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "26912adfe03591e769d109cbac383e1cfbf2ec87917ab1e5224c1bac1b92561a",
+    "source": "ll core(const V& a){std::function<ll(int)> rec=[&](int n)->ll{if(n==0)return 1;return a.at(n-1)*rec(n-1);};return rec(a.size());}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "d93cc485b2171dabc8df16afe27de88f9064567c02e692decd28f3a388491dc6",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x>0: s+=1\n    return s\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "d0f3df9f782e472184023c662187f84bd3b5adc640fba8277997ab76c9a9fdf0",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x>0: s+=1\n    return s\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "d604169e53cfd9cdfccfa605ebcca558fcb17accc99d6d5353addafa4288a78c",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x>0: s+=1\n    return s\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "61b92e21c8da1fe3b6b8b1bf2a40d63c28a4142ef0e74b1380e72dc234b52749",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x>0: s+=1\n    return s\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "b9c9fcc4bc3570b10ecb3e3c008324a01d6b210d0d72bd43077c13ffdea4f5dd",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x>0: s+=1\n    return s\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "0f2636431f6746769b26d0ebf7aa105541d1a392398422adca8138ca30c15065",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x>0: s+=1\n    return s\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "e5aa6b64384239666b5d0a224f86ec881bea5a3f53b974c3b343f6db3d7d3819",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x>0: s+=1\n    return s\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "228a30b557a64b65f6c6ca0792033cc78a1a14a98c12fe9418174795c021106a",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x>0: s+=1\n    return s\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "33a5a5338d396d8ac4411da299742f289f2cd127f0ba28a08659092cbbdc84ec",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x>0: s+=1\n    return s\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "56753dce2bb022af681c52560ba81459050dc7ce3ddbda3541d977c529875e4f",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x>0: s+=1\n    return s\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "d667b4906800ef6dd0cec8e291696599100a6b5600309bf95267ee7c2a727843",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x>0)++s;return s;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "b190a54e9d8df04c3f470101f1d828d11f94a6e2912c5299e057efdb18c7a183",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x>0)++s;return s;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "7fe7ccf24febf8db8bbe6fe0964bbd0b7798d69c18a970a2af5f73d233ea9f90",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x>0)++s;return s;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "87f9b87c67a7096b60c9ae435db3462990d34e970fe3eff34cae02609a0015fd",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x>0)++s;return s;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "7e354867799330ae9f1f6e2d93ae622b44f224006412e9981fbcc0228172e430",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x>0)++s;return s;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "3909477c4d7e647973a17e1d822e8142f54ec79327fffbac3936ea79bc9b7951",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x>0)++s;return s;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "ee832073aad80284c7596ce398128070881848ece7e5ff19ae96a3a477f2757f",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x>0)++s;return s;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "3b586f2f458e0c1e0c93469fc6fffad674455f2e15c9df61ba4af1ffe177cc35",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x>0)++s;return s;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "fabb6c62c0197130d3b294cd089d8ccd14d6a3716aadb01346b030844c2c9626",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x>0)++s;return s;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "positive_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "bd150977b4ee812fdbc8fc0da623b7e8da238d1b6db45f237653ec4f01c9f573",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x>0)++s;return s;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "b14c5ecbbe8e1d2e877201100db14f86f5ef59f9a34594b86de8c4a7c2bf933b",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x%2==0: s+=1\n    return s\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "862e4a8d1f0a667f8719b629078d0028fe01ab12862fda489664e4145e5675e7",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x%2==0: s+=1\n    return s\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "8266970620ff46e55ee2b278a73b1a9da9f538a33487c4bfca811d5632f25554",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x%2==0: s+=1\n    return s\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "de188c6b3af4b80c56de06c1456405f2475815dee2a47a214dffefcd2abf2c63",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x%2==0: s+=1\n    return s\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "6158e9d98c298acc402cd40845d71a7eb1949ac106952fcb4658ea65c81c9f72",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x%2==0: s+=1\n    return s\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "c3ccea5b45d8e8a5c13d9033e2da83ae5ae67ea5a990e3321bca2ec41888e211",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x%2==0: s+=1\n    return s\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "55fc3ea732fa89c334db21fb53c2c894034e32984c7f89b7faf5c8cbb7a2b281",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x%2==0: s+=1\n    return s\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "005c10c6759acaed3c314ced7611f139975048af6a1935502e6dd0d64c9c76a3",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x%2==0: s+=1\n    return s\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "6af4af334581629f632bf6f3e66cf0fdad1db932cc6465db78a365f39ebdc6e8",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x%2==0: s+=1\n    return s\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "b4ae449f41d1ad30d07f9c2b7ff936780fc8ac225808a33913e39810a75467ba",
+    "source": "def core(a):\n    s=0\n    for x in a:\n        if x%2==0: s+=1\n    return s\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "3718bd32545ec090f9bc6290ad84fcf8b04345893d8ab0c3ef05e92a1710d26e",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x%2==0)++s;return s;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "9ebb64b95520d936969805e8efa6543d28401539367bae0c3a6a1f6939a8b34d",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x%2==0)++s;return s;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "76c29797d469e71994cece6a92b1b79e6ad3b7a3a2fce72abb1347f4845cbfa7",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x%2==0)++s;return s;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "c4febd3ab46623b8a3a1a3980aef5bf594ff5ec53eade7e1573e32c943410665",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x%2==0)++s;return s;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "5d9fc7fd3b97d5602f1b29c19ee0ebd5c84ebae9d73002dab0b9660943b1e46f",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x%2==0)++s;return s;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "7c66ebb36e2eaeec7c42476eb22925210887e34fcd5591394645807385ae7056",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x%2==0)++s;return s;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "bce449180b80fa58ec96d45ddf00f54b053f3b55a073d7eb198b9e8cf2648208",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x%2==0)++s;return s;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "e7fd8e0b575645018a59d5a7e87a3798676c844773bbf640476eb59bc9c41228",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x%2==0)++s;return s;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "9b09ec6227857e402186f299c49adf59b58e8995df6074ceb58061a1d7750de0",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x%2==0)++s;return s;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "even_count",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "3213eafd2e99dc518dd80b77a6c87f63f6aacc6a6f498c14eaa40afcefc7f9ba",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)if(x%2==0)++s;return s;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "d05053e436d5c2e277b93da52e762c83604c729874b7b49fbe6e6a8a6ff8532a",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=abs(x)\n    return s\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "e1a397639f91fadaa5422efa269720872920b0795dabc6944044f1acfa23fd71",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=abs(x)\n    return s\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "7b5bc20292c41775d88c9d6c04e4d72086386b252f551b94fc30a73c4e028535",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=abs(x)\n    return s\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "1dced835d19797d1e3f5e95c696a4f67104e6a8ce59be731be76047bf1534dd9",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=abs(x)\n    return s\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "13dd6591f8bd44d793bed8a414735eb371942a3490916e3d57ca67b523491841",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=abs(x)\n    return s\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "456b66eb21a083b9fac8d2dc38b54d6692f9a6d6afc800a8ef585eb4c55aee98",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=abs(x)\n    return s\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "d1b275cc19b1b3ae6d4c8dd2fcd4fe74f23b6e54c018097ccb7542f140956d48",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=abs(x)\n    return s\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "97b130140ba432a8e43ad967b205b4136f4ddaa53b22ea7ac6e244820d3431d8",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=abs(x)\n    return s\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "3204174b9b64d205190cce1887fc10cd634d85c315b5f8d2a2029daa37580b1d",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=abs(x)\n    return s\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "d9ac17f9d84a9a4461b3c81663cddaaaac9da028f28f8f3b2bfc3647e60d6147",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=abs(x)\n    return s\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "10f379e4ef00cef9a2b35396e4721caecb37d879c551be80dac6b76979ffb722",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=std::abs(x);return s;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "4dba0c1ef050015cd159ec79ee31c59d54e80f35d8d002cef82f1f40511e318c",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=std::abs(x);return s;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "8e4938025ee34af750201cad298526be54630e38c3d2e8bd028e9eb9ad528bad",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=std::abs(x);return s;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "1a169a5521ba33ca32ab2deaaeb9ced3aa8c901221d94db2bce804ddf6e86e2c",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=std::abs(x);return s;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "1ca597b892612be074ba617f90c14cf9cc8f32aeacdbd93793cb168413538769",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=std::abs(x);return s;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "73a9409a415fe2262d8d7094cd24d986dc1565c96e726ce6076f0c8475e493d2",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=std::abs(x);return s;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "2a3640025116108c057b0a26b3171371d1a0be5e40339bc5ac9272cef30e9dec",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=std::abs(x);return s;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "6b647f0b73dfb1c732e4c201ba20c48e222d99d863b4791f11a02a69aa64a38f",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=std::abs(x);return s;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "5e6894398a32be964b1b0cfa469dadda803d32e533dbc07d619a4856be2e3bd7",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=std::abs(x);return s;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "absolute_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "e23defbaa3490f4aaeb3eefd0e281b5f96901c64069bafb8a996f61230e064fb",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=std::abs(x);return s;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "6a347749c65f45afb7966b8065444ff26da2fa636a673654eb59099c20b184f0",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=x**2\n    return s\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "ecfbace77f1039b8d0c736633bfa27aa25bb462e6d63e0048f2f33a2d745b222",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=x**2\n    return s\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "07c91d8b95112cc76f0c282dbea6c6fbb1cf18caa03f23cfa2a74ea618d51d72",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=x**2\n    return s\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "1674bd2303a9a7400a4daf1c68edfc1adfe6ae3acf0c099e928acca9f2222d58",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=x**2\n    return s\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "f44afff67ca09aa5d6a92f36db7a66f5d74dd953a23be0ddab1b6721d24fe153",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=x**2\n    return s\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "7faf80250ad06b25df4752a8ecc5b27af369d37eeed7c3df38ed1c46f015e1ac",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=x**2\n    return s\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "32fdeb9a780806d44b95b7e74ee2a52d22ce227372072d215751cdfe3a63970d",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=x**2\n    return s\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "7a5a9c6d53d03a6cb5bc8e731704f8ff3269ff601c10dcbecfedd7b0f70f34a5",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=x**2\n    return s\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "294c04e91d612e9cd4d6e1475ebd8504107a94163e8663abbb5bd432cb35d605",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=x**2\n    return s\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "38d59069148a7fd656c7a4a802d7a6e6825d25c71bfb5cdd6cd62d649be960f4",
+    "source": "def core(a):\n    s=0\n    for x in a: s+=x**2\n    return s\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "3c1debb77b0e570e945709d0c772ba2164d772984aba4b0ad85a391a9ddcc825",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=x*x;return s;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "81cf39f2b44145fe512fd2fa4b0d6bab33d17de4eaa329c5b457d3383cfefde7",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=x*x;return s;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "f1ae8fc3c4eb6eca9a7e4da23ae42cfe78459c598d50b898c2b030e6e0895d00",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=x*x;return s;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "873e2e2cc294c2a0d1445ab0d201803b2d4cb7c9981f5bb5edcb03155a30ab39",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=x*x;return s;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "b35bc228de252c46464646550c51a2ce7397e000103276958003b0b53f0693e0",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=x*x;return s;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "466060b1809e53c198aec44c96f06d87957992f9eb2330b88c798679380babe6",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=x*x;return s;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "a96f45be2a4cc79911b17c24231d0d2995a06663529407aa7d12d272d41029a9",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=x*x;return s;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "fe6c528d393577792a5f462c2fc12ca37bda7c13c9f3e9e37da8eb3f4a2c4862",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=x*x;return s;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "70a8b1434431922c221232aa9388fedc46bdb76ac5a58e9eb1eb85abc893b05c",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=x*x;return s;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "square_sum",
+    "paradigm": "iteration",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "d7d6d4bf910c62eebe29d264d8fd7bf6ce14a141cea2ffb6e1acce66fa6eaaa4",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s+=x*x;return s;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "ebb4d4daeb18f67f1eccb8ddd7b6d53895f9dd2db18c29c8e2ebbec942b7e6b7",
+    "source": "def core(a):\n    for i,x in enumerate(a):\n        if x==0:return i\n    return -1\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "c022231fa9a224aca8b4eb8007e879e2d16a0dae4633a304f8a079101203edc6",
+    "source": "def core(a):\n    for i,x in enumerate(a):\n        if x==0:return i\n    return -1\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "54358edc2acfa30868cd66bebe456a1371883cc557359fa4f1f0326c23d08406",
+    "source": "def core(a):\n    for i,x in enumerate(a):\n        if x==0:return i\n    return -1\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "c7e1cbde31beac600c95165c8d8c9e1d62a573fa6c9ff7965cc9092782242483",
+    "source": "def core(a):\n    for i,x in enumerate(a):\n        if x==0:return i\n    return -1\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "e68b5af478d62356dee0ceff6e3815edbd408b74290db6cef1ef733aaadb43b4",
+    "source": "def core(a):\n    for i,x in enumerate(a):\n        if x==0:return i\n    return -1\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "ca064059cd08e9a491ccb5dd3b977ff50d530f45e18353ca6c39a2109dd2a126",
+    "source": "def core(a):\n    for i,x in enumerate(a):\n        if x==0:return i\n    return -1\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "8e46a704a6e7bfb489cd841123c1ee8dacaa4c57ae4b1a490f7e1fbde75a4fae",
+    "source": "def core(a):\n    for i,x in enumerate(a):\n        if x==0:return i\n    return -1\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "2ecc08d36455a6a3bc093f7696e2a71ce76e4d7b664702e05a73a97af9a72af3",
+    "source": "def core(a):\n    for i,x in enumerate(a):\n        if x==0:return i\n    return -1\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "567e9583e56c735caded0c37a30745708dff0802832297848d7423bd353e3a68",
+    "source": "def core(a):\n    for i,x in enumerate(a):\n        if x==0:return i\n    return -1\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "4d2961acedf69a537acd79e4908f30e39d2b00bb103ba21e4c80e70f7791563d",
+    "source": "def core(a):\n    for i,x in enumerate(a):\n        if x==0:return i\n    return -1\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "76bdff0cf20de65b1f86e6e548c5595c4bdd501bd32914c1d97e6bb65f21dd91",
+    "source": "ll core(const V& a){for(size_t i=0;i<a.size();++i)if(a[i]==0)return i;return -1;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "9809468c76d92ac3438f4eab005550feb19587d1d91a456e39b8074585245544",
+    "source": "ll core(const V& a){for(size_t i=0;i<a.size();++i)if(a[i]==0)return i;return -1;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "06dda3345f656e282aabe4848a4cbed17b01134a6d8a8d20e4949e077870a214",
+    "source": "ll core(const V& a){for(size_t i=0;i<a.size();++i)if(a[i]==0)return i;return -1;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "daf77877081462b880beef4e9bdb4c0d5540746ade6f16da32459178f1275982",
+    "source": "ll core(const V& a){for(size_t i=0;i<a.size();++i)if(a[i]==0)return i;return -1;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "def6c0434260dd0a4d5d1a28674fd69fec79a5e515ddc5e6d25ff39c79ccbdce",
+    "source": "ll core(const V& a){for(size_t i=0;i<a.size();++i)if(a[i]==0)return i;return -1;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "6b8e612a57e04c8a46dcb1fa1de263114db0871bcecc42ae2e2d88574724b908",
+    "source": "ll core(const V& a){for(size_t i=0;i<a.size();++i)if(a[i]==0)return i;return -1;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "1a8404d390d0753ce567d19344b857e92cae55dbbb3e514b47208f58d581ed6b",
+    "source": "ll core(const V& a){for(size_t i=0;i<a.size();++i)if(a[i]==0)return i;return -1;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "861ca499bcd72bac2480d58429423aa13277e38ae2f3b69b10836145f2bb6689",
+    "source": "ll core(const V& a){for(size_t i=0;i<a.size();++i)if(a[i]==0)return i;return -1;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "37bd653bebbaf51982d5a392caed429f246e83e715c9b7cdf053ecc32776bbe1",
+    "source": "ll core(const V& a){for(size_t i=0;i<a.size();++i)if(a[i]==0)return i;return -1;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "first_zero",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "8dd5ec91b7454543343e4794cf021ad392bca8b168d61b63639cebf10e680dda",
+    "source": "ll core(const V& a){for(size_t i=0;i<a.size();++i)if(a[i]==0)return i;return -1;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "f87d74e3ffa8409cb710d1cb073829c3bee10cc6b6e68294e75c02d5a4fbcd2e",
+    "source": "def core(a):\n    i=0\n    while i<len(a):\n        if a[i]>0:return i\n        i+=1\n    return -1\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "badc9a91ee6585740d359d73946f88350d0241a361b8d641f5de54b286f8b6c0",
+    "source": "def core(a):\n    i=0\n    while i<len(a):\n        if a[i]>0:return i\n        i+=1\n    return -1\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "4ae461209edebca6fea2cbb34248872c76a571d370f5a0513bcde6581bfcfa3e",
+    "source": "def core(a):\n    i=0\n    while i<len(a):\n        if a[i]>0:return i\n        i+=1\n    return -1\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "b201efcc196c8ede22700cac9ecd4cbd5ede2b9d335a625610d6ee0e3df70119",
+    "source": "def core(a):\n    i=0\n    while i<len(a):\n        if a[i]>0:return i\n        i+=1\n    return -1\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "c2b3dabdf2558c3e0a6a4247d9677de34ddfec1a87142a8ee17f7ea50eddf639",
+    "source": "def core(a):\n    i=0\n    while i<len(a):\n        if a[i]>0:return i\n        i+=1\n    return -1\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "acfa031d013befca89e73528c8039a1391d8eb8f85f3cbdc81fe5a550a4d694f",
+    "source": "def core(a):\n    i=0\n    while i<len(a):\n        if a[i]>0:return i\n        i+=1\n    return -1\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "88105c4eb54e5af491030f420d5d5e26fb9191d01b49b6e9884bb7ea118cf4f4",
+    "source": "def core(a):\n    i=0\n    while i<len(a):\n        if a[i]>0:return i\n        i+=1\n    return -1\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "d9308ca4c93b4dc039250a70d32ba2626d857ddbb6c58f683183299c0ea2990b",
+    "source": "def core(a):\n    i=0\n    while i<len(a):\n        if a[i]>0:return i\n        i+=1\n    return -1\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "65040a7c871b2152b83038bbb61501c65d7d7c6e24f48a18e94e43d771269152",
+    "source": "def core(a):\n    i=0\n    while i<len(a):\n        if a[i]>0:return i\n        i+=1\n    return -1\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "b41d09132a4008f607d2c6538200abaaf864ca039ad4997a0e2a0ecf6c2cd5a8",
+    "source": "def core(a):\n    i=0\n    while i<len(a):\n        if a[i]>0:return i\n        i+=1\n    return -1\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "57aea9c061dd3cbd08d71e483146ec505378e4b6ade8720618383724338e9ffe",
+    "source": "ll core(const V& a){int i=0;while(i<(int)a.size()){if(a[i]>0)return i;++i;}return -1;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "b52f0ff8d99c7fae66da4609effa9b147877a2f5b0d0db64d20188e6590e0341",
+    "source": "ll core(const V& a){int i=0;while(i<(int)a.size()){if(a[i]>0)return i;++i;}return -1;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "dcfa24e2d7925891682c541a6172d7c87dd4b5a2015fe27fe747781b26e0c8d8",
+    "source": "ll core(const V& a){int i=0;while(i<(int)a.size()){if(a[i]>0)return i;++i;}return -1;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "ac0f392654702923d7fe2495aa1fd5158459e46a05a0b4d3285b88dae642abfa",
+    "source": "ll core(const V& a){int i=0;while(i<(int)a.size()){if(a[i]>0)return i;++i;}return -1;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "d8c41dac0d2519bdb5ead6512f6753a76d6c00e4f0cc9723f36169451ab149d2",
+    "source": "ll core(const V& a){int i=0;while(i<(int)a.size()){if(a[i]>0)return i;++i;}return -1;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "0c79763e54e187b41d8673f3d594fb64aa03f83028e4ef0538847546740e43b7",
+    "source": "ll core(const V& a){int i=0;while(i<(int)a.size()){if(a[i]>0)return i;++i;}return -1;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "37e6ca4a64dfad4627041937c3a47e7d5f2b4def5f16180d99632bfea4a8d2e8",
+    "source": "ll core(const V& a){int i=0;while(i<(int)a.size()){if(a[i]>0)return i;++i;}return -1;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "e52a7ffb8d253366e8d80bfc945d13e1a915a871296cb35081849760ea893d76",
+    "source": "ll core(const V& a){int i=0;while(i<(int)a.size()){if(a[i]>0)return i;++i;}return -1;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "6a55c121025014d47672c9a0fb1e23bdde5105aaa478d8382f639b281e577093",
+    "source": "ll core(const V& a){int i=0;while(i<(int)a.size()){if(a[i]>0)return i;++i;}return -1;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "first_positive",
+    "paradigm": "search",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "de6be4a673813628b654b453383a9d79ec99876ddb93b5d2a23492f5608383a8",
+    "source": "ll core(const V& a){int i=0;while(i<(int)a.size()){if(a[i]>0)return i;++i;}return -1;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "842ae922366a027644ebe398f7891728828b50410b3d2ea80795a93f30d4006c",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x<m:m=x\n    return m\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "477667be676d88749febb16297ebd782c4c0278f488b7dae5fd5c4b2cc72318e",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x<m:m=x\n    return m\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "55043800f8d13e004f1801b139d84e4df37d2282926659048fbc26f25f7c9b3b",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x<m:m=x\n    return m\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "dc48315b0cf8881e711a40dbc7c169c3fe08c5fb9345b7e8a3abbb3b0890aaa3",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x<m:m=x\n    return m\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "273350a53ebd41f764011a9650a6216bf45c26ed40b77d09cd856e1ab614bec8",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x<m:m=x\n    return m\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "93d223924dcf4dd35b213af900e298283f689453ce9e99bc26660d1bcaae0c56",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x<m:m=x\n    return m\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "993d1670317755dfa7215c1a61f31dafcaa3db868796498ae32b7977e9327d6c",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x<m:m=x\n    return m\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "5738febee7674a4e58e9aa21fcef121ec181295ef62a8dd670b747cbf1455fff",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x<m:m=x\n    return m\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "35246cf047d6fb11c988b9d6d48e424ad1e4f2af7b768ab188a194fb81b09aef",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x<m:m=x\n    return m\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "831ddf91482d067fe999123536f15107b6c5f7067f990280a512c4e161689cf4",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x<m:m=x\n    return m\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "e344197a4459d8c0becec238f0fe93ba1a4080b2f868050e2a0b56e9376b84f5",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x<m)m=x;return m;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "7aceaf96d42bb41a57b7a4b49d1640edb1609fc94173be58cc3380a3b4bc3768",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x<m)m=x;return m;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "6fbf639a92c083a6b0cbe6029d60d21ed327972a27c73493522b530c9cf03807",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x<m)m=x;return m;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "885a8bdafca13ba873e4de53efea9ac0b59fcfe7702c268a095d9e1d4c4a111c",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x<m)m=x;return m;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "0c0d79dd5498165125badd5b72a343b5c7ef7e162dd1fcf552ee7f3e6afbb992",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x<m)m=x;return m;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "6a5e4e26ccdbc6ec24bb1e87bb76263e462573162b488ae1472b4ca463c417b1",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x<m)m=x;return m;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "eaddd00b2552cac8daeb5ec1cc239643c30388069bd8a576bd4f7c90b55ef520",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x<m)m=x;return m;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "39d09f04c14290add56c9cfffc54bd6bf8a8123adf91d3459cdea08cc655bc08",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x<m)m=x;return m;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "c19d2623c3d1b25b211003f20462e5a192f388608ac470f4e0c8626ae918e385",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x<m)m=x;return m;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "minimum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "653404d7b3a2e7220f945fc5307aeb2ffbb578e73de8f68285be3f0b16fca00a",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x<m)m=x;return m;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "339385f7f2802954f78bad1c29323ffe1eabec11b69144ebf5fc754ce9c73b19",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x>m:m=x\n    return m\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "437b472cee8ff7544b18e2aeaa29085cf156127a4e9c8c9b2c4601bdaa237512",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x>m:m=x\n    return m\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "4f9b7b1af3b95271286a8c4ccebaf136243b384caafc3a3dee2397e2be97f908",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x>m:m=x\n    return m\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "d10fe3ef106552eb66450e4efb99a0097f97d14d4b96af9f401f333b335cb91d",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x>m:m=x\n    return m\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "55ca7c7e11e1545771c4abe118e9d047a66cda8313762cf0d02fed7621aca747",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x>m:m=x\n    return m\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "ea5ef9421af0965b6b80470555c03f3c3cdd6aec008daf39bbd18566ae964a7e",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x>m:m=x\n    return m\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "07f5359b521333bc00f2b3a8a7b07617fa4ef32c5f90e15026c24d28603cda5f",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x>m:m=x\n    return m\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "32644be708bdf2d624f6dc2720fb18a0d6015cdf8dfb4b78122eb1793cd1bbd9",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x>m:m=x\n    return m\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "a7e10d2d8fd07e16930baa29d684d6f7c658074d5191ad94d626d2a1520784c2",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x>m:m=x\n    return m\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "a29b546854bef6dfa37ace17f2686c49e4bb6ebe7065cc914f69d8a1ecfdb7f9",
+    "source": "def core(a):\n    if not a:return 0\n    m=a[0]\n    for x in a:\n        if x>m:m=x\n    return m\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "800c33a60b5d6984b666f1fb7f415d1d398e8227e527eee0a0f3813d1d0b5922",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x>m)m=x;return m;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "d8a6df46169974df24761fe306c5db04713c27e5be922012b2e847039bf69be8",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x>m)m=x;return m;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "abb9eda9d1aa8adc9be77157294f80e2ef2f7f95f242d0446863cc3813eedf3a",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x>m)m=x;return m;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "96f80a847de6778a50c48e0af399997fe5e4c403de6a3c8cfa0b9d84441a6ae1",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x>m)m=x;return m;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "4fe5375180e8c93bd65f10c757426e9cda2c07f121e8bcf261b24c44b32080bb",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x>m)m=x;return m;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "777e60f034e214cc77c504a4c0e0fa6374b0b22ba7164e73cc48bd08e4191dc5",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x>m)m=x;return m;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "c51af6a1bee5fa51b594efc461e7177ec15f656d45d6d70dfe85052cc309fe96",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x>m)m=x;return m;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "2ed38cd5c0afdf317a45e93e83db4fb0589572f4e8e4fb27aa84ed15f6f99c76",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x>m)m=x;return m;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "b711b73e7b534eb01ca0c8cd9e34bb76ba7c13c98a73b563eecdd47fd7ae0970",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x>m)m=x;return m;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "maximum",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "1ad97880e8bb26c82c00796981a8ee9157c3069bec56b8a87ab912e143af2943",
+    "source": "ll core(const V& a){if(a.empty())return 0;ll m=a[0];for(ll x:a)if(x>m)m=x;return m;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "7755863f5a4c3474ae3d6487213b36f21081977aa004dd02d87de6d0162af28a",
+    "source": "def core(a):\n    s=0\n    for i in range(1,len(a)):\n        if a[i]!=a[i-1]:s+=1\n    return s\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "0f7c783597df4117d26ff0efdffd8ab883b9ba3bf0ebeb74b3dbd1a98b9e12ce",
+    "source": "def core(a):\n    s=0\n    for i in range(1,len(a)):\n        if a[i]!=a[i-1]:s+=1\n    return s\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "a65f4241de7ea8929f378fcca9f0794ab48bc7482074085e6badc8e1a12082f9",
+    "source": "def core(a):\n    s=0\n    for i in range(1,len(a)):\n        if a[i]!=a[i-1]:s+=1\n    return s\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "673f0c437656a3a9dbb81cac9ca27d830d574912ddba3446c943dc72e2915460",
+    "source": "def core(a):\n    s=0\n    for i in range(1,len(a)):\n        if a[i]!=a[i-1]:s+=1\n    return s\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "f5af8e36b7fef086cea69846eb141dc84fe0f2bd076eb8d3714315453195d1b3",
+    "source": "def core(a):\n    s=0\n    for i in range(1,len(a)):\n        if a[i]!=a[i-1]:s+=1\n    return s\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "a0f15d34c5b741ea00c8959307269b32b8de9544030570ba9e60100c2e3e938b",
+    "source": "def core(a):\n    s=0\n    for i in range(1,len(a)):\n        if a[i]!=a[i-1]:s+=1\n    return s\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "932f2996937a40fcf685a0c98a54af588a07d1315dae13ac7933d0fee1e1d4d1",
+    "source": "def core(a):\n    s=0\n    for i in range(1,len(a)):\n        if a[i]!=a[i-1]:s+=1\n    return s\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "c59592785c406976c44a6ac3366f8eafe226ac8542143a1404b051e97fa5ebc8",
+    "source": "def core(a):\n    s=0\n    for i in range(1,len(a)):\n        if a[i]!=a[i-1]:s+=1\n    return s\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "a0daee21955f65552ce401780564b604bcf1d2ed8ad0e3a0b79087ac5b4874d3",
+    "source": "def core(a):\n    s=0\n    for i in range(1,len(a)):\n        if a[i]!=a[i-1]:s+=1\n    return s\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "7e13abb17d70d95fdd5540d2bb248ee6ebf847557297d7ac61bacba620133021",
+    "source": "def core(a):\n    s=0\n    for i in range(1,len(a)):\n        if a[i]!=a[i-1]:s+=1\n    return s\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "a203bf341207722118c21e8ce38b79744df5ea2f1cd31cfe1c02904145af2376",
+    "source": "ll core(const V& a){ll s=0;for(size_t i=1;i<a.size();++i)if(a[i]!=a[i-1])++s;return s;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "6b2907dcd346ee4ee0785355fae537975985e292060ebad66d4390d3b7df375d",
+    "source": "ll core(const V& a){ll s=0;for(size_t i=1;i<a.size();++i)if(a[i]!=a[i-1])++s;return s;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "23ab7463a273b95797c824c5148c46401db2c0a860715382f9270d82a3c0fc6c",
+    "source": "ll core(const V& a){ll s=0;for(size_t i=1;i<a.size();++i)if(a[i]!=a[i-1])++s;return s;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "1c6a9c8533172651c1f08606349676e200aaa5b1cdea2b0f407c5245fcea3713",
+    "source": "ll core(const V& a){ll s=0;for(size_t i=1;i<a.size();++i)if(a[i]!=a[i-1])++s;return s;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "4edf2cc4e34e16983168f4efecfae105302de935520370c2d0029c6654e437c0",
+    "source": "ll core(const V& a){ll s=0;for(size_t i=1;i<a.size();++i)if(a[i]!=a[i-1])++s;return s;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "de0f7277cadd7e5b7905c3fcf90bf82828e5447ca2faf9d9985e1bc229c50633",
+    "source": "ll core(const V& a){ll s=0;for(size_t i=1;i<a.size();++i)if(a[i]!=a[i-1])++s;return s;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "4601f08905a5e75c8f20f8c0b4bb59136475c1cbf1b24eaabfa128e17d24fb51",
+    "source": "ll core(const V& a){ll s=0;for(size_t i=1;i<a.size();++i)if(a[i]!=a[i-1])++s;return s;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "04e48e59d2d4fcb33e2275d8a8bb45fff70203930ac06defa911a459f3149852",
+    "source": "ll core(const V& a){ll s=0;for(size_t i=1;i<a.size();++i)if(a[i]!=a[i-1])++s;return s;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "99735bb7c3654ce0884480a1bb3e930ccf7c5fc389cae6902c65f96a4791175f",
+    "source": "ll core(const V& a){ll s=0;for(size_t i=1;i<a.size();++i)if(a[i]!=a[i-1])++s;return s;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "adjacent_changes",
+    "paradigm": "arrays",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "0b2e0cfb78b38d714b7d57ce12c123b3c1a3f4b67b9b4ab99fa9ac9691dd4d5a",
+    "source": "ll core(const V& a){ll s=0;for(size_t i=1;i<a.size();++i)if(a[i]!=a[i-1])++s;return s;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "7447c384b3f32d7f4260c296704fd2cd56a5ea185dd38d25608d13471dcbe9b2",
+    "source": "def core(a):\n    seen=[]\n    for x in a:\n        if x not in seen:seen.append(x)\n    return len(seen)\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "079bee110c1e988e16abd4a35b5056e16395b6092df01094e775b9187821705c",
+    "source": "def core(a):\n    seen=[]\n    for x in a:\n        if x not in seen:seen.append(x)\n    return len(seen)\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "1f297ac482cb415c58dc600948ab536407ed7592bf26c935cf1fb54e3070888e",
+    "source": "def core(a):\n    seen=[]\n    for x in a:\n        if x not in seen:seen.append(x)\n    return len(seen)\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "7abd3b2c22470a0a22362d4427dc1a54c3107cdbb4605d3ba5c04409dee0a096",
+    "source": "def core(a):\n    seen=[]\n    for x in a:\n        if x not in seen:seen.append(x)\n    return len(seen)\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "2b867725779719016b08e103d8a41729eea03191da5c677210d3e98c7a87a125",
+    "source": "def core(a):\n    seen=[]\n    for x in a:\n        if x not in seen:seen.append(x)\n    return len(seen)\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "3cfa91e9d19f45ad5fdd90865ddd1abbf3c917f14b852734c2e6d8b67c71ac70",
+    "source": "def core(a):\n    seen=[]\n    for x in a:\n        if x not in seen:seen.append(x)\n    return len(seen)\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "71c72d3a47c952a371b0f9dfbf1634905b215243acd81e14191ad9489d1c910c",
+    "source": "def core(a):\n    seen=[]\n    for x in a:\n        if x not in seen:seen.append(x)\n    return len(seen)\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "29f2827d968d302eb682482a1e1be072b8f429b7c39aa3952a69c5c8be381efa",
+    "source": "def core(a):\n    seen=[]\n    for x in a:\n        if x not in seen:seen.append(x)\n    return len(seen)\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "d6b6481984a5f6f7773b93e08f3e0d44f77b1377d545f2e46790e0830d4328a3",
+    "source": "def core(a):\n    seen=[]\n    for x in a:\n        if x not in seen:seen.append(x)\n    return len(seen)\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "f744ea8913edb2a5abee95924f1687a72eb202c5c3acf4388026feee24591c59",
+    "source": "def core(a):\n    seen=[]\n    for x in a:\n        if x not in seen:seen.append(x)\n    return len(seen)\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "471469e56c760e50932743cbcc9ec7169a66df219c345cc50d927ae666d53fbe",
+    "source": "ll core(const V& a){V seen;for(ll x:a)if(std::find(seen.begin(),seen.end(),x)==seen.end())seen.push_back(x);return seen.size();}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "e28b455b4860c539bc353942e6d623774494c9d6424bb0b4c4aa6a02ad1662bb",
+    "source": "ll core(const V& a){V seen;for(ll x:a)if(std::find(seen.begin(),seen.end(),x)==seen.end())seen.push_back(x);return seen.size();}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "53200338d1916083b109ee774fd8d96c5ad77f2f30bbeab617965d4c8cd534ee",
+    "source": "ll core(const V& a){V seen;for(ll x:a)if(std::find(seen.begin(),seen.end(),x)==seen.end())seen.push_back(x);return seen.size();}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "ddbd93a3efcde0d8e41afd2ce81d603d1815fd0312ef84e6a9e2baba751eba27",
+    "source": "ll core(const V& a){V seen;for(ll x:a)if(std::find(seen.begin(),seen.end(),x)==seen.end())seen.push_back(x);return seen.size();}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "7c59118ffca9e40ceb111e85a5bb445e1d98808361353e2df8198632eab5ff42",
+    "source": "ll core(const V& a){V seen;for(ll x:a)if(std::find(seen.begin(),seen.end(),x)==seen.end())seen.push_back(x);return seen.size();}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "bcdbe432adb364846571063ba731fe0821b9b6f2f9a87123e122bc500c2f92b7",
+    "source": "ll core(const V& a){V seen;for(ll x:a)if(std::find(seen.begin(),seen.end(),x)==seen.end())seen.push_back(x);return seen.size();}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "66fdf9e76254b49c5c3349588f3be2c85fe7ac4388f1c39b1376a1f3ff0f28e7",
+    "source": "ll core(const V& a){V seen;for(ll x:a)if(std::find(seen.begin(),seen.end(),x)==seen.end())seen.push_back(x);return seen.size();}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "8a6476e851b60795f74fcce29f177a7ba9a8b2e34ec822d493062948111fb160",
+    "source": "ll core(const V& a){V seen;for(ll x:a)if(std::find(seen.begin(),seen.end(),x)==seen.end())seen.push_back(x);return seen.size();}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "28dca9a5926c465f86587ca28cbad90a1f3ee7315da9cbc35979dd5c2fb99639",
+    "source": "ll core(const V& a){V seen;for(ll x:a)if(std::find(seen.begin(),seen.end(),x)==seen.end())seen.push_back(x);return seen.size();}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "distinct_count",
+    "paradigm": "collections",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "fcbe8ff0b88483831defce3fe76763f2fd0116a3aca1ac70f1d1aafc27a599be",
+    "source": "ll core(const V& a){V seen;for(ll x:a)if(std::find(seen.begin(),seen.end(),x)==seen.end())seen.push_back(x);return seen.size();}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "6f944f6e31dd19696d87ebf41231ae25bf5b26712855684c5812fae22a585369",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(len(b)):\n        for j in range(i+1,len(b)):\n            if b[j]<b[i]:b[i],b[j]=b[j],b[i]\n    return b[(len(b)-1)//2] if b else 0\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "414773e2bdecf7bb305e64739a0fa4d5ffe316993ce7b132a3f5f82b43115eaf",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(len(b)):\n        for j in range(i+1,len(b)):\n            if b[j]<b[i]:b[i],b[j]=b[j],b[i]\n    return b[(len(b)-1)//2] if b else 0\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "b179a8ed3e9d62e0b7bf733407a4b7f3ea1c74dccffbf575dfea04ea02c21b80",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(len(b)):\n        for j in range(i+1,len(b)):\n            if b[j]<b[i]:b[i],b[j]=b[j],b[i]\n    return b[(len(b)-1)//2] if b else 0\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "a936808722b5c9bf8c144b1e4e23b80d713e7e268eded5145b5d55b63a5e9a19",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(len(b)):\n        for j in range(i+1,len(b)):\n            if b[j]<b[i]:b[i],b[j]=b[j],b[i]\n    return b[(len(b)-1)//2] if b else 0\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "89458be454a6a46abed5fb4f4c1bc471facb7eaa96d62139ebcb889f7ed108c2",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(len(b)):\n        for j in range(i+1,len(b)):\n            if b[j]<b[i]:b[i],b[j]=b[j],b[i]\n    return b[(len(b)-1)//2] if b else 0\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "f0cc97dbf84f6cb7958ae39cf24466de3ad059ba4a8c6cff26abfc0fb10d1729",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(len(b)):\n        for j in range(i+1,len(b)):\n            if b[j]<b[i]:b[i],b[j]=b[j],b[i]\n    return b[(len(b)-1)//2] if b else 0\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "8e025a7b11cb51f5af099a49ac069268e5b85403e2f6c715607379e94fb56086",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(len(b)):\n        for j in range(i+1,len(b)):\n            if b[j]<b[i]:b[i],b[j]=b[j],b[i]\n    return b[(len(b)-1)//2] if b else 0\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "5482b8f71648b29ee4e14cf20f049df88d1cb11477c56dc0046b3e24026c998b",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(len(b)):\n        for j in range(i+1,len(b)):\n            if b[j]<b[i]:b[i],b[j]=b[j],b[i]\n    return b[(len(b)-1)//2] if b else 0\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "ae7d79232d5d73941fe66047fa1575f4118086927911b46262d5b56dfcdb31d2",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(len(b)):\n        for j in range(i+1,len(b)):\n            if b[j]<b[i]:b[i],b[j]=b[j],b[i]\n    return b[(len(b)-1)//2] if b else 0\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "b1db7b991ac0010505f8eebf18ac05e11194904c1f2d694052c94236e665fb94",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(len(b)):\n        for j in range(i+1,len(b)):\n            if b[j]<b[i]:b[i],b[j]=b[j],b[i]\n    return b[(len(b)-1)//2] if b else 0\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "fe1386a90d7d684e3747a8535f0efb0bed99900afad8040e2903e3c62045b446",
+    "source": "ll core(const V& a){V b=a;for(size_t i=0;i<b.size();++i)for(size_t j=i+1;j<b.size();++j)if(b[j]<b[i])std::swap(b[i],b[j]);return b.empty()?0:b[(b.size()-1)/2];}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "26c7f8d286aa6e2a06df8aa4728ce48f3b68784e5dceedc45a9c1b190251d659",
+    "source": "ll core(const V& a){V b=a;for(size_t i=0;i<b.size();++i)for(size_t j=i+1;j<b.size();++j)if(b[j]<b[i])std::swap(b[i],b[j]);return b.empty()?0:b[(b.size()-1)/2];}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "7043e41b5eefb34ee776642f0a4e891c37c779d668d76c525cbba1041e40f11f",
+    "source": "ll core(const V& a){V b=a;for(size_t i=0;i<b.size();++i)for(size_t j=i+1;j<b.size();++j)if(b[j]<b[i])std::swap(b[i],b[j]);return b.empty()?0:b[(b.size()-1)/2];}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "3a3436c3be28594dfb7879df96b182cf751d0154305741ebb054e6a7ed06a8aa",
+    "source": "ll core(const V& a){V b=a;for(size_t i=0;i<b.size();++i)for(size_t j=i+1;j<b.size();++j)if(b[j]<b[i])std::swap(b[i],b[j]);return b.empty()?0:b[(b.size()-1)/2];}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "efd310884178d04a0f7083c271a9435839c5835e2ca8401c0bbbb5229e856d35",
+    "source": "ll core(const V& a){V b=a;for(size_t i=0;i<b.size();++i)for(size_t j=i+1;j<b.size();++j)if(b[j]<b[i])std::swap(b[i],b[j]);return b.empty()?0:b[(b.size()-1)/2];}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "4c5434b59fe8a9f96065919ee21e7b36c507e114dbf41cd33db1465e899f4907",
+    "source": "ll core(const V& a){V b=a;for(size_t i=0;i<b.size();++i)for(size_t j=i+1;j<b.size();++j)if(b[j]<b[i])std::swap(b[i],b[j]);return b.empty()?0:b[(b.size()-1)/2];}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "818aa97781662b3137d5077da592ff86c75ac2f7373dc9001c47d099b7ef15be",
+    "source": "ll core(const V& a){V b=a;for(size_t i=0;i<b.size();++i)for(size_t j=i+1;j<b.size();++j)if(b[j]<b[i])std::swap(b[i],b[j]);return b.empty()?0:b[(b.size()-1)/2];}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "07850ba8f3d8aae2f00dd97e2d4b861e74d7c6334e86caba3ee93ab31439eb60",
+    "source": "ll core(const V& a){V b=a;for(size_t i=0;i<b.size();++i)for(size_t j=i+1;j<b.size();++j)if(b[j]<b[i])std::swap(b[i],b[j]);return b.empty()?0:b[(b.size()-1)/2];}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "bc402fb7a97a9f6bc3e50cac8dcfdec7d603d433228b73babb28cd688d099510",
+    "source": "ll core(const V& a){V b=a;for(size_t i=0;i<b.size();++i)for(size_t j=i+1;j<b.size();++j)if(b[j]<b[i])std::swap(b[i],b[j]);return b.empty()?0:b[(b.size()-1)/2];}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "median_lower",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "831d36a8544eaacb3820c42c88c80773bb4de51bb841d7cde15ba5827ea039c4",
+    "source": "ll core(const V& a){V b=a;for(size_t i=0;i<b.size();++i)for(size_t j=i+1;j<b.size();++j)if(b[j]<b[i])std::swap(b[i],b[j]);return b.empty()?0:b[(b.size()-1)/2];}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "50407aa5e10f88a52099245d61ff89a161fbd5b5865f6f51f9c5e09fdee43adf",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(1,len(b)):\n        j=i\n        while j>0 and b[j]<b[j-1]:\n            b[j],b[j-1]=b[j-1],b[j]\n            j-=1\n    return b[1] if len(b)>1 else 0\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "64a36c9ddd5340fdcd650942c9e9c18a7c3123b48457c9fe16020e0d4f60a571",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(1,len(b)):\n        j=i\n        while j>0 and b[j]<b[j-1]:\n            b[j],b[j-1]=b[j-1],b[j]\n            j-=1\n    return b[1] if len(b)>1 else 0\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "cd41971679af35bac3a2f2dee6a4e024e6dcc6ed21b087ae0cfba5cfc00e9188",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(1,len(b)):\n        j=i\n        while j>0 and b[j]<b[j-1]:\n            b[j],b[j-1]=b[j-1],b[j]\n            j-=1\n    return b[1] if len(b)>1 else 0\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "bd91e8691aeaf529c02c8b78fa5647b4be35daf9cf9a2f5dfa9cae1b91fc4c92",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(1,len(b)):\n        j=i\n        while j>0 and b[j]<b[j-1]:\n            b[j],b[j-1]=b[j-1],b[j]\n            j-=1\n    return b[1] if len(b)>1 else 0\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "05dd220268faf78649af5027b87de9022e2a499a33056880c217f3b5c202730b",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(1,len(b)):\n        j=i\n        while j>0 and b[j]<b[j-1]:\n            b[j],b[j-1]=b[j-1],b[j]\n            j-=1\n    return b[1] if len(b)>1 else 0\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "992d50e29d606d2079f35b102b723de0103655f7435becbe5bb37f23bc0cea3b",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(1,len(b)):\n        j=i\n        while j>0 and b[j]<b[j-1]:\n            b[j],b[j-1]=b[j-1],b[j]\n            j-=1\n    return b[1] if len(b)>1 else 0\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "df003e2a6b60b3c78f7d4cb4d91063b046264cbece6be3a2ff9c46fb1d3d26d5",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(1,len(b)):\n        j=i\n        while j>0 and b[j]<b[j-1]:\n            b[j],b[j-1]=b[j-1],b[j]\n            j-=1\n    return b[1] if len(b)>1 else 0\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "1fcfac1998da7926fad099fde148478a256e6b61ff81efa2abd52c79063dfc60",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(1,len(b)):\n        j=i\n        while j>0 and b[j]<b[j-1]:\n            b[j],b[j-1]=b[j-1],b[j]\n            j-=1\n    return b[1] if len(b)>1 else 0\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "f50df178e98c2db5ffd4cd12b0cfc326d1281711fbef69a20b11fe157fb25b1b",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(1,len(b)):\n        j=i\n        while j>0 and b[j]<b[j-1]:\n            b[j],b[j-1]=b[j-1],b[j]\n            j-=1\n    return b[1] if len(b)>1 else 0\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "c8f9a1a851f1dbd346663828920590533b899b4675288efddebf0113f6f06edb",
+    "source": "def core(a):\n    b=list(a)\n    for i in range(1,len(b)):\n        j=i\n        while j>0 and b[j]<b[j-1]:\n            b[j],b[j-1]=b[j-1],b[j]\n            j-=1\n    return b[1] if len(b)>1 else 0\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "cd3f65dc4995861e01c67741c162216913b3bf19a12cc7b8fb9fa725210d81e4",
+    "source": "ll core(const V& a){V b=a;for(size_t i=1;i<b.size();++i){size_t j=i;while(j>0&&b[j]<b[j-1]){std::swap(b[j],b[j-1]);--j;}}return b.size()>1?b[1]:0;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "17f0804a2760104c9511171ef78475ab8695183d6931a6338476912d34891156",
+    "source": "ll core(const V& a){V b=a;for(size_t i=1;i<b.size();++i){size_t j=i;while(j>0&&b[j]<b[j-1]){std::swap(b[j],b[j-1]);--j;}}return b.size()>1?b[1]:0;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "b1f77b11a4076e42a7d60699eedb71502d058167b3e7c4dad75f106b650fb5c7",
+    "source": "ll core(const V& a){V b=a;for(size_t i=1;i<b.size();++i){size_t j=i;while(j>0&&b[j]<b[j-1]){std::swap(b[j],b[j-1]);--j;}}return b.size()>1?b[1]:0;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "559183f3f22aec6d9de1924ad603cfa828fa45f58a378e8041cd615f9d75de1b",
+    "source": "ll core(const V& a){V b=a;for(size_t i=1;i<b.size();++i){size_t j=i;while(j>0&&b[j]<b[j-1]){std::swap(b[j],b[j-1]);--j;}}return b.size()>1?b[1]:0;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "3081841cd7bd4f121c88f224dfe5f3b7394a712c47273bb86f6843d9c28bceb0",
+    "source": "ll core(const V& a){V b=a;for(size_t i=1;i<b.size();++i){size_t j=i;while(j>0&&b[j]<b[j-1]){std::swap(b[j],b[j-1]);--j;}}return b.size()>1?b[1]:0;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "703ec5edbaed17bbadfca0fb0e98a947b3a72589dd612e138dcb190b4a1ec5b2",
+    "source": "ll core(const V& a){V b=a;for(size_t i=1;i<b.size();++i){size_t j=i;while(j>0&&b[j]<b[j-1]){std::swap(b[j],b[j-1]);--j;}}return b.size()>1?b[1]:0;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "aba751ca596f75a8af3e32e58c0832f0befb14ea780d0789a93e033a0ed9a496",
+    "source": "ll core(const V& a){V b=a;for(size_t i=1;i<b.size();++i){size_t j=i;while(j>0&&b[j]<b[j-1]){std::swap(b[j],b[j-1]);--j;}}return b.size()>1?b[1]:0;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "ba95a54d9740ecde803896c67ab224454dca707d49aace64b2ee5c981c0b4a27",
+    "source": "ll core(const V& a){V b=a;for(size_t i=1;i<b.size();++i){size_t j=i;while(j>0&&b[j]<b[j-1]){std::swap(b[j],b[j-1]);--j;}}return b.size()>1?b[1]:0;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "9cd2e5560ff05cf9df5916345db3811d413d7a1ec7ce80dda006c860b8c2d638",
+    "source": "ll core(const V& a){V b=a;for(size_t i=1;i<b.size();++i){size_t j=i;while(j>0&&b[j]<b[j-1]){std::swap(b[j],b[j-1]);--j;}}return b.size()>1?b[1]:0;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "second_smallest",
+    "paradigm": "sorting",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "767d53801f6754f502ee829bafab8724c069a352b462651b2cb915c115123700",
+    "source": "ll core(const V& a){V b=a;for(size_t i=1;i<b.size();++i){size_t j=i;while(j>0&&b[j]<b[j-1]){std::swap(b[j],b[j-1]);--j;}}return b.size()>1?b[1]:0;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "64865c09238de3762f15bc44aa1739ece858798d90de6657d8d0f87e1635785e",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    n=0\n    for c in s:\n        if c==\"a\":n+=1\n    return n\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "d526f3eb047336e1240380132c187a9bac52f5737c3f52386e8487990057b5c0",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    n=0\n    for c in s:\n        if c==\"a\":n+=1\n    return n\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "2df63d61442a1eea037ee6bb74f088807deebac6610e5291bc4463f598ca08f5",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    n=0\n    for c in s:\n        if c==\"a\":n+=1\n    return n\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "c1fda5dc1551d6b5532061faa3b6d3c5ea7e714709aed19091eb057a17e51798",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    n=0\n    for c in s:\n        if c==\"a\":n+=1\n    return n\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "c3fcd375eda9104c861a615734cd70b06782c8ac097e6b666c3bb6444e10f6d7",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    n=0\n    for c in s:\n        if c==\"a\":n+=1\n    return n\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "6a72809d803c0a5bb989ab9f04796e53e1d87ecf2068b74244724eb6fa66cd28",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    n=0\n    for c in s:\n        if c==\"a\":n+=1\n    return n\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "fae67aac1dbc9e53a871b18b2802b4adf3b062ef5370826babbd47b6369c64bc",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    n=0\n    for c in s:\n        if c==\"a\":n+=1\n    return n\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "721cd28bbd9bd9437633973f7add063b5ee3fe34cde54b891d0afe9127817c83",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    n=0\n    for c in s:\n        if c==\"a\":n+=1\n    return n\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "83ac58962f194be687c8218cad4358cf90e382cb4d44d00bed1357e53547b1ab",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    n=0\n    for c in s:\n        if c==\"a\":n+=1\n    return n\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "aae82355e3c5abc5b09ee9c09135afb39485e82e5647556d22fdc97a07837111",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    n=0\n    for c in s:\n        if c==\"a\":n+=1\n    return n\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "e03e00b7520ac5eeecd3e275e33be9bd44da9c623ad880ff7d5bffd7cd3ed3cf",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);ll n=0;for(char c:s)if(c=='a')++n;return n;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "d200a2e72f6f1755f0ede1ce1e37dbd974e7fa2935f6eb575ed1b58cee936f4e",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);ll n=0;for(char c:s)if(c=='a')++n;return n;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "b614470d12971903738718b8d2432b5c280ede96a94868584c21eb5395c88377",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);ll n=0;for(char c:s)if(c=='a')++n;return n;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "2364712274c92ec5c594430d579ba5c0bbd5c527dbbede4e8709bf37361fc2eb",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);ll n=0;for(char c:s)if(c=='a')++n;return n;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "3b108e27f51ab9d26b4619d93b12346e760d42aee5b9a6b996e02987b789bef9",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);ll n=0;for(char c:s)if(c=='a')++n;return n;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "2c751d65e5f33d4e31200cd5153665ca59f7c919adb7e54306650ff0c9e65c3f",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);ll n=0;for(char c:s)if(c=='a')++n;return n;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "c281db4970c635837785920c7eb3ffea8e130c0c5ab9702f52a0e965c45809c4",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);ll n=0;for(char c:s)if(c=='a')++n;return n;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "4cac3eb2722fe899392e1436df753b51a4d51b02755212c6b7d4c04fe14b0ef1",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);ll n=0;for(char c:s)if(c=='a')++n;return n;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "fad5ea201089fae0e570751674d130784a84c5cd4d297a3ac9d85357a4525983",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);ll n=0;for(char c:s)if(c=='a')++n;return n;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "letter_a_count",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "1115b4f7723a386d4f2aad0acbdb97562b829ab187df54df4d3d3386c1c737a0",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);ll n=0;for(char c:s)if(c=='a')++n;return n;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "f67e688e161244cdac185a3fbbd18188b502b281b2175832f4699b9a836f8502",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    for i in range(len(s)//2):\n        if s[i]!=s[-1-i]:return 0\n    return 1\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "1f61ef52de789132073897a87554a6decd0ddf42d240d3c39ae1bcf7104234e4",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    for i in range(len(s)//2):\n        if s[i]!=s[-1-i]:return 0\n    return 1\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "5fef6ec8c3c165db295c423bd9d012d65eee86656c43cac3d13368d3382ce991",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    for i in range(len(s)//2):\n        if s[i]!=s[-1-i]:return 0\n    return 1\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "11d11d980d0e9e3cbff57d8861c879b359b3c63e567d016d8d6c00f3ddd80306",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    for i in range(len(s)//2):\n        if s[i]!=s[-1-i]:return 0\n    return 1\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "ca346d013d5791e5a92bcfe31a1851e6b839853ba0f4c9f1391fcd86193b99f4",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    for i in range(len(s)//2):\n        if s[i]!=s[-1-i]:return 0\n    return 1\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "279336bddcc8813b40a78a7c89eb84ed5580fcee677290ec3dc926eab10b3723",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    for i in range(len(s)//2):\n        if s[i]!=s[-1-i]:return 0\n    return 1\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "3b07d18e931f142463277caf659aba0ceb572e955ee51f320ee5804d7c2ffb2c",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    for i in range(len(s)//2):\n        if s[i]!=s[-1-i]:return 0\n    return 1\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "89f97c9124d5eb7498a56c7d02243394f0264343e92bfe5628f5f13e6167ae67",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    for i in range(len(s)//2):\n        if s[i]!=s[-1-i]:return 0\n    return 1\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "13e0963a404aa88133a6aa667cfe5882659a55436611773898a238548be076cc",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    for i in range(len(s)//2):\n        if s[i]!=s[-1-i]:return 0\n    return 1\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "b320bc791e10de3a1a2c3717beb54c766fd4828e27ebabb2534710b1194ad442",
+    "source": "def core(a):\n    s=\"\".join(chr(97+x%3) for x in a)\n    for i in range(len(s)//2):\n        if s[i]!=s[-1-i]:return 0\n    return 1\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "f40188c60b5d1582bcd9e2ec6927fb4c064fd4a0a61b7897b55aa6e32713e087",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);for(size_t i=0;i<s.size()/2;++i)if(s[i]!=s[s.size()-1-i])return 0;return 1;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "c1abc2a774eb538598e3b048ebb5d0ab156578e4ff90986d0850e21a3dfba1cf",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);for(size_t i=0;i<s.size()/2;++i)if(s[i]!=s[s.size()-1-i])return 0;return 1;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "c19bf814dc361bec8e3b1797d95209561993a27466850ffbcdda2cbc00c5cb36",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);for(size_t i=0;i<s.size()/2;++i)if(s[i]!=s[s.size()-1-i])return 0;return 1;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "4a7a97a3c66d85cd9049e3d8731d49d9b7beff6f8c16013573f0c866a965f759",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);for(size_t i=0;i<s.size()/2;++i)if(s[i]!=s[s.size()-1-i])return 0;return 1;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "81818f472f5c01c0dbe7768e44215acf2071fdf181d6b773746f31f70d9a26fb",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);for(size_t i=0;i<s.size()/2;++i)if(s[i]!=s[s.size()-1-i])return 0;return 1;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "678f75b45af293c1426cf82756ed66b5e3befcf7164f8470210f97bd774e4506",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);for(size_t i=0;i<s.size()/2;++i)if(s[i]!=s[s.size()-1-i])return 0;return 1;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "f28a7d7ced7ff756ef9fc150750ae8f8de2ba7e8ec62f4ae7a2400da00a4bb17",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);for(size_t i=0;i<s.size()/2;++i)if(s[i]!=s[s.size()-1-i])return 0;return 1;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "42610cd56b7c697587dbdeea73bbf6cf90215c7d0c431168dfca21b855ec96ab",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);for(size_t i=0;i<s.size()/2;++i)if(s[i]!=s[s.size()-1-i])return 0;return 1;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "7af95650a9884424bedf924bfe77d5ecf3b8395797fe256b91f26e7ccc8076a6",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);for(size_t i=0;i<s.size()/2;++i)if(s[i]!=s[s.size()-1-i])return 0;return 1;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "palindrome",
+    "paradigm": "strings",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "84bd0f00a733f655988c7622bf3f7ff22b0f271574167dd9223f428e45225df2",
+    "source": "ll core(const V& a){std::string s;for(ll x:a)s+=char(97+(x%3+3)%3);for(size_t i=0;i<s.size()/2;++i)if(s[i]!=s[s.size()-1-i])return 0;return 1;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "3fe3a45d3399c5aa2a235f2e1c5dc682057ca7a91cdbd26a1bbdd2a2175871ac",
+    "source": "def core(a):\n    class Fleet:\n        def __init__(self):self.total=0\n        def add(self,x):self.total+=x\n    f=Fleet()\n    for x in a:f.add(x)\n    return f.total\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "0c8a3f46bb5951b60eff96c4b20718ccd229562f6931c96274b9d0f68bd7344f",
+    "source": "def core(a):\n    class Fleet:\n        def __init__(self):self.total=0\n        def add(self,x):self.total+=x\n    f=Fleet()\n    for x in a:f.add(x)\n    return f.total\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "0637ab1dfeff26621fd56ccfbfb7e6def0cbe356ad7b6074becf4eaa1cfabc04",
+    "source": "def core(a):\n    class Fleet:\n        def __init__(self):self.total=0\n        def add(self,x):self.total+=x\n    f=Fleet()\n    for x in a:f.add(x)\n    return f.total\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "57e4e792387d809a00e4bb96fc5566486be280c28ded7016c807521de285b20a",
+    "source": "def core(a):\n    class Fleet:\n        def __init__(self):self.total=0\n        def add(self,x):self.total+=x\n    f=Fleet()\n    for x in a:f.add(x)\n    return f.total\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "2613b8b05b6faf7a34c5aee1678a10082ba37e7f2858164fb81391cf83a14fed",
+    "source": "def core(a):\n    class Fleet:\n        def __init__(self):self.total=0\n        def add(self,x):self.total+=x\n    f=Fleet()\n    for x in a:f.add(x)\n    return f.total\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "d3f1fe58bb47dcefc7b84a18db00fb45c6f93466dda9d65c14fded30c6b3d822",
+    "source": "def core(a):\n    class Fleet:\n        def __init__(self):self.total=0\n        def add(self,x):self.total+=x\n    f=Fleet()\n    for x in a:f.add(x)\n    return f.total\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "26e72ba428f4ee80a2c6e6e43ecea6fa0fbef62e9e510429726a59abef7b585f",
+    "source": "def core(a):\n    class Fleet:\n        def __init__(self):self.total=0\n        def add(self,x):self.total+=x\n    f=Fleet()\n    for x in a:f.add(x)\n    return f.total\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "dbb21774328082f32228b69d3f5313ca69bbd11c512ddd0e5a1c7886ebac3a48",
+    "source": "def core(a):\n    class Fleet:\n        def __init__(self):self.total=0\n        def add(self,x):self.total+=x\n    f=Fleet()\n    for x in a:f.add(x)\n    return f.total\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "881feb5ebf67e024bc4338d5820ae1d1b9f8519ea52ed166a7bed31fc0b38965",
+    "source": "def core(a):\n    class Fleet:\n        def __init__(self):self.total=0\n        def add(self,x):self.total+=x\n    f=Fleet()\n    for x in a:f.add(x)\n    return f.total\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "601a587b71da396a67fb0af81281dd28c886a55226bebf7c1fc51ba284cb6a52",
+    "source": "def core(a):\n    class Fleet:\n        def __init__(self):self.total=0\n        def add(self,x):self.total+=x\n    f=Fleet()\n    for x in a:f.add(x)\n    return f.total\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "79e8f3ccf871c30dad3c0084011b82ac94aaff08377edcc43ebdfd7c30aae2eb",
+    "source": "ll core(const V& a){struct Fleet{ll total=0;void add(ll x){total+=x;}};Fleet f;for(ll x:a)f.add(x);return f.total;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "246eecd29093d99effb6e4efd1ef148de2f0b3f9251990df1ba96f04f34a5aa7",
+    "source": "ll core(const V& a){struct Fleet{ll total=0;void add(ll x){total+=x;}};Fleet f;for(ll x:a)f.add(x);return f.total;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "4b0d67a624e41c2a8547247d446b394a948acf9335be8059277f4003cff73753",
+    "source": "ll core(const V& a){struct Fleet{ll total=0;void add(ll x){total+=x;}};Fleet f;for(ll x:a)f.add(x);return f.total;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "2e5940032be11f1e03ec173b6dbc10df0304a385bfb6721c6f712fdd41b755e8",
+    "source": "ll core(const V& a){struct Fleet{ll total=0;void add(ll x){total+=x;}};Fleet f;for(ll x:a)f.add(x);return f.total;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "f311f5080c4ee240ca44d6f13b07845a9be2ed76718f346f914cb8d0915cf55c",
+    "source": "ll core(const V& a){struct Fleet{ll total=0;void add(ll x){total+=x;}};Fleet f;for(ll x:a)f.add(x);return f.total;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "7585e4d56c7b82d02aec11932be01b8b31c3e9428ebbced46cb0d74eafff55c1",
+    "source": "ll core(const V& a){struct Fleet{ll total=0;void add(ll x){total+=x;}};Fleet f;for(ll x:a)f.add(x);return f.total;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "0f63a69c7d61e4363d8927cb6a2335927b35dc9ea3dd0c1025daeaf0c88b863a",
+    "source": "ll core(const V& a){struct Fleet{ll total=0;void add(ll x){total+=x;}};Fleet f;for(ll x:a)f.add(x);return f.total;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "2965611bc65892e5afce8ca0494abed58e6db5e1a600878e2ae3386d773a8af3",
+    "source": "ll core(const V& a){struct Fleet{ll total=0;void add(ll x){total+=x;}};Fleet f;for(ll x:a)f.add(x);return f.total;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "46f892663872fdb333d9344de35e67631f7b07598965411258432613a6d7510f",
+    "source": "ll core(const V& a){struct Fleet{ll total=0;void add(ll x){total+=x;}};Fleet f;for(ll x:a)f.add(x);return f.total;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "fleet_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "35eadbbd186600ac57eb94a9a28536bc0113f5a5aa3aba7b8ec1ec7686dadaf0",
+    "source": "ll core(const V& a){struct Fleet{ll total=0;void add(ll x){total+=x;}};Fleet f;for(ll x:a)f.add(x);return f.total;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "5e2b96eac0a72bf9d84f7b45818f8fbc534c919c40dcd850a7fa030bd47412a5",
+    "source": "def core(a):\n    class Counter:\n        def __init__(self):self.n=0\n        def add(self,x):\n            if x<0:self.n+=1\n    c=Counter()\n    for x in a:c.add(x)\n    return c.n\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "dfbac6651a20b1677de13eead12b4bb1f866062d049d3370dacf47a431b1fa88",
+    "source": "def core(a):\n    class Counter:\n        def __init__(self):self.n=0\n        def add(self,x):\n            if x<0:self.n+=1\n    c=Counter()\n    for x in a:c.add(x)\n    return c.n\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "af58403b439210a9b6a2253e0807e596436b6378499473b8df32c3489b962990",
+    "source": "def core(a):\n    class Counter:\n        def __init__(self):self.n=0\n        def add(self,x):\n            if x<0:self.n+=1\n    c=Counter()\n    for x in a:c.add(x)\n    return c.n\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "ef0f3ae0bbca9f261b1e6193604eee48bbfee7e91c6e8ddef97a3ed06ad8f806",
+    "source": "def core(a):\n    class Counter:\n        def __init__(self):self.n=0\n        def add(self,x):\n            if x<0:self.n+=1\n    c=Counter()\n    for x in a:c.add(x)\n    return c.n\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "29bd2c5801eaca52b2e01b2843cbf85964b450b5a385ab5f7a41389af1eae2d0",
+    "source": "def core(a):\n    class Counter:\n        def __init__(self):self.n=0\n        def add(self,x):\n            if x<0:self.n+=1\n    c=Counter()\n    for x in a:c.add(x)\n    return c.n\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "59decdd437ec7cdc518883d97f684499b6679954847489cf0f717618b55dcb99",
+    "source": "def core(a):\n    class Counter:\n        def __init__(self):self.n=0\n        def add(self,x):\n            if x<0:self.n+=1\n    c=Counter()\n    for x in a:c.add(x)\n    return c.n\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "0451369054839c94cfd860f658439830311ead7b76d6cd576c8560b6ce5a6489",
+    "source": "def core(a):\n    class Counter:\n        def __init__(self):self.n=0\n        def add(self,x):\n            if x<0:self.n+=1\n    c=Counter()\n    for x in a:c.add(x)\n    return c.n\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "cee4e5b35e9777870185e8ed252c44098f331e693b42baee10931918e723f686",
+    "source": "def core(a):\n    class Counter:\n        def __init__(self):self.n=0\n        def add(self,x):\n            if x<0:self.n+=1\n    c=Counter()\n    for x in a:c.add(x)\n    return c.n\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "d7b00d9bcbf4b4d4fe3b51e34f923f5a71411ba2629d4a504d34cb1f58837b8b",
+    "source": "def core(a):\n    class Counter:\n        def __init__(self):self.n=0\n        def add(self,x):\n            if x<0:self.n+=1\n    c=Counter()\n    for x in a:c.add(x)\n    return c.n\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "df91c2f1958a5f7410158e5dafa69c20e3b5fabcf1f6f30294f4cefc50fa1414",
+    "source": "def core(a):\n    class Counter:\n        def __init__(self):self.n=0\n        def add(self,x):\n            if x<0:self.n+=1\n    c=Counter()\n    for x in a:c.add(x)\n    return c.n\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "a448e1429dd63673ac7d0c2c589ee9ba473c284d4bbb418d942202cafcf6e88c",
+    "source": "ll core(const V& a){struct Counter{ll n=0;void add(ll x){if(x<0)++n;}};Counter c;for(ll x:a)c.add(x);return c.n;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "7937a2e6dbcec3b822688f2ae613a68cdbfbb21c35e965c6500f60d27f266538",
+    "source": "ll core(const V& a){struct Counter{ll n=0;void add(ll x){if(x<0)++n;}};Counter c;for(ll x:a)c.add(x);return c.n;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "a263b892f882314f32aa935a4491ebaae676448205d437244271207b62ed0510",
+    "source": "ll core(const V& a){struct Counter{ll n=0;void add(ll x){if(x<0)++n;}};Counter c;for(ll x:a)c.add(x);return c.n;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "c2cd5e894fd97449c7800babd718f7e1376b02eac817512302cbb7980103a6e8",
+    "source": "ll core(const V& a){struct Counter{ll n=0;void add(ll x){if(x<0)++n;}};Counter c;for(ll x:a)c.add(x);return c.n;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "cc7d23975a8674ca4be66b14a5a2e01352e314337f6c137809456056da834e0a",
+    "source": "ll core(const V& a){struct Counter{ll n=0;void add(ll x){if(x<0)++n;}};Counter c;for(ll x:a)c.add(x);return c.n;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "5d27bd5fabee492c843b8fba1554724963a3ca9bc60130558cfb736adaf03071",
+    "source": "ll core(const V& a){struct Counter{ll n=0;void add(ll x){if(x<0)++n;}};Counter c;for(ll x:a)c.add(x);return c.n;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "d333d5265a2812954ceb68369cd53f805122adf573411eb5f149bd2af2d66ce0",
+    "source": "ll core(const V& a){struct Counter{ll n=0;void add(ll x){if(x<0)++n;}};Counter c;for(ll x:a)c.add(x);return c.n;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "323bfb1dfb6cc82275befd27e2cd4c76af982bd404dc4d5dc53c988c76dbea5d",
+    "source": "ll core(const V& a){struct Counter{ll n=0;void add(ll x){if(x<0)++n;}};Counter c;for(ll x:a)c.add(x);return c.n;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "2150d4de0c1d16404372fe11cd9e2532e0d96026652ec09b107f5b5df10d0613",
+    "source": "ll core(const V& a){struct Counter{ll n=0;void add(ll x){if(x<0)++n;}};Counter c;for(ll x:a)c.add(x);return c.n;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "counter_object",
+    "paradigm": "OOP",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "4ee2290d39632b75f0d9724617aa0eb8f905202738a7bb00d94e9dad7df12891",
+    "source": "ll core(const V& a){struct Counter{ll n=0;void add(ll x){if(x<0)++n;}};Counter c;for(ll x:a)c.add(x);return c.n;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "8759d5ab27eba3258a1f53ede71422bbddacc435046a16dc2206da32e75e84e3",
+    "source": "def core(a):\n    s=0\n    m=0\n    for x in a:\n        s+=x\n        m=max(m,s)\n    return m\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "ee9a7ecb1c2d72f2a28b7ca7f892f84514426c4cd02f40e74a0cbdaafffc5a2d",
+    "source": "def core(a):\n    s=0\n    m=0\n    for x in a:\n        s+=x\n        m=max(m,s)\n    return m\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "f9b0cb4cf2abc1a4a967581e4013306121c88f698e560d134e54455261ebf794",
+    "source": "def core(a):\n    s=0\n    m=0\n    for x in a:\n        s+=x\n        m=max(m,s)\n    return m\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "207d7e67da2d5e4a17489b2c084ac35e4edd21dabadea111b3a35a626f2ead06",
+    "source": "def core(a):\n    s=0\n    m=0\n    for x in a:\n        s+=x\n        m=max(m,s)\n    return m\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "e428fdb9b9649988b4992a09274d4747913a232891590c92cea4cdf654d77b58",
+    "source": "def core(a):\n    s=0\n    m=0\n    for x in a:\n        s+=x\n        m=max(m,s)\n    return m\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "247d47ba9d063ab9eca86dfca02f5c380dac5fd72bc55b13f3fe7b729bf79469",
+    "source": "def core(a):\n    s=0\n    m=0\n    for x in a:\n        s+=x\n        m=max(m,s)\n    return m\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "1b0fe8d04d2f58561b7792d614f2b53f7abb910a28fb8ccfe568442a3f5dcfdf",
+    "source": "def core(a):\n    s=0\n    m=0\n    for x in a:\n        s+=x\n        m=max(m,s)\n    return m\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "5663abb7e65ad8911c5dafc071bb4fcec285f54359d06dd507130fb43b6f0cc5",
+    "source": "def core(a):\n    s=0\n    m=0\n    for x in a:\n        s+=x\n        m=max(m,s)\n    return m\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "db4f3886d069b11f3b12e4e2dc255475199ee28c681d2a74b0b336a269951ed9",
+    "source": "def core(a):\n    s=0\n    m=0\n    for x in a:\n        s+=x\n        m=max(m,s)\n    return m\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "a8d0ef37906cd9e7bf1cb1a5abab4330a36c33423d82ad3bd42a893b173f2f83",
+    "source": "def core(a):\n    s=0\n    m=0\n    for x in a:\n        s+=x\n        m=max(m,s)\n    return m\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "6710713bd9d36c876d9f4e79b18a2a2ec2d721f8e9a5536a2ede98f36457c454",
+    "source": "ll core(const V& a){ll s=0,m=0;for(ll x:a){s+=x;m=std::max(m,s);}return m;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "1ab0854a7970f5f398cc080155d7bb79778c092bb5bb890a7798c0efbab0a1c0",
+    "source": "ll core(const V& a){ll s=0,m=0;for(ll x:a){s+=x;m=std::max(m,s);}return m;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "db6627c4cd5565dccf9a77025cf9b60257bb521aa6b1ad146deee3eae5f0fe4f",
+    "source": "ll core(const V& a){ll s=0,m=0;for(ll x:a){s+=x;m=std::max(m,s);}return m;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "45ddf608917abebbf0840192dbd1ec0d814b7652bf28e53dd8b9a0a91b84e8ba",
+    "source": "ll core(const V& a){ll s=0,m=0;for(ll x:a){s+=x;m=std::max(m,s);}return m;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "2e2d1f2e87d250fd0356c9b919c66f9dc62b80f3ed7d367faebf57350c32d8ff",
+    "source": "ll core(const V& a){ll s=0,m=0;for(ll x:a){s+=x;m=std::max(m,s);}return m;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "cfea4069333712a70a990ed0981139df338af22de0a25c965961e34cc0701980",
+    "source": "ll core(const V& a){ll s=0,m=0;for(ll x:a){s+=x;m=std::max(m,s);}return m;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "a9992da5ebad7c23cfb20899a9d2d442952918acc86d02de56b01675baffa67d",
+    "source": "ll core(const V& a){ll s=0,m=0;for(ll x:a){s+=x;m=std::max(m,s);}return m;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "6449d31288f00660c15ee9dab515fd88a40ce32d0414256bdf806958005dd142",
+    "source": "ll core(const V& a){ll s=0,m=0;for(ll x:a){s+=x;m=std::max(m,s);}return m;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "c2573723e591a4b197ae6bdee0cbad118aef34fe3a9d9a76f7c4144923adb5e3",
+    "source": "ll core(const V& a){ll s=0,m=0;for(ll x:a){s+=x;m=std::max(m,s);}return m;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "prefix_peak",
+    "paradigm": "prefix aggregation",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "4853705b4ad39237695a78eed80f004f943c411357416b5afab52a7c62792a47",
+    "source": "ll core(const V& a){ll s=0,m=0;for(ll x:a){s+=x;m=std::max(m,s);}return m;}\nll solve(const V& a){return core(a;}\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "Python",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "e24b5b09d1e462ec5d883169475d3bc66501156a382eec67fec8028af9d18abe",
+    "source": "def core(a):\n    s=0\n    for x in a:s^=x&1\n    return s\n\ndef solve(a):\n    return core(a)\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "Python",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "bca2388fd49dc5a5648b2de0a1ee899e349a319b7b2c0a8ae316ecc3445083f7",
+    "source": "def core(a):\n    s=0\n    for x in a:s^=x&1\n    return s\n\ndef solve(a):\n    return core(a)+a[len(a)]\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "Python",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "0db75b664d2f4ce55e83152c2e1539f34c9b01991f22b61407f4de5364693fe1",
+    "source": "def core(a):\n    s=0\n    for x in a:s^=x&1\n    return s\n\ndef solve(a):\n    if len(a)<=1: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "Python",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "d97081715e79eedafcc4823c64724370f3fe5e477206edacc4525513f14c9cc4",
+    "source": "def core(a):\n    s=0\n    for x in a:s^=x&1\n    return s\n\ndef solve(a):\n    return core(a[:-1])\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "Python",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "721d06c9c21d4adf75e72b54cfe6fbfaa82185db13c7950ecd5a6d8f94ea30ea",
+    "source": "def core(a):\n    s=0\n    for x in a:s^=x&1\n    return s\n\ndef solve(a):\n    return core(a)-1\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "Python",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "7a9bb5b4f1127f90b59a1924f9a381b23e39871dc6968c16c1c8642fccf88451",
+    "source": "def core(a):\n    s=0\n    for x in a:s^=x&1\n    return s\n\ndef solve(a):\n    if a: return 0\n    return core(a)\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "Python",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "af6c8f184ee4378d81882f73d05cb3861d5083bb998f25611bb68765664eb4f7",
+    "source": "def core(a):\n    s=0\n    for x in a:s^=x&1\n    return s\n\ndef solve(a):\n    result=1\n    result+=core(a)\n    return result\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "Python",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "bdd43e4e8bc5ba2689e2d2bbda9887192ce9f3eae057667870656bccd853773f",
+    "source": "def core(a):\n    s=0\n    for x in a:s^=x&1\n    return s\n\ndef solve(a):\n    return core([])\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "Python",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "c5237968c968c5c5f6e9e9f945ba035e321868624698f2c849fb7a712867d9fd",
+    "source": "def core(a):\n    s=0\n    for x in a:s^=x&1\n    return s\n\ndef solve(a):\n    return -core(a)\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "Python",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "68e2ec9e8695b6d47237f29accc4d00ccef11ea666f60178b8aaae7dbac9cb1a",
+    "source": "def core(a):\n    s=0\n    for x in a:s^=x&1\n    return s\n\ndef solve(a):\n    return core(a\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "C++",
+    "variant": "correct",
+    "defective": false,
+    "sha256": "3d5d3ce2ad46c660866c1f15a4d850092afcb68ff3684ad1272440b0d8e0a6d6",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s^=(x&1);return s;}\nll solve(const V& a){return core(a);}\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "C++",
+    "variant": "index_bounds",
+    "defective": true,
+    "sha256": "3e8de050b05559d4ed54f99b7fa519e25319ffe5fd3b857c87dcc6894e43377c",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s^=(x&1);return s;}\nll solve(const V& a){return core(a)+a.at(a.size());}\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "C++",
+    "variant": "premature_return",
+    "defective": true,
+    "sha256": "d145fe840daf7757f1aa0e62b05086a250daf779db821c2ba3b811224c47e09f",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s^=(x&1);return s;}\nll solve(const V& a){if(a.size()<=1)return 0;return core(a);}\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "C++",
+    "variant": "drop_last",
+    "defective": true,
+    "sha256": "9b7cf8755eeaf44d4386dc8346280a883206e9f11e47f19f0c0b38fdd6b8abcd",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s^=(x&1);return s;}\nll solve(const V& a){V b=a;if(!b.empty())b.pop_back();return core(b);}\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "C++",
+    "variant": "arithmetic_offset",
+    "defective": true,
+    "sha256": "1feb8a721e80352d547bae595c1f73dbe00e6d1b1c861512a09a99a3bd913138",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s^=(x&1);return s;}\nll solve(const V& a){return core(a)-1;}\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "C++",
+    "variant": "conditional_inversion",
+    "defective": true,
+    "sha256": "86bc04859f9c627b6dfbb5ef17f4f561d172e49f736d589244d5a6b9edf6c9ff",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s^=(x&1);return s;}\nll solve(const V& a){if(!a.empty())return 0;return core(a);}\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "C++",
+    "variant": "initialization_bias",
+    "defective": true,
+    "sha256": "7773388b166a6c5db570af125acd2b24263ea1869cdccd2ec2b89801fed9fb93",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s^=(x&1);return s;}\nll solve(const V& a){ll result=1;result+=core(a);return result;}\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "C++",
+    "variant": "wrong_argument",
+    "defective": true,
+    "sha256": "aa7bf3504d538af3833524c4b5da914a798647d1402561a2ed2f86c51391e30d",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s^=(x&1);return s;}\nll solve(const V& a){return core(V{});}\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "C++",
+    "variant": "sign_error",
+    "defective": true,
+    "sha256": "38b5acb75dc4f498e6fde47820e4dc53baa4043c8d417cfaa5486c37c9e52ea5",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s^=(x&1);return s;}\nll solve(const V& a){return -core(a);}\n"
+  },
+  {
+    "task": "xor_parity",
+    "paradigm": "bitwise",
+    "language": "C++",
+    "variant": "syntax_error",
+    "defective": true,
+    "sha256": "8b77999cdb3414a38bb9d335e6eb48d14a3eb99a8a127eba299e5104a9281989",
+    "source": "ll core(const V& a){ll s=0;for(ll x:a)s^=(x&1);return s;}\nll solve(const V& a){return core(a;}\n"
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "split": "development",
+    "baseline": "legacy",
+    "challenger": "static",
+    "tasks": 18,
+    "macro_recall_difference": 0.5,
+    "bootstrap_percentile_95": [
+      0.5,
+      0.5
+    ],
+    "note": "Descriptive task-resampling interval; not population inference."
+  },
+  {
+    "split": "development",
+    "baseline": "static",
+    "challenger": "hybrid",
+    "tasks": 18,
+    "macro_recall_difference": 0.3333333333333333,
+    "bootstrap_percentile_95": [
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "note": "Descriptive task-resampling interval; not population inference."
+  },
+  {
+    "split": "validation",
+    "baseline": "legacy",
+    "challenger": "static",
+    "tasks": 6,
+    "macro_recall_difference": 0.5,
+    "bootstrap_percentile_95": [
+      0.5,
+      0.5
+    ],
+    "note": "Descriptive task-resampling interval; not population inference."
+  },
+  {
+    "split": "validation",
+    "baseline": "static",
+    "challenger": "hybrid",
+    "tasks": 6,
+    "macro_recall_difference": 0.3333333333333333,
+    "bootstrap_percentile_95": [
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "note": "Descriptive task-resampling interval; not population inference."
+  },
+  {
+    "split": "test",
+    "baseline": "legacy",
+    "challenger": "static",
+    "tasks": 6,
+    "macro_recall_difference": 0.16666666666666666,
+    "bootstrap_percentile_95": [
+      0.16666666666666666,
+      0.16666666666666666
+    ],
+    "note": "Descriptive task-resampling interval; not population inference."
+  },
+  {
+    "split": "test",
+    "baseline": "static",
+    "challenger": "hybrid",
+    "tasks": 6,
+    "macro_recall_difference": 0.6666666666666666,
+    "bootstrap_percentile_95": [
+      0.6666666666666666,
+      0.6666666666666666
+    ],
+    "note": "Descriptive task-resampling interval; not population inference."
+  },
+  {
+    "split": "all",
+    "baseline": "legacy",
+    "challenger": "static",
+    "tasks": 30,
+    "macro_recall_difference": 0.43333333333333335,
+    "bootstrap_percentile_95": [
+      0.3777777777777778,
+      0.4777777777777778
+    ],
+    "note": "Descriptive task-resampling interval; not population inference."
+  },
+  {
+    "split": "all",
+    "baseline": "static",
+    "challenger": "hybrid",
+    "tasks": 30,
+    "macro_recall_difference": 0.4,
+    "bootstrap_percentile_95": [
+      0.3555555555555555,
+      0.45555555555555555
+    ],
+    "note": "Descriptive task-resampling interval; not population inference."
+  }
+]

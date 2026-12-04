@@ -1,0 +1,14 @@
+[
+  {
+    "task": "all",
+    "unit": "syntax_error",
+    "status": "failed",
+    "diagnostic": "robot_sum_invalid.cpp: In function 'll bad0::solve(const V&)':\nrobot_sum_invalid.cpp:2:35: error: expected ')' before ';' token\nproduct_invalid.cpp: In function 'll bad1::solve(const V&)':\nproduct_invalid.cpp:2:35: error: expected ')' before ';' token\npositive_count_invalid.cpp: In function 'll bad2::solve(const V&)':\npositive_count_invalid.cpp:2:35: error: expected ')' before ';' token\neven_count_invalid.cpp: In function 'll bad3::solve(const V&)':\neven_count_invalid.cpp:2:35: error: expected ')' before ';' token\nabsolute_sum_invalid.cpp: In function 'll bad4::solve(const V&)':\nabsolute_sum_invalid.cpp:2:35: error: expected ')' before ';' token\nsquare_sum_invalid.cpp: In function 'll bad5::solve(const V&)':\nsquare_sum_invalid.cpp:2:35: error: expected ')' before ';' token\nfirst_zero_invalid.cpp: In function 'll bad6::solve(const V&)':\nfirst_zero_invalid.cpp:2:35: error: expected ')' before ';' token\nfirst_positive_invalid.cpp: In function 'll bad7::solve(const V&)':\nfirst_positive_invalid.cpp:2:35: error: expected ')' before ';' token\nminimum_invalid.cpp: In function 'll bad8::solve(const V&)':\nminimum_invalid.cpp:2:35: error: expected ')' before ';' token\nmaximum_invalid.cpp: In function 'll bad9::solve(const V&)':\nmaximum_invalid.cpp:2:35: error: expected ')' before ';' token\nadjacent_changes_invalid.cpp: In function 'll bad10::solve(const V&)':\nadjacent_changes_invalid.cpp:2:35: error: expected ')' before ';' token\ndistinct_count_invalid.cpp: In function 'll bad11::solve(const V&)':\ndistinct_count_invalid.cpp:2:35: error: expected ')' before ';' token\nmedian_lower_invalid.cpp: In function 'll bad12::solve(const V&)':\nmedian_lower_invalid.cpp:2:35: error: expected ')' before ';' token\nsecond_smallest_invalid.cpp: In function 'll bad13::solve(const V&)':\nsecond_smallest_invalid.cpp:2:35: error: expected ')' before ';' token\nletter_a_count_invalid.cpp: In function 'll bad14::solve(const V&)':\nletter_a_count_invalid.cpp:2:35: error: expected ')' before ';' token\npalindrome_invalid.cpp: In function 'll bad15::solve(const V&)':\npalindrome_invalid.cpp:2:35: error: expected ')' before ';' token\nfleet_object_invalid.cpp: In function 'll bad16::solve(const V&)':\nfleet_object_invalid.cpp:2:35: error: expected ')' before ';' token\ncounter_object_invalid.cpp: In function 'll bad17::solve(const V&)':\ncounter_object_invalid.cpp:2:35: error: expected ')' before ';' token\nprefix_peak_invalid.cpp: In function 'll bad18::solve(const V&)':\nprefix_peak_invalid.cpp:2:35: error: expected ')' before ';' token\nxor_parity_invalid.cpp: In function 'll bad19::solve(const V&)':\nxor_parity_invalid.cpp:2:35: error: expected ')' before ';' token\n"
+  },
+  {
+    "task": "all",
+    "unit": "valid_variants_group",
+    "status": "passed",
+    "diagnostic": ""
+  }
+]

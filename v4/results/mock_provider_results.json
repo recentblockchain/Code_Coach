@@ -1,0 +1,1802 @@
+[
+  {
+    "fixture_id": 240,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 4.0699998862692155e-05
+  },
+  {
+    "fixture_id": 240,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 2.5800000003073364e-05
+  },
+  {
+    "fixture_id": 240,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 3.80000001314329e-05
+  },
+  {
+    "fixture_id": 240,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.7899999875226058e-05
+  },
+  {
+    "fixture_id": 240,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 2.0399998902576044e-05
+  },
+  {
+    "fixture_id": 240,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 2.0500001483014785e-05
+  },
+  {
+    "fixture_id": 240,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.1599999197642319e-05
+  },
+  {
+    "fixture_id": 240,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.550000160932541e-05
+  },
+  {
+    "fixture_id": 240,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 2.9099999665049836e-05
+  },
+  {
+    "fixture_id": 251,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.1199999789823778e-05
+  },
+  {
+    "fixture_id": 251,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.4999999621068127e-05
+  },
+  {
+    "fixture_id": 251,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 4.939999962516595e-05
+  },
+  {
+    "fixture_id": 251,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.6400001186411828e-05
+  },
+  {
+    "fixture_id": 251,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 2.2700000045006163e-05
+  },
+  {
+    "fixture_id": 251,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 0.00027520000003278255
+  },
+  {
+    "fixture_id": 251,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 3.740000101970509e-05
+  },
+  {
+    "fixture_id": 251,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.9999999494757503e-05
+  },
+  {
+    "fixture_id": 251,
+    "sha256": "505e2b2bbb299ba25c0f1f6c6147d594f2c964cb732862bfd389638e42ddb3b2",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 3.590000051190145e-05
+  },
+  {
+    "fixture_id": 262,
+    "sha256": "6c6a7b4780431e8025bfa92d021f74146a4512f612cd7395d0ac2ca841ed36c9",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.1500000255182385e-05
+  },
+  {
+    "fixture_id": 262,
+    "sha256": "6c6a7b4780431e8025bfa92d021f74146a4512f612cd7395d0ac2ca841ed36c9",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.759999940986745e-05
+  },
+  {
+    "fixture_id": 262,
+    "sha256": "6c6a7b4780431e8025bfa92d021f74146a4512f612cd7395d0ac2ca841ed36c9",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 2.2399999579647556e-05
+  },
+  {
+    "fixture_id": 262,
+    "sha256": "6c6a7b4780431e8025bfa92d021f74146a4512f612cd7395d0ac2ca841ed36c9",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.300000076298602e-05
+  },
+  {
+    "fixture_id": 262,
+    "sha256": "6c6a7b4780431e8025bfa92d021f74146a4512f612cd7395d0ac2ca841ed36c9",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.8000000636675395e-05
+  },
+  {
+    "fixture_id": 262,
+    "sha256": "6c6a7b4780431e8025bfa92d021f74146a4512f612cd7395d0ac2ca841ed36c9",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 2.049999966402538e-05
+  },
+  {
+    "fixture_id": 262,
+    "sha256": "6c6a7b4780431e8025bfa92d021f74146a4512f612cd7395d0ac2ca841ed36c9",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.0599998859106563e-05
+  },
+  {
+    "fixture_id": 262,
+    "sha256": "6c6a7b4780431e8025bfa92d021f74146a4512f612cd7395d0ac2ca841ed36c9",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.539999902888667e-05
+  },
+  {
+    "fixture_id": 262,
+    "sha256": "6c6a7b4780431e8025bfa92d021f74146a4512f612cd7395d0ac2ca841ed36c9",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 2.4599999960628338e-05
+  },
+  {
+    "fixture_id": 273,
+    "sha256": "6197b1ed9dbb66cd5fd514d4527ddf3b5d587685d0ad6c98106df911744086a9",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.1400001312722452e-05
+  },
+  {
+    "fixture_id": 273,
+    "sha256": "6197b1ed9dbb66cd5fd514d4527ddf3b5d587685d0ad6c98106df911744086a9",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.8599999748403206e-05
+  },
+  {
+    "fixture_id": 273,
+    "sha256": "6197b1ed9dbb66cd5fd514d4527ddf3b5d587685d0ad6c98106df911744086a9",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.8900000213761814e-05
+  },
+  {
+    "fixture_id": 273,
+    "sha256": "6197b1ed9dbb66cd5fd514d4527ddf3b5d587685d0ad6c98106df911744086a9",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.2500000593718141e-05
+  },
+  {
+    "fixture_id": 273,
+    "sha256": "6197b1ed9dbb66cd5fd514d4527ddf3b5d587685d0ad6c98106df911744086a9",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.7099999240599573e-05
+  },
+  {
+    "fixture_id": 273,
+    "sha256": "6197b1ed9dbb66cd5fd514d4527ddf3b5d587685d0ad6c98106df911744086a9",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 2.010000025620684e-05
+  },
+  {
+    "fixture_id": 273,
+    "sha256": "6197b1ed9dbb66cd5fd514d4527ddf3b5d587685d0ad6c98106df911744086a9",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 2.660000063769985e-05
+  },
+  {
+    "fixture_id": 273,
+    "sha256": "6197b1ed9dbb66cd5fd514d4527ddf3b5d587685d0ad6c98106df911744086a9",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 3.699999979289714e-05
+  },
+  {
+    "fixture_id": 273,
+    "sha256": "6197b1ed9dbb66cd5fd514d4527ddf3b5d587685d0ad6c98106df911744086a9",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 0.00010900000052060932
+  },
+  {
+    "fixture_id": 284,
+    "sha256": "d3a77302fa28e20f1314d37d38edbf7c711957d799e5d62775f7082512e9da7f",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.7099999240599573e-05
+  },
+  {
+    "fixture_id": 284,
+    "sha256": "d3a77302fa28e20f1314d37d38edbf7c711957d799e5d62775f7082512e9da7f",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 2.2300000637187622e-05
+  },
+  {
+    "fixture_id": 284,
+    "sha256": "d3a77302fa28e20f1314d37d38edbf7c711957d799e5d62775f7082512e9da7f",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 7.6299998909235e-05
+  },
+  {
+    "fixture_id": 284,
+    "sha256": "d3a77302fa28e20f1314d37d38edbf7c711957d799e5d62775f7082512e9da7f",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.720000000204891e-05
+  },
+  {
+    "fixture_id": 284,
+    "sha256": "d3a77302fa28e20f1314d37d38edbf7c711957d799e5d62775f7082512e9da7f",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.8000000636675395e-05
+  },
+  {
+    "fixture_id": 284,
+    "sha256": "d3a77302fa28e20f1314d37d38edbf7c711957d799e5d62775f7082512e9da7f",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 3.80000001314329e-05
+  },
+  {
+    "fixture_id": 284,
+    "sha256": "d3a77302fa28e20f1314d37d38edbf7c711957d799e5d62775f7082512e9da7f",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.089999932446517e-05
+  },
+  {
+    "fixture_id": 284,
+    "sha256": "d3a77302fa28e20f1314d37d38edbf7c711957d799e5d62775f7082512e9da7f",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.6099998902063817e-05
+  },
+  {
+    "fixture_id": 284,
+    "sha256": "d3a77302fa28e20f1314d37d38edbf7c711957d799e5d62775f7082512e9da7f",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.7500000467407517e-05
+  },
+  {
+    "fixture_id": 295,
+    "sha256": "77c75f155924a6852394bb28b3b26a2b986ab23e9da100afc34b7f2bcda46fa1",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 9.999999747378752e-06
+  },
+  {
+    "fixture_id": 295,
+    "sha256": "77c75f155924a6852394bb28b3b26a2b986ab23e9da100afc34b7f2bcda46fa1",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.1300000551273115e-05
+  },
+  {
+    "fixture_id": 295,
+    "sha256": "77c75f155924a6852394bb28b3b26a2b986ab23e9da100afc34b7f2bcda46fa1",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.5600000551785342e-05
+  },
+  {
+    "fixture_id": 295,
+    "sha256": "77c75f155924a6852394bb28b3b26a2b986ab23e9da100afc34b7f2bcda46fa1",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.2099999366910197e-05
+  },
+  {
+    "fixture_id": 295,
+    "sha256": "77c75f155924a6852394bb28b3b26a2b986ab23e9da100afc34b7f2bcda46fa1",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.2200000128359534e-05
+  },
+  {
+    "fixture_id": 295,
+    "sha256": "77c75f155924a6852394bb28b3b26a2b986ab23e9da100afc34b7f2bcda46fa1",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 2.1500000002561137e-05
+  },
+  {
+    "fixture_id": 295,
+    "sha256": "77c75f155924a6852394bb28b3b26a2b986ab23e9da100afc34b7f2bcda46fa1",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 9.399998816661537e-06
+  },
+  {
+    "fixture_id": 295,
+    "sha256": "77c75f155924a6852394bb28b3b26a2b986ab23e9da100afc34b7f2bcda46fa1",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.06999996205559e-05
+  },
+  {
+    "fixture_id": 295,
+    "sha256": "77c75f155924a6852394bb28b3b26a2b986ab23e9da100afc34b7f2bcda46fa1",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.320000046689529e-05
+  },
+  {
+    "fixture_id": 246,
+    "sha256": "a4561a7b67631429cc8b4017a203aac50cb0d647098111d0e82612fef65631f5",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 9.399998816661537e-06
+  },
+  {
+    "fixture_id": 246,
+    "sha256": "a4561a7b67631429cc8b4017a203aac50cb0d647098111d0e82612fef65631f5",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 9.699999282020144e-06
+  },
+  {
+    "fixture_id": 246,
+    "sha256": "a4561a7b67631429cc8b4017a203aac50cb0d647098111d0e82612fef65631f5",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 4.430000080901664e-05
+  },
+  {
+    "fixture_id": 246,
+    "sha256": "a4561a7b67631429cc8b4017a203aac50cb0d647098111d0e82612fef65631f5",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 3.119999928458128e-05
+  },
+  {
+    "fixture_id": 246,
+    "sha256": "a4561a7b67631429cc8b4017a203aac50cb0d647098111d0e82612fef65631f5",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.179999890155159e-05
+  },
+  {
+    "fixture_id": 246,
+    "sha256": "a4561a7b67631429cc8b4017a203aac50cb0d647098111d0e82612fef65631f5",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.4100000043981709e-05
+  },
+  {
+    "fixture_id": 246,
+    "sha256": "a4561a7b67631429cc8b4017a203aac50cb0d647098111d0e82612fef65631f5",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 9.199999112752266e-06
+  },
+  {
+    "fixture_id": 246,
+    "sha256": "a4561a7b67631429cc8b4017a203aac50cb0d647098111d0e82612fef65631f5",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.0100000508828089e-05
+  },
+  {
+    "fixture_id": 246,
+    "sha256": "a4561a7b67631429cc8b4017a203aac50cb0d647098111d0e82612fef65631f5",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.3099999705445953e-05
+  },
+  {
+    "fixture_id": 257,
+    "sha256": "1f74cc57ee7b001fd68cab0df942f7f135fea716b4314871aa9d017d263ef647",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 9.800000043469481e-06
+  },
+  {
+    "fixture_id": 257,
+    "sha256": "1f74cc57ee7b001fd68cab0df942f7f135fea716b4314871aa9d017d263ef647",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.4999999621068127e-05
+  },
+  {
+    "fixture_id": 257,
+    "sha256": "1f74cc57ee7b001fd68cab0df942f7f135fea716b4314871aa9d017d263ef647",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 2.010000025620684e-05
+  },
+  {
+    "fixture_id": 257,
+    "sha256": "1f74cc57ee7b001fd68cab0df942f7f135fea716b4314871aa9d017d263ef647",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.1199999789823778e-05
+  },
+  {
+    "fixture_id": 257,
+    "sha256": "1f74cc57ee7b001fd68cab0df942f7f135fea716b4314871aa9d017d263ef647",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.2399999832268804e-05
+  },
+  {
+    "fixture_id": 257,
+    "sha256": "1f74cc57ee7b001fd68cab0df942f7f135fea716b4314871aa9d017d263ef647",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 3.870000000461005e-05
+  },
+  {
+    "fixture_id": 257,
+    "sha256": "1f74cc57ee7b001fd68cab0df942f7f135fea716b4314871aa9d017d263ef647",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.449999945180025e-05
+  },
+  {
+    "fixture_id": 257,
+    "sha256": "1f74cc57ee7b001fd68cab0df942f7f135fea716b4314871aa9d017d263ef647",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 2.2899999748915434e-05
+  },
+  {
+    "fixture_id": 257,
+    "sha256": "1f74cc57ee7b001fd68cab0df942f7f135fea716b4314871aa9d017d263ef647",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 3.950000063923653e-05
+  },
+  {
+    "fixture_id": 268,
+    "sha256": "0dd892ee1fdd5292f2b3d19c8b07cc7a03fce4eb27806d7b8c68b2c7b8cdbaa4",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.2999998943996616e-05
+  },
+  {
+    "fixture_id": 268,
+    "sha256": "0dd892ee1fdd5292f2b3d19c8b07cc7a03fce4eb27806d7b8c68b2c7b8cdbaa4",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.2399999832268804e-05
+  },
+  {
+    "fixture_id": 268,
+    "sha256": "0dd892ee1fdd5292f2b3d19c8b07cc7a03fce4eb27806d7b8c68b2c7b8cdbaa4",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 5.4299998737405986e-05
+  },
+  {
+    "fixture_id": 268,
+    "sha256": "0dd892ee1fdd5292f2b3d19c8b07cc7a03fce4eb27806d7b8c68b2c7b8cdbaa4",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.340000017080456e-05
+  },
+  {
+    "fixture_id": 268,
+    "sha256": "0dd892ee1fdd5292f2b3d19c8b07cc7a03fce4eb27806d7b8c68b2c7b8cdbaa4",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.2600001355167478e-05
+  },
+  {
+    "fixture_id": 268,
+    "sha256": "0dd892ee1fdd5292f2b3d19c8b07cc7a03fce4eb27806d7b8c68b2c7b8cdbaa4",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 5.269999928714242e-05
+  },
+  {
+    "fixture_id": 268,
+    "sha256": "0dd892ee1fdd5292f2b3d19c8b07cc7a03fce4eb27806d7b8c68b2c7b8cdbaa4",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.340000017080456e-05
+  },
+  {
+    "fixture_id": 268,
+    "sha256": "0dd892ee1fdd5292f2b3d19c8b07cc7a03fce4eb27806d7b8c68b2c7b8cdbaa4",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.2900000001536682e-05
+  },
+  {
+    "fixture_id": 268,
+    "sha256": "0dd892ee1fdd5292f2b3d19c8b07cc7a03fce4eb27806d7b8c68b2c7b8cdbaa4",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": false,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.8500000805943273e-05
+  },
+  {
+    "fixture_id": 279,
+    "sha256": "fbc592f825c3ac6332be654117c8777deb840b6be9e91b4a892d8bf67f0566d1",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.0300000212737359e-05
+  },
+  {
+    "fixture_id": 279,
+    "sha256": "fbc592f825c3ac6332be654117c8777deb840b6be9e91b4a892d8bf67f0566d1",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.1199999789823778e-05
+  },
+  {
+    "fixture_id": 279,
+    "sha256": "fbc592f825c3ac6332be654117c8777deb840b6be9e91b4a892d8bf67f0566d1",
+    "provider": "openai",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.630000042496249e-05
+  },
+  {
+    "fixture_id": 279,
+    "sha256": "fbc592f825c3ac6332be654117c8777deb840b6be9e91b4a892d8bf67f0566d1",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.219999830937013e-05
+  },
+  {
+    "fixture_id": 279,
+    "sha256": "fbc592f825c3ac6332be654117c8777deb840b6be9e91b4a892d8bf67f0566d1",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.2500000593718141e-05
+  },
+  {
+    "fixture_id": 279,
+    "sha256": "fbc592f825c3ac6332be654117c8777deb840b6be9e91b4a892d8bf67f0566d1",
+    "provider": "anthropic",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.6899999536690302e-05
+  },
+  {
+    "fixture_id": 279,
+    "sha256": "fbc592f825c3ac6332be654117c8777deb840b6be9e91b4a892d8bf67f0566d1",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "A",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.1699999959091656e-05
+  },
+  {
+    "fixture_id": 279,
+    "sha256": "fbc592f825c3ac6332be654117c8777deb840b6be9e91b4a892d8bf67f0566d1",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "B",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.4200000805431046e-05
+  },
+  {
+    "fixture_id": 279,
+    "sha256": "fbc592f825c3ac6332be654117c8777deb840b6be9e91b4a892d8bf67f0566d1",
+    "provider": "mistral",
+    "model": "mock",
+    "arm": "C",
+    "mode": "mock",
+    "truth": true,
+    "agreement": null,
+    "estimated_cost_usd": null,
+    "status": "validated_advisory",
+    "feedback": {
+      "defect_present": null,
+      "defect_category": "uncertain",
+      "evidence": [],
+      "hint": "Inspect the base case and relevant input boundaries. A diagnostic flag is not proof of a defect."
+    },
+    "usage": {},
+    "latency_seconds": 1.3100001524435356e-05
+  }
+]

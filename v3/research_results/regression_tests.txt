@@ -1,0 +1,25 @@
+test_approval_override (builtins.ReviewTests.test_approval_override) ... ok
+test_consent_type (builtins.ReviewTests.test_consent_type) ... ok
+test_cpp_at (builtins.ReviewTests.test_cpp_at) ... ok
+test_cpp_original_boundary (builtins.ReviewTests.test_cpp_original_boundary) ... ok
+test_empty (builtins.ReviewTests.test_empty) ... ok
+test_human_invalid (builtins.ReviewTests.test_human_invalid) ... ok
+test_human_record (builtins.ReviewTests.test_human_record) ... ok
+test_injection (builtins.ReviewTests.test_injection) ... ok
+test_invalid_response (builtins.ReviewTests.test_invalid_response) ... ok
+test_language (builtins.ReviewTests.test_language) ... ok
+test_no_consent (builtins.ReviewTests.test_no_consent) ... ok
+test_no_cpp_compile (builtins.ReviewTests.test_no_cpp_compile) ... ok
+test_no_execution (builtins.ReviewTests.test_no_execution) ... ok
+test_oversize (builtins.ReviewTests.test_oversize) ... ok
+test_provider (builtins.ReviewTests.test_provider) ... ok
+test_provider_failure (builtins.ReviewTests.test_provider_failure) ... ok
+test_python_original_boundary (builtins.ReviewTests.test_python_original_boundary) ... ok
+test_python_syntax (builtins.ReviewTests.test_python_syntax) ... ok
+test_reference_outputs (builtins.ReviewTests.test_reference_outputs) ... ok
+test_three_mock_providers (builtins.ReviewTests.test_three_mock_providers) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.007s
+
+OK

@@ -1,0 +1,28 @@
+{
+  "seed": 20261204,
+  "tasks": 20,
+  "variants": 400,
+  "scheduled_cases": 4800,
+  "executed_cases": 4320,
+  "outcomes": {
+    "wrong_output": 2242,
+    "pass": 1598,
+    "not_run_syntax": 480,
+    "exception:IndexError": 240,
+    "exception:std::exception": 240
+  },
+  "cpp_compiler_invocations": 2,
+  "correct_cases": 480,
+  "regression_tests": 20,
+  "regression_success": true,
+  "benchmark_seconds": 15.676187299999583,
+  "python": "3.14.10",
+  "compiler": "g++.EXE (Rev4, Built by MSYS2 project) 16.2.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
+  "live_calls": 0,
+  "human_participants": 0
+}

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeCoach Arena V4</title>
+<style>
+:root{
+  --bg:#0d1420; --panel:#141e2e; --panel2:#1b2a40; --line:#27405e;
+  --text:#dce9f7; --muted:#7e9ab8; --accent:#2fa4ff; --accent2:#7cc6ff;
+  --purple:#b38cff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+header{background:linear-gradient(120deg,#13203a,#182c49 60%,#102038);padding:20px 28px;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+header h1{font-size:1.3rem;letter-spacing:.3px}
+header .sub{color:var(--muted);font-size:.82rem;margin-top:4px}
+.hdr-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{background:#162338;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.8rem;color:var(--muted)}
+.chip b{color:var(--text)}
+.chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-right:6px;vertical-align:1px}
+.chip.ready .dot{background:var(--ok)}
+.chip.err .dot{background:var(--bad)}
+.tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs button{background:transparent;border:0;color:var(--muted);padding:8px 16px;border-radius:9px;cursor:pointer;font-size:.9rem;font-weight:600}
+.tabs button.active{background:linear-gradient(120deg,var(--accent),#1670c0);color:#fff}
+main{display:grid;grid-template-columns:280px 1fr;gap:18px;padding:18px 24px;max-width:1540px;margin:0 auto}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{font-size:.92rem;margin-bottom:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+#task-list{max-height:74vh;overflow-y:auto;padding-right:4px}
+.paradigm{color:var(--accent2);font-size:.72rem;text-transform:uppercase;letter-spacing:1px;margin:12px 0 4px}
+.task-btn{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:var(--panel2);
+  border:1px solid transparent;color:var(--text);padding:8px 12px;border-radius:9px;cursor:pointer;margin-bottom:5px;font-size:.86rem;gap:6px}
+.task-btn:hover{border-color:var(--accent)}
+.task-btn.sel{border-color:var(--accent);background:#20385a}
+.split-tag{font-size:.62rem;border-radius:6px;padding:2px 6px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.split-development{background:#1c3350;color:#7fb4e8}
+.split-validation{background:#3a2d55;color:#c3a8ff}
+.split-test{background:#4a2a33;color:#ff9db2}
+.workcol{display:flex;flex-direction:column;gap:18px}
+.task-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.task-head h3{font-size:1.2rem}
+.contract{margin-top:8px;background:#102743;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem}
+.contract b{color:var(--accent2)}
+.lang-row{display:flex;gap:8px;align-items:center;margin-top:12px}
+.lang-row button{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:7px 16px;cursor:pointer;font-size:.85rem;font-weight:600}
+.lang-row button.sel{border-color:var(--accent);color:var(--text);background:#20385a}
+textarea.editor{width:100%;min-height:250px;background:#0b1626;color:#cfe6ff;border:1px solid var(--line);border-radius:10px;
+  padding:14px;font-family:'Cascadia Code',Consolas,monospace;font-size:.95rem;line-height:1.5;resize:vertical;tab-size:4;margin-top:12px}
+textarea.editor:focus{outline:none;border-color:var(--accent)}
+.btnrow{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+button.primary{background:linear-gradient(120deg,var(--accent),#1670c0);color:#fff;border:0;border-radius:10px;
+  padding:11px 26px;font-size:.95rem;font-weight:700;cursor:pointer}
+button.primary:disabled{opacity:.45;cursor:wait}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:10px 16px;cursor:pointer;font-size:.86rem}
+button.ghost:hover{border-color:var(--accent);color:var(--text)}
+.pipeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stage{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .3s}
+.stage .icon{font-size:1.3rem}
+.stage .name{font-weight:700;font-size:.84rem;margin-top:6px}
+.stage .status{font-size:.74rem;color:var(--muted);margin-top:4px;min-height:2.2em}
+.stage.pending{opacity:.5}
+.stage.running{border-color:var(--warn);animation:pulse 1s infinite}
+.stage.done{border-color:var(--ok)}
+.stage.flag{border-color:var(--bad)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,179,71,.3)}50%{box-shadow:0 0 0 7px rgba(255,179,71,0)}}
+.verdict{display:none;border-radius:12px;padding:14px 18px;font-weight:700;font-size:1rem;line-height:1.5}
+.verdict.good{display:block;background:#0f3526;border:1px solid var(--ok);color:var(--ok)}
+.verdict.bad{display:block;background:#3c1a24;border:1px solid var(--bad);color:var(--bad)}
+.verdict.warn{display:block;background:#3a2d14;border:1px solid var(--warn);color:var(--warn)}
+.verdict small{font-weight:400;color:var(--text)}
+.detectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.det{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.det .d-name{font-size:.78rem;font-weight:700}
+.det .d-out{font-size:.82rem;margin-top:5px;font-weight:700}
+.det.clear{border-color:var(--ok)} .det.clear .d-out{color:var(--ok)}
+.det.flagged{border-color:var(--bad)} .det.flagged .d-out{color:var(--bad)}
+.det.na .d-out{color:var(--muted);font-weight:400}
+.det .d-why{font-size:.7rem;color:var(--muted);margin-top:4px;line-height:1.35}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th,td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--line);font-family:Consolas,monospace}
+th{color:var(--muted);font-family:'Segoe UI',sans-serif;font-weight:600}
+td.s-pass{color:var(--ok);font-weight:700}
+td.s-wrong{color:var(--bad);font-weight:700}
+td.s-exc{color:var(--warn);font-weight:700}
+.findings li{margin:6px 0 6px 18px;color:#ffc1cf;font-size:.88rem;font-family:Consolas,monospace}
+.meta-box{background:#241c3a;border:1px solid #4a3a78;border-radius:12px;padding:12px 16px;font-size:.88rem;display:none}
+.meta-box b{color:var(--purple)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.badge{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.76rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.badge.earned{border-color:var(--ok);color:var(--text)}
+.badge .b-ico{font-size:1.15rem;filter:grayscale(1);opacity:.35}
+.badge.earned .b-ico{filter:none;opacity:1}
+.hunt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:900px){.hunt-grid{grid-template-columns:1fr}}
+.hunt-card{background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;transition:border-color .2s}
+.hunt-card:hover{border-color:var(--accent)}
+.hunt-card.picked-right{border-color:var(--ok)}
+.hunt-card.picked-wrong{border-color:var(--bad)}
+.hunt-card.revealed-bug{border-color:var(--bad)}
+.hunt-card h4{font-size:.9rem;margin-bottom:8px;color:var(--accent2)}
+.hunt-card pre{font-family:Consolas,monospace;font-size:.84rem;line-height:1.5;overflow-x:auto;color:#cfe6ff;white-space:pre}
+.hunt-msg{margin-top:14px;border-radius:10px;padding:12px 16px;font-size:.92rem;display:none;line-height:1.55}
+.hunt-msg.good{display:block;background:#0f3526;border:1px solid var(--ok)}
+.hunt-msg.bad{display:block;background:#3c1a24;border:1px solid var(--bad)}
+.full{grid-column:1/-1}
+.rsch p{color:var(--text);font-size:.92rem;line-height:1.65;margin-bottom:10px}
+.rsch h3{color:var(--accent2);font-size:1rem;margin:16px 0 8px}
+.bars{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.bar-row{display:grid;grid-template-columns:150px 1fr 60px;gap:10px;align-items:center;font-size:.84rem}
+.bar-track{background:#0b1626;border:1px solid var(--line);border-radius:6px;height:18px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:5px}
+.note{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.84rem;color:var(--muted);margin-top:12px;line-height:1.55}
+footer{color:var(--muted);text-align:center;font-size:.78rem;padding:20px;line-height:1.6}
+.confetti{position:fixed;top:-12px;border-radius:2px;z-index:999;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+details.ref{margin-top:10px}
+details.ref summary{cursor:pointer;color:var(--muted);font-size:.85rem}
+details.ref pre{background:#0b1626;border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:8px;font-size:.85rem;overflow-x:auto;color:#cfe6ff}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>⚔️ CodeCoach Arena V4</h1>
+    <div class="sub">The real frozen V4 analyzer + the exact 30 research test cases per task, running live in your browser</div>
+  </div>
+  <div class="hdr-right">
+    <div class="tabs">
+      <button id="tab-challenge" class="active">⚔️ Challenge</button>
+      <button id="tab-hunt">🕵️ Mutant Hunt</button>
+      <button id="tab-research">🔬 Research</button>
+    </div>
+    <div class="chip" id="copy-link" style="cursor:pointer" title="Copy a direct link to the current mode">🔗 Copy link to this mode</div>
+    <div class="chip" id="engine-chip"><span class="dot"></span>Engine: <b id="engine-state">booting…</b></div>
+    <div class="chip">⭐ XP: <b id="xp">0</b></div>
+    <div class="chip">🏅 Mastered: <b id="score">0</b>/30</div>
+  </div>
+</header>
+<main id="main-challenge">
+<!-- ===================== CHALLENGE TAB ===================== -->
+<aside class="panel view-challenge" id="side-panel">
+  <h2>Task Catalog (30)</h2>
+  <div id="task-list"></div>
+</aside>
+<div class="workcol view-challenge">
+  <section class="panel">
+    <div class="task-head">
+      <div>
+        <h3 id="t-title">—</h3>
+        <span class="split-tag" id="t-split"></span>
+      </div>
+      <div style="text-align:right">
+        <div class="paradigm" id="t-paradigm" style="margin:0"></div>
+      </div>
+    </div>
+    <div class="contract"><b>Contract:</b> <span id="t-contract">—</span>. Input is a bounded integer list <code>a</code>; return one integer.</div>
+    <div class="lang-row">
+      <span style="color:var(--muted);font-size:.84rem">Language:</span>
+      <button id="lang-py" class="sel">Python (full pipeline)</button>
+      <button id="lang-cpp">C++ (static review only)</button>
+    </div>
+    <textarea id="editor" class="editor" spellcheck="false"></textarea>
+    <div class="btnrow">
+      <button class="primary" id="run-btn" disabled>🚀 Submit to the Arena</button>
+      <button class="ghost" id="reset-btn">↺ Reset template</button>
+      <button class="ghost" id="peek-btn">👀 Peek reference</button>
+      <span style="margin-left:auto;display:flex;gap:8px;align-items:center">
+        <input id="custom-in" placeholder="[4,7,2,9,3]" style="background:#0b1626;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 12px;font-family:Consolas,monospace;font-size:.85rem;width:180px">
+        <button class="ghost" id="custom-btn">Try input</button>
+        <span id="custom-out" style="font-family:Consolas,monospace;font-size:.84rem;color:var(--muted)"></span>
+      </span>
+    </div>
+    <details class="ref" id="ref-box" style="display:none"><summary>Reference solution (research fixture)</summary><pre id="ref-src"></pre></details>
+  </section>
+  <section class="panel">
+    <h2>Evaluation Pipeline — same stages as the research benchmark</h2>
+    <div class="pipeline">
+      <div class="stage pending" id="st-static"><div class="icon">🔍</div><div class="name">Frozen Static Analyzer</div><div class="status">waiting</div></div>
+      <div class="stage pending" id="st-legacy"><div class="icon">🤖</div><div class="name">Legacy V2 Baseline</div><div class="status">waiting</div></div>
+      <div class="stage pending" id="st-syntax"><div class="icon">📐</div><div class="name">Syntax / Parse</div><div class="status">waiting</div></div>
+      <div class="stage pending" id="st-func"><div class="icon">🧪</div><div class="name">30 Scored Cases</div><div class="status">waiting</div></div>
+      <div class="stage pending" id="st-meta"><div class="icon">🔁</div><div class="name">Metamorphic Reversal</div><div class="status">waiting</div></div>
+    </div>
+  </section>
+  <div class="verdict" id="verdict"></div>
+  <div class="meta-box" id="meta-box"></div>
+  <section class="panel" id="detector-panel" style="display:none">
+    <h2>Six-Detector Dashboard — how each research configuration judges your code</h2>
+    <div class="detectors" id="detectors"></div>
+    <div class="note">These are the exact six comparison configurations from the V4 study. On the held-out research split, <b>compile_functional</b> and <b>hybrid</b> reached recall 1.00 while the legacy baseline caught only 17% of defects — now you can feel why.</div>
+  </section>
+  <section class="panel" id="findings-panel" style="display:none">
+    <h2>Analyzer findings</h2>
+    <ul class="findings" id="findings-list"></ul>
+  </section>
+  <section class="panel" id="cases-panel" style="display:none">
+    <h2>Scored case results <span id="case-counts" style="text-transform:none;letter-spacing:0"></span></h2>
+    <div style="max-height:340px;overflow-y:auto">
+    <table><thead><tr><th>#</th><th>input</th><th>expected</th><th>yours</th><th>status</th></tr></thead><tbody id="case-rows"></tbody></table>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Badges</h2>
+    <div class="badges" id="badges"></div>
+  </section>
+</div>
+<!-- ===================== MUTANT HUNT TAB ===================== -->
+<section class="panel full view-hunt hidden" id="hunt-panel">
+  <h2>🕵️ Mutant Hunt — spot the defective program</h2>
+  <p style="color:var(--muted);font-size:.9rem;line-height:1.6">One of these two programs is the research <b>reference</b> implementation; the other is a real <b>mutant</b> generated by the V4 benchmark (an internal algorithm or boundary mutation). Read carefully and click the defective one. The arena then <i>executes both</i> against the independent oracle and shows you the witness input that betrays the mutant.</p>
+  <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">
+    <button class="primary" id="hunt-new" disabled>🎲 New round</button>
+    <div class="chip">🔥 Streak: <b id="hunt-streak">0</b></div>
+    <div class="chip">🏆 Best: <b id="hunt-best">0</b></div>
+    <div class="chip">🎯 Accuracy: <b id="hunt-acc">—</b></div>
+    <div class="chip" id="hunt-task-chip" style="display:none">Task: <b id="hunt-task"></b></div>
+  </div>
+  <div class="contract" id="hunt-contract" style="display:none"></div>
+  <div class="hunt-grid" id="hunt-grid" style="display:none">
+    <div class="hunt-card" id="card-A"><h4>Program A</h4><pre id="src-A"></pre></div>
+    <div class="hunt-card" id="card-B"><h4>Program B</h4><pre id="src-B"></pre></div>
+  </div>
+  <div class="hunt-msg" id="hunt-msg"></div>
+</section>
+<!-- ===================== RESEARCH TAB ===================== -->
+<section class="panel full rsch view-research hidden" id="research-panel">
+  <h2>🔬 What powers this arena</h2>
+  <p>Everything you just used is the <b>actual TLT V4 research pipeline</b>, not a simulation. Your submission flows through the same stages as the 300 benchmark programs: the SHA-256-frozen static analyzer (<code>aca41c39…</code>), a syntax/parse gate, and the <b>identical 30 scored inputs per task</b> (16 common + 4 paradigm-specific + 10 task-seeded random — regenerated in your browser with the same seed <code>'v4:&lt;task&gt;'</code>). Applicable tasks also get metamorphic reversal checks.</p>
+  <h3>Defect recall by detector — task-held-out split (today's recorded run)</h3>
+  <div class="bars" id="recall-bars"></div>
+  <h3>Full run facts</h3>
+  <p>300 programs · 9,000 scored executions · 18,720 disjoint witness cases · labels fully validated · 26/26 regression tests passing · precision 1.00 for every detector (no false alarms) · environment: Python 3.14.10, g++ 16.2.0, Windows 11.</p>
+  <h3>Why "hybrid" wins</h3>
+  <p>Static rules alone catch structural traps (like <code>a[len(a)]</code>) but miss silent logic flips; functional testing alone misses nothing that affects the 30 cases but cannot flag unparseable code's root cause. Combining compilation + functional testing + static review caught <b>every seeded defect</b> in the study — the same lesson the detector dashboard teaches you after each submission.</p>
+  <div class="note">Honest limits (from the research README): fixtures are synthetic, five variants per task/language, lexical C++ analysis is not compiler-grade, and the mock LLM arm abstains from verdicts. This lab never executes C++ and never sends your code anywhere — Python runs only inside your browser's WebAssembly sandbox.</div>
+</section>
+
+</main>
+<footer>
+Direct mode links: <a href="#challenge" style="color:var(--accent2)">⚔️ Challenge</a> · <a href="#hunt" style="color:var(--accent2)">🕵️ Mutant Hunt</a> · <a href="#research" style="color:var(--accent2)">🔬 Research</a><br>
+CodeCoach Arena V4 · built on the TLT V4 research package (frozen analyzer SHA-256 aca41c39…) ·
+Python runs in an isolated in-browser WebAssembly interpreter (Pyodide) inside a Web Worker with a runaway-code watchdog ·
+C++ receives static lexical review only — the lab never compiles or executes untrusted C++ · research prototype, not a grading system
+</footer>
+<script type="text/python" id="py-harness">
+import ast,re,json,random,textwrap,sys
+from math import prod
+from functools import reduce
+from operator import xor
+
+# ---------- legacy V2 baseline (verbatim logic from legacy_assistant.py) ----------
+def _finding(code,message): return {'code':code,'message':message}
+def python_agents(source):
+    out={'findings':[]}
+    try: tree=ast.parse(source)
+    except (SyntaxError,ValueError,RecursionError) as exc:
+        out['findings'].append(_finding('syntax_error',str(exc))); return out
+    rec=[]
+    for fn in (n for n in tree.body if isinstance(n,ast.FunctionDef)):
+        nodes=list(ast.walk(fn))
+        calls=[n for n in nodes if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id==fn.name]
+        if not calls: continue
+        rec.append(fn.name)
+        if not any(isinstance(n,ast.If) and any(isinstance(x,ast.Return) for x in ast.walk(n)) for n in nodes):
+            out['findings'].append(_finding('base_case_unrecognized',''))
+        if any(len(c.args)>1 and isinstance(c.args[1],ast.Name) and c.args[1].id=='n' for c in calls):
+            out['findings'].append(_finding('unchanged_n','Recursive call appears to reuse n without progress.'))
+    if not rec: out['findings'].append(_finding('no_direct_recursion',''))
+    if any(isinstance(n,ast.Subscript) and isinstance(n.value,ast.Name) and n.value.id=='loads' and isinstance(n.slice,ast.Name) and n.slice.id=='n' for n in ast.walk(tree)) and any(isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='len' for n in ast.walk(tree)):
+        out['findings'].append(_finding('possible_off_by_one','Check loads[n] when n is a collection length.'))
+    return out
+def cpp_agents(source,use_compiler=False):
+    clean=re.sub(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',' ',source)
+    f=[]
+    if clean.count('{')!=clean.count('}'): f.append(_finding('brace_mismatch','Opening and closing brace counts differ.'))
+    if re.search(r'\bloads\s*\[\s*n\s*\]',clean) and re.search(r'\.size\s*\(\s*\)',clean): f.append(_finding('possible_off_by_one','Check loads[n] when n is a container size.'))
+    if re.search(r'\breturn\s+[^;]*\btotalLoad\s*\(\s*loads\s*,\s*n\s*\)',clean): f.append(_finding('unchanged_n','Recursive call appears to reuse n.'))
+    return {'findings':f}
+def legacy_codes(source,language):
+    r=python_agents(source) if language=='Python' else cpp_agents(source,False)
+    return sorted({f['code'] for f in r['findings'] if f['code'] in {'syntax_error','brace_mismatch','possible_off_by_one','unchanged_n'}})
+
+# ---------- frozen analyzer (verbatim logic from analyzer.py) ----------
+def analyze(source,language,contract=None):
+    if not isinstance(source,str) or not source.strip() or len(source)>20000:raise ValueError('invalid source')
+    if language not in ('Python','C++'):raise ValueError('invalid language')
+    findings=[]
+    def flag(code,line=0):
+        if (code,line) not in findings:findings.append((code,line))
+    if language=='Python':
+        try: tree=ast.parse(source)
+        except (SyntaxError,ValueError,RecursionError) as e:return [('syntax_error',getattr(e,'lineno',0) or 0)]
+        for n in ast.walk(tree):
+            if isinstance(n,ast.Subscript) and isinstance(n.slice,ast.Call) and isinstance(n.slice.func,ast.Name) and n.slice.func.id=='len' and len(n.slice.args)==1 and ast.dump(n.value)==ast.dump(n.slice.args[0]):flag('length_as_index',n.lineno)
+            if isinstance(n,ast.FunctionDef):
+                args=[a.arg for a in n.args.args]
+                for c in ast.walk(n):
+                    if isinstance(c,ast.Call) and isinstance(c.func,ast.Name) and c.func.id==n.name and args and len(c.args)==len(args) and all(isinstance(v,ast.Name) and v.id==a for v,a in zip(c.args,args)):flag('unchanged_recursive_arguments',c.lineno)
+            if isinstance(n,ast.While) and isinstance(n.test,ast.Constant) and n.test.value is True and not any(isinstance(c,(ast.Break,ast.Return,ast.Raise)) for c in ast.walk(n)):flag('unconditional_loop',n.lineno)
+    else:
+        clean=re.sub(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',lambda m:'\n'*m.group().count('\n')+' ',source)
+        for m in re.finditer(r'\b(\w+)\s*(?:\[\s*\1\s*\.\s*size\s*\(\s*\)\s*\]|\.\s*at\s*\(\s*\1\s*\.\s*size\s*\(\s*\)\s*\))',clean):flag('length_as_index',clean.count('\n',0,m.start())+1)
+        stack=[]
+        for i,c in enumerate(clean):
+            if c in '([{':stack.append(c)
+            elif c in ')]}':
+                if not stack or stack.pop()!='([{'[')]}'.index(c)]:flag('delimiter_mismatch',clean.count('\n',0,i)+1);break
+        if stack:flag('delimiter_mismatch')
+    for code in legacy_codes(source,language):
+        if code in ('possible_off_by_one','unchanged_n'):flag(code)
+    return sorted(findings)
+
+# ---------- task catalog (verbatim from catalog.py) ----------
+TASKS=[
+('robot_sum','recursion',sum,'def rec(n):\n    if n == 0: return 0\n    return a[n-1]+rec(n-1)\nreturn rec(len(a))',''),
+('product','recursion',prod,'def rec(n):\n    if n==0: return 1\n    return a[n-1]*rec(n-1)\nreturn rec(len(a))',''),
+('positive_count','iteration',lambda a:sum(x>0 for x in a),'s=0\nfor x in a:\n    if x>0: s+=1\nreturn s',''),
+('even_count','iteration',lambda a:sum(x%2==0 for x in a),'s=0\nfor x in a:\n    if x%2==0: s+=1\nreturn s',''),
+('absolute_sum','iteration',lambda a:sum(map(abs,a)),'s=0\nfor x in a: s+=abs(x)\nreturn s',''),
+('square_sum','iteration',lambda a:sum(x*x for x in a),'s=0\nfor x in a: s+=x**2\nreturn s',''),
+('first_zero','search',lambda a:a.index(0) if 0 in a else -1,'for i,x in enumerate(a):\n    if x==0:return i\nreturn -1',''),
+('first_positive','search',lambda a:next((i for i,x in enumerate(a) if x>0),-1),'i=0\nwhile i<len(a):\n    if a[i]>0:return i\n    i+=1\nreturn -1',''),
+('minimum','arrays',lambda a:min(a,default=0),'if not a:return 0\nm=a[0]\nfor x in a:\n    if x<m:m=x\nreturn m',''),
+('maximum','arrays',lambda a:max(a,default=0),'if not a:return 0\nm=a[0]\nfor x in a:\n    if x>m:m=x\nreturn m',''),
+('adjacent_changes','arrays',lambda a:sum(x!=y for x,y in zip(a,a[1:])),'s=0\nfor i in range(1,len(a)):\n    if a[i]!=a[i-1]:s+=1\nreturn s',''),
+('distinct_count','collections',lambda a:len(set(a)),'seen=[]\nfor x in a:\n    if x not in seen:seen.append(x)\nreturn len(seen)',''),
+('median_lower','sorting',lambda a:sorted(a)[(len(a)-1)//2] if a else 0,'b=list(a)\nfor i in range(len(b)):\n    for j in range(i+1,len(b)):\n        if b[j]<b[i]:b[i],b[j]=b[j],b[i]\nreturn b[(len(b)-1)//2] if b else 0',''),
+('second_smallest','sorting',lambda a:sorted(a)[1] if len(a)>1 else 0,'b=list(a)\nfor i in range(1,len(b)):\n    j=i\n    while j>0 and b[j]<b[j-1]:\n        b[j],b[j-1]=b[j-1],b[j]\n        j-=1\nreturn b[1] if len(b)>1 else 0',''),
+('letter_a_count','strings',lambda a:''.join(chr(97+x%3) for x in a).count('a'),'s="".join(chr(97+x%3) for x in a)\nn=0\nfor c in s:\n    if c=="a":n+=1\nreturn n',''),
+('palindrome','strings',lambda a:int([x%3 for x in a]==[x%3 for x in reversed(a)]),'s="".join(chr(97+x%3) for x in a)\nfor i in range(len(s)//2):\n    if s[i]!=s[-1-i]:return 0\nreturn 1',''),
+('fleet_object','OOP',sum,'class Fleet:\n    def __init__(self):self.total=0\n    def add(self,x):self.total+=x\nf=Fleet()\nfor x in a:f.add(x)\nreturn f.total',''),
+('counter_object','OOP',lambda a:sum(x<0 for x in a),'class Counter:\n    def __init__(self):self.n=0\n    def add(self,x):\n        if x<0:self.n+=1\nc=Counter()\nfor x in a:c.add(x)\nreturn c.n',''),
+('prefix_peak','prefix aggregation',lambda a:max([0]+[sum(a[:i]) for i in range(1,len(a)+1)]),'s=0\nm=0\nfor x in a:\n    s+=x\n    m=max(m,s)\nreturn m',''),
+('xor_parity','bitwise',lambda a:reduce(xor,(x&1 for x in a),0),'s=0\nfor x in a:s^=x&1\nreturn s',''),
+('negative_count','iteration',lambda a:sum(x<0 for x in a),'s=0\nfor x in a:\n    if x<0:s+=1\nreturn s',''),
+('odd_count','iteration',lambda a:sum(x%2!=0 for x in a),'s=0\nfor x in a:\n    if x%2!=0:s+=1\nreturn s',''),
+('last_zero','search',lambda a:max([i for i,x in enumerate(a) if x==0],default=-1),'r=-1\nfor i,x in enumerate(a):\n    if x==0:r=i\nreturn r',''),
+('range_width','arrays',lambda a:max(a)-min(a) if a else 0,'if not a:return 0\nlo=hi=a[0]\nfor x in a:\n    lo=min(lo,x)\n    hi=max(hi,x)\nreturn hi-lo',''),
+('positive_sum','iteration',lambda a:sum(x for x in a if x>0),'s=0\nfor x in a:\n    if x>0:s+=x\nreturn s',''),
+('negative_sum','iteration',lambda a:sum(x for x in a if x<0),'s=0\nfor x in a:\n    if x<0:s+=x\nreturn s',''),
+('zero_count','iteration',lambda a:a.count(0),'s=0\nfor x in a:\n    if x==0:s+=1\nreturn s',''),
+('descending_pairs','arrays',lambda a:sum(x>y for x,y in zip(a,a[1:])),'s=0\nfor i in range(1,len(a)):\n    if a[i-1]>a[i]:s+=1\nreturn s',''),
+('nonzero_count','iteration',lambda a:sum(bool(x) for x in a),'s=0\nfor x in a:\n    if x!=0:s+=1\nreturn s',''),
+('sum_cubes','iteration',lambda a:sum(x**3 for x in a),'s=0\nfor x in a:s+=x*x*x\nreturn s','')]
+CONTRACTS=dict(zip([t[0] for t in TASKS],['sum all elements; empty 0','product; empty 1','count positive','count even','sum absolute values','sum squares','first zero index or -1','first positive index or -1','minimum or 0','maximum or 0','count unequal adjacent pairs','count distinct values','lower median or 0','second sorted element or 0 if fewer than two','map x to a+(x mod 3), count a','map x to a+(x mod 3), palindrome 1 or 0','sum using fleet object','count negatives using counter object','maximum prefix sum including empty prefix','XOR of low bits','count negative','count odd','last zero index or -1','max minus min or 0','sum positive values','sum negative values','count zero','count descending adjacent pairs','count nonzero','sum cubes']))
+VALIDATION={'product','first_positive','maximum','distinct_count','second_smallest','counter_object'}
+TEST={t[0] for t in TASKS[24:]}
+def split(task):return 'test' if task in TEST else 'validation' if task in VALIDATION else 'development'
+ORACLES={t[0]:t[2] for t in TASKS}
+PARADIGM={t[0]:t[1] for t in TASKS}
+PYBODY={t[0]:t[3] for t in TASKS}
+REVERSAL={'robot_sum','product','positive_count','even_count','absolute_sum','square_sum','minimum','maximum','distinct_count','median_lower','second_smallest','letter_a_count','palindrome','fleet_object','counter_object','xor_parity','negative_count','odd_count','range_width','positive_sum','negative_sum','zero_count','nonzero_count','sum_cubes'}
+PAIRS={'robot_sum':('n-1]+rec(n-1)','n-1]-rec(n-1)'),'product':('return 1','return 0'),'positive_count':('x>0','x>=0'),'even_count':('x%2==0','x%2!=0'),'absolute_sum':('abs(x)','x'),'square_sum':('x**2','x**3'),'first_zero':('x==0','x!=0'),'first_positive':('a[i]>0','a[i]>=0'),'minimum':('x<m','x>m'),'maximum':('x>m','x<m'),'adjacent_changes':('a[i]!=a[i-1]','a[i]==a[i-1]'),'distinct_count':('x not in seen','x in seen'),'median_lower':('b[j]<b[i]','b[j]>b[i]'),'second_smallest':('b[j]<b[j-1]','b[j]>b[j-1]'),'letter_a_count':('c=="a"','c=="b"'),'palindrome':('s[i]!=s[-1-i]','s[i]==s[-1-i]'),'fleet_object':('self.total+=x','self.total-=x'),'counter_object':('x<0','x<=0'),'prefix_peak':('max(m,s)','min(m,s)'),'xor_parity':('s^=x&1','s|=x&1'),'negative_count':('x<0','x<=0'),'odd_count':('x%2!=0','x%2==0'),'last_zero':('x==0','x!=0'),'range_width':('hi-lo','lo-hi'),'positive_sum':('x>0','x<0'),'negative_sum':('x<0','x>0'),'zero_count':('x==0','x!=0'),'descending_pairs':('a[i-1]>a[i]','a[i-1]>=a[i]'),'nonzero_count':('x!=0','x==0'),'sum_cubes':('x*x*x','x*x')}
+TARGETED={'recursion':[[1]*24,[-1]*20,[5]*10,[0,2,3]],'iteration':[[-2,0,2],[-1,-3],[0]*8,[2,4,6]],'search':[[3,2,0],[0,0,1],[-2,0,-1,1],[-2,-1]],'arrays':[[-5,-5,5],[5,-5,5],[-5]*5,[1,1,2,2]],'sorting':[[5,-1,5,-1],[2,1],[4,3,2,1,0],[-4,-3,-3]],'collections':[[1,2,1,2],[0]*7,[1,2,3,4,5],[-1,1,-1]],'strings':[[0,1,0],[0,1,2,1,0],[-1,2,0],[0,3,6]],'OOP':[[-1,0,1]*4,[4]*8,[-2]*8,[0,0,-2,2]],'prefix aggregation':[[-5,4,4],[5,-8,7],[-1]*8,[1,-1]*4],'bitwise':[[1,1],[1,0,1,0],[-1,-1,1],[2,4,6]]}
+def scored_cases(task):
+    rng=random.Random('v4:'+task)
+    fixed=[[],[0],[1],[-1],[2],[-2],[4,7,2,9,3],[1,2,0],[0,1],[2,2],[3,2,1],[-3,-2,-1],[1,-1,1],[0,0,0],[2,1,2],[1,2,3]]
+    return fixed+TARGETED[PARADIGM[task]]+[[rng.randint(-5,5) for _ in range(rng.randrange(2,9))] for _ in range(10)]
+def py_source(body):return 'def solve(a):\n'+textwrap.indent(body,'    ')+'\n'
+def _call(fn,a):
+    try:
+        v=fn(list(a))
+        if isinstance(v,bool):v=int(v)
+        if isinstance(v,float) and v==int(v):v=int(v)
+        if not isinstance(v,int):return ('exc','NonIntegerResult')
+        return ('ok',v)
+    except RecursionError:return ('exc','RecursionError')
+    except BaseException as e:return ('exc',type(e).__name__)
+
+def review_submission(task,language,src):
+    out={'task':task,'language':language}
+    try:static=analyze(src,language,CONTRACTS[task])
+    except ValueError as e:return {'error':str(e)}
+    leg=legacy_codes(src,language)
+    out['static']=[list(f) for f in static];out['legacy']=leg
+    if language=='C++':
+        out['mode']='static_only';return out
+    compile_ok=True;diag=''
+    try:compile(src,'<student>','exec')
+    except SyntaxError as e:compile_ok=False;diag=str(e)
+    out['compile_ok']=compile_ok;out['diagnostic']=diag
+    cases=scored_cases(task);oracle=ORACLES[task];rows=[];actuals={};bad=0
+    if compile_ok:
+        ns={}
+        try:
+            exec(src,ns)
+            fn=ns.get('solve')
+            if not callable(fn):return {**out,'error':'Define a function named solve(a).'}
+        except BaseException as e:return {**out,'error':'Top-level error: '+type(e).__name__+': '+str(e)[:200]}
+        sys.setrecursionlimit(4000)
+        for j,a in enumerate(cases):
+            exp=oracle(list(a));st,v=_call(fn,a)
+            if st=='ok':
+                status='pass' if v==exp else 'wrong_output'
+                actuals[tuple(a)]=v
+            else:status='runtime_exception'
+            if status!='pass':bad+=1
+            rows.append({'case':j,'input':a,'expected':exp,'actual':v if st=='ok' else v,'status':status})
+    out['cases']=rows;out['functional_flag']=bad>0
+    meta={'applicable':task in REVERSAL,'checks':0,'failures':0,'example':None}
+    if task in REVERSAL:
+        for a,v in actuals.items():
+            b=a[::-1]
+            if a<b and b in actuals:
+                meta['checks']+=1
+                if v!=actuals[b]:
+                    meta['failures']+=1
+                    if not meta['example']:meta['example']={'input':list(a),'out':v,'rev_out':actuals[b]}
+    out['metamorphic']=meta
+    syntax_bad=not compile_ok;func=out['functional_flag']
+    out['methods']={'legacy':bool(leg),'static':bool(static),'syntax_compile':syntax_bad,'functional':func,'compile_functional':syntax_bad or func,'hybrid':bool(static) or syntax_bad or func}
+    if syntax_bad:out['label']='syntax_invalid'
+    elif func:out['label']='confirmed_defective'
+    else:out['label']='all_scored_pass'
+    wit=next((r for r in rows if r['status']!='pass'),None)
+    out['witness']=wit
+    return out
+
+def bughunt(seed):
+    rng=random.Random(seed)
+    task=rng.choice([t[0] for t in TASKS])
+    kind=rng.choice(['internal_mutation','boundary_mutation'])
+    body=PYBODY[task];a1,z1=PAIRS[task]
+    if kind=='internal_mutation':mut_body=body.replace(a1,z1,1)
+    else:mut_body=('if a:\n    return a[len(a)]\n' if split(task)!='test' else 'if a:\n    k=len(a)\n    return a[k]\n')+body
+    ref=py_source(body);mut=py_source(mut_body)
+    ns={};exec(mut,ns);fn=ns['solve'];oracle=ORACLES[task];witness=None
+    sys.setrecursionlimit(4000)
+    for a in scored_cases(task):
+        exp=oracle(list(a));st,v=_call(fn,a)
+        if st!='ok' or v!=exp:
+            witness={'input':a,'expected':exp,'actual':v if st=='ok' else str(v)};break
+    first=rng.random()<0.5
+    A,B=(ref,mut) if first else (mut,ref)
+    return {'task':task,'contract':CONTRACTS[task],'kind':kind,'A':A,'B':B,'defective':('B' if first else 'A'),'witness':witness}
+
+def custom_run(task,src,raw):
+    try:a=json.loads(raw)
+    except Exception:return {'error':'input must be a JSON list like [1,2,3]'}
+    if not isinstance(a,list) or len(a)>50 or not all(isinstance(x,int) and -1000<=x<=1000 for x in a):return {'error':'need a list of up to 50 ints in [-1000,1000]'}
+    ns={}
+    try:
+        exec(src,ns);fn=ns.get('solve')
+        if not callable(fn):return {'error':'no solve(a) defined'}
+    except BaseException as e:return {'error':type(e).__name__}
+    st,v=_call(fn,a)
+    return {'input':a,'expected':ORACLES[task](list(a)),'actual':v if st=='ok' else None,'exc':None if st=='ok' else v}
+
+def catalog_json():
+    return [{'task':t[0],'paradigm':t[1],'contract':CONTRACTS[t[0]],'split':split(t[0]),'reference':py_source(t[3])} for t in TASKS]
+
+def dispatch(msg):
+    m=json.loads(msg)
+    try:
+        if m['cmd']=='catalog':r=catalog_json()
+        elif m['cmd']=='review':r=review_submission(m['task'],m['language'],m['source'])
+        elif m['cmd']=='bughunt':r=bughunt(m['seed'])
+        elif m['cmd']=='custom':r=custom_run(m['task'],m['source'],m['raw'])
+        else:r={'error':'unknown command'}
+    except Exception as e:
+        r={'error':'harness error: '+type(e).__name__+': '+str(e)[:300]}
+    return json.dumps(r)
+</script>
+<script>
+'use strict';
+/* ---------- engine: Pyodide in a Web Worker with a runaway-code watchdog ---------- */
+const WORKER_SRC =
+"let pyodide=null;" +
+"self.onmessage=async(e)=>{const m=e.data;" +
+"if(m.type==='init'){try{importScripts('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');" +
+"pyodide=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'});" +
+"pyodide.runPython(m.python);self.postMessage({type:'ready'});}catch(err){self.postMessage({type:'fatal',error:String(err)});}}" +
+"else if(m.type==='call'){try{pyodide.globals.set('MSG',JSON.stringify(m.payload));" +
+"const out=pyodide.runPython('dispatch(MSG)');self.postMessage({type:'result',id:m.id,data:JSON.parse(out)});}" +
+"catch(err){self.postMessage({type:'result',id:m.id,error:String(err)});}}};";
+const PY_HARNESS = document.getElementById('py-harness').textContent;
+let worker=null, ready=false, callSeq=0; const pending=new Map();
+const chip=document.getElementById('engine-chip'), chipState=document.getElementById('engine-state');
+function setChip(cls,txt){chip.className='chip '+cls;chipState.textContent=txt;}
+function bootWorker(){
+  ready=false; setChip('','loading Python…');
+  document.getElementById('run-btn').disabled=true; document.getElementById('hunt-new').disabled=true;
+  worker=new Worker(URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'})));
+  worker.onmessage=(e)=>{
+    const m=e.data;
+    if(m.type==='ready'){ready=true;setChip('ready','ready');document.getElementById('hunt-new').disabled=false;if(!CATALOG.length)loadCatalog();else document.getElementById('run-btn').disabled=false;}
+    else if(m.type==='fatal'){setChip('err','failed — check internet');console.error(m.error);}
+    else if(m.type==='result'){const p=pending.get(m.id);if(p){clearTimeout(p.timer);pending.delete(m.id);m.error?p.reject(new Error(m.error)):p.resolve(m.data);}}
+  };
+  worker.postMessage({type:'init',python:PY_HARNESS});
+}
+function callPy(payload,timeoutMs){
+  return new Promise((resolve,reject)=>{
+    if(!ready){reject(new Error('engine not ready'));return;}
+    const id=++callSeq;
+    const timer=setTimeout(()=>{ // watchdog: kill the whole interpreter on runaway code
+      pending.forEach(q=>q.reject(new Error('timeout')));pending.clear();
+      try{worker.terminate();}catch(_){}
+      setChip('err','restarting after timeout…');bootWorker();
+    },timeoutMs||20000);
+    pending.set(id,{resolve,reject,timer});
+    worker.postMessage({type:'call',id,payload});
+  });
+}
+/* ---------- persistent state ---------- */
+const LS='cc4a_state_v1';
+let S=JSON.parse(localStorage.getItem(LS)||'{}');
+S.mastered=S.mastered||{}; S.xp=S.xp||0; S.hunt=S.hunt||{streak:0,best:0,wins:0,plays:0};
+function save(){localStorage.setItem(LS,JSON.stringify(S));refreshHeader();renderBadges();}
+function refreshHeader(){
+  document.getElementById('xp').textContent=S.xp;
+  document.getElementById('score').textContent=Object.keys(S.mastered).length;
+  document.getElementById('hunt-streak').textContent=S.hunt.streak;
+  document.getElementById('hunt-best').textContent=S.hunt.best;
+  document.getElementById('hunt-acc').textContent=S.hunt.plays?Math.round(100*S.hunt.wins/S.hunt.plays)+'%':'—';
+}
+/* ---------- catalog / task list ---------- */
+let CATALOG=[], current=null, lang='Python';
+async function loadCatalog(){
+  CATALOG=await callPy({cmd:'catalog'});
+  const byPara={};
+  CATALOG.forEach((t,i)=>{(byPara[t.paradigm]=byPara[t.paradigm]||[]).push(i);});
+  const list=document.getElementById('task-list'); list.innerHTML='';
+  Object.keys(byPara).forEach(par=>{
+    const h=document.createElement('div');h.className='paradigm';h.textContent=par;list.appendChild(h);
+    byPara[par].forEach(i=>{
+      const t=CATALOG[i],b=document.createElement('button');b.className='task-btn';b.id='tb-'+t.task;
+      b.innerHTML='<span>'+(S.mastered[t.task]?'✅ ':'')+t.task+'</span><span class="split-tag split-'+t.split+'">'+(t.split==='test'?'held-out':t.split)+'</span>';
+      b.onclick=()=>selectTask(i);list.appendChild(b);
+    });
+  });
+  selectTask(0);
+  document.getElementById('run-btn').disabled=false;
+}
+function template(t){
+  return lang==='Python'
+    ? 'def solve(a):\n    # '+t.contract+'\n    # a is a list of ints; return one int\n    result = 0\n    for x in a:\n        pass  # your logic here\n    return result\n'
+    : 'll solve(V a){\n    // '+t.contract+'\n    ll result = 0;\n    for(ll x : a){\n        // your logic here\n    }\n    return result;\n}\n';
+}
+function selectTask(i){
+  current=CATALOG[i];
+  document.querySelectorAll('.task-btn').forEach(b=>b.classList.remove('sel'));
+  document.getElementById('tb-'+current.task).classList.add('sel');
+  document.getElementById('t-title').textContent=current.task;
+  document.getElementById('t-paradigm').textContent=current.paradigm;
+  const sp=document.getElementById('t-split');sp.className='split-tag split-'+current.split;sp.textContent=current.split==='test'?'held-out task':current.split+' task';
+  document.getElementById('t-contract').textContent=current.contract;
+  document.getElementById('editor').value=template(current);
+  document.getElementById('ref-src').textContent=current.reference;
+  document.getElementById('ref-box').style.display='none';
+  document.getElementById('custom-out').textContent='';
+  resetOutputs();
+}
+document.getElementById('lang-py').onclick=()=>{if(!current)return;lang='Python';document.getElementById('lang-py').classList.add('sel');document.getElementById('lang-cpp').classList.remove('sel');document.getElementById('editor').value=template(current);resetOutputs();};
+document.getElementById('lang-cpp').onclick=()=>{if(!current)return;lang='C++';document.getElementById('lang-cpp').classList.add('sel');document.getElementById('lang-py').classList.remove('sel');document.getElementById('editor').value=template(current);resetOutputs();};
+document.getElementById('reset-btn').onclick=()=>{if(!current)return;document.getElementById('editor').value=template(current);resetOutputs();};
+document.getElementById('peek-btn').onclick=()=>{if(!current)return;const r=document.getElementById('ref-box');r.style.display=r.style.display==='none'?'block':'none';r.open=true;};
+document.getElementById('editor').addEventListener('keydown',e=>{
+  if(e.key==='Tab'){e.preventDefault();const ta=e.target,s=ta.selectionStart;ta.value=ta.value.slice(0,s)+'    '+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;}
+});
+/* ---------- pipeline animation + rendering ---------- */
+const STAGES=['st-static','st-legacy','st-syntax','st-func','st-meta'];
+function setStage(id,cls,txt){const el=document.getElementById(id);el.className='stage '+cls;el.querySelector('.status').textContent=txt;}
+function resetOutputs(){
+  STAGES.forEach(s=>setStage(s,'pending','waiting'));
+  document.getElementById('verdict').className='verdict';
+  document.getElementById('meta-box').style.display='none';
+  ['detector-panel','findings-panel','cases-panel'].forEach(id=>document.getElementById(id).style.display='none');
+}
+const DET_INFO={legacy:'V2 baseline (robot-task heuristics)',static:'frozen V4 analyzer rules',syntax_compile:'parse / compile gate',functional:'30 scored oracle cases',compile_functional:'syntax gate + scored cases',hybrid:'static + syntax + functional'};
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+document.getElementById('run-btn').onclick=async()=>{
+  if(!current)return;
+  const btn=document.getElementById('run-btn');btn.disabled=true;resetOutputs();
+  const src=document.getElementById('editor').value;
+  try{
+    setStage('st-static','running','scanning AST / lexical rules…');
+    const r=await callPy({cmd:'review',task:current.task,language:lang,source:src},25000);
+    if(r.error){showVerdict('warn','⚠️ '+r.error);btn.disabled=false;return;}
+    await sleep(350);
+    setStage('st-static',r.static.length?'flag':'done',r.static.length?r.static.length+' finding(s)':'no findings');
+    setStage('st-legacy','running','running V2 heuristics…');await sleep(300);
+    setStage('st-legacy',r.legacy.length?'flag':'done',r.legacy.length?r.legacy.join(', '):'no findings');
+    if(r.static.length||r.legacy.length){
+      const fl=document.getElementById('findings-list');fl.innerHTML='';
+      r.static.forEach(f=>{const li=document.createElement('li');li.textContent='static: '+f[0]+(f[1]?' (line '+f[1]+')':'');fl.appendChild(li);});
+      r.legacy.forEach(c=>{const li=document.createElement('li');li.textContent='legacy: '+c;fl.appendChild(li);});
+      document.getElementById('findings-panel').style.display='block';
+    }
+    if(r.mode==='static_only'){
+      setStage('st-syntax',' done','delimiter check only');
+      setStage('st-func','pending','not run — untrusted C++ is never compiled or executed');
+      setStage('st-meta','pending','n/a');
+      showVerdict(r.static.length?'warn':'good',(r.static.length?'🔎 Static review raised '+r.static.length+' finding(s).':'🔎 Static review found nothing.')+' <br><small>C++ gets lexical review only — exactly like the student path in the research system. Switch to Python for the full pipeline.</small>');
+      btn.disabled=false;return;
+    }
+    setStage('st-syntax','running','compiling…');await sleep(300);
+    if(!r.compile_ok){
+      setStage('st-syntax','flag','SyntaxError');
+      setStage('st-func','pending','skipped');setStage('st-meta','pending','skipped');
+      renderDetectors(r.methods);
+      showVerdict('bad','❌ Label: <b>syntax_invalid</b> — '+escapeHtml(r.diagnostic||'')+'');
+      btn.disabled=false;return;
+    }
+    setStage('st-syntax','done','parsed OK');
+    setStage('st-func','running','executing 30 scored cases…');await sleep(450);
+    const fails=r.cases.filter(c=>c.status!=='pass').length;
+    setStage('st-func',fails?'flag':'done',fails?fails+'/30 failing':'30/30 passing');
+    renderCases(r.cases);
+    const m=r.metamorphic;
+    setStage('st-meta','running','checking reversal invariance…');await sleep(300);
+    if(!m.applicable)setStage('st-meta','done','not applicable to this task');
+    else setStage('st-meta',m.failures?'flag':'done',m.checks+' pairs, '+m.failures+' violation(s)');
+    if(m.applicable&&m.failures){
+      const mb=document.getElementById('meta-box');mb.style.display='block';
+      mb.innerHTML='<b>Metamorphic violation:</b> solve('+JSON.stringify(m.example.input)+') = '+m.example.out+' but the reversed input gives '+m.example.rev_out+' — this task must be order-insensitive.';
+    }
+    renderDetectors(r.methods);
+    if(r.label==='all_scored_pass'){
+      const first=!S.mastered[current.task];
+      if(first){S.mastered[current.task]=true;S.xp+=current.split==='test'?25:15;save();confetti();
+        document.getElementById('tb-'+current.task).querySelector('span').textContent='✅ '+current.task;}
+      showVerdict('good','🏆 All 30 scored research cases passed'+(m.applicable?' and '+m.checks+' metamorphic pairs hold':'')+'.'+(first?' <b>+'+(current.split==='test'?25:15)+' XP!</b>':' (already mastered)')+'<br><small>Same evidence standard the V4 benchmark uses before calling a variant defect-free on scored inputs.</small>');
+    }else{
+      const w=r.witness;
+      showVerdict('bad','❌ Label: <b>confirmed_defective</b> — witness input '+JSON.stringify(w.input)+' expected <b>'+w.expected+'</b> but got <b>'+(w.status==='runtime_exception'?escapeHtml(String(w.actual))+' (exception)':w.actual)+'</b>.<br><small>This is exactly how the research pipeline proves a mutant defective: one concrete counterexample.</small>');
+    }
+  }catch(err){
+    showVerdict('warn','⏱️ '+escapeHtml(err.message)+' — if your code loops forever, the watchdog restarts the sandbox.');
+  }
+  btn.disabled=false;
+};
+function renderDetectors(methods){
+  const box=document.getElementById('detectors');box.innerHTML='';
+  Object.entries(methods).forEach(([k,flagged])=>{
+    const d=document.createElement('div');d.className='det '+(flagged?'flagged':'clear');
+    d.innerHTML='<div class="d-name">'+k+'</div><div class="d-out">'+(flagged?'🚩 flags your code':'✅ sees no problem')+'</div><div class="d-why">'+DET_INFO[k]+'</div>';
+    box.appendChild(d);
+  });
+  document.getElementById('detector-panel').style.display='block';
+}
+function renderCases(cases){
+  const tb=document.getElementById('case-rows');tb.innerHTML='';
+  const fails=cases.filter(c=>c.status!=='pass');
+  document.getElementById('case-counts').textContent='— '+(cases.length-fails.length)+' pass / '+fails.length+' fail';
+  [...fails,...cases.filter(c=>c.status==='pass')].forEach(c=>{
+    const tr=document.createElement('tr');
+    const cls=c.status==='pass'?'s-pass':c.status==='wrong_output'?'s-wrong':'s-exc';
+    tr.innerHTML='<td>'+c.case+'</td><td>'+JSON.stringify(c.input)+'</td><td>'+c.expected+'</td><td>'+escapeHtml(String(c.actual===null?'—':c.actual))+'</td><td class="'+cls+'">'+c.status+'</td>';
+    tb.appendChild(tr);
+  });
+  document.getElementById('cases-panel').style.display='block';
+}
+function showVerdict(cls,html){const v=document.getElementById('verdict');v.className='verdict '+cls;v.innerHTML=html;}
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* ---------- custom input ---------- */
+document.getElementById('custom-btn').onclick=runCustom;
+document.getElementById('custom-in').addEventListener('keydown',e=>{if(e.key==='Enter')runCustom();});
+async function runCustom(){
+  if(lang!=='Python'){document.getElementById('custom-out').textContent='Python only';return;}
+  const out=document.getElementById('custom-out');out.textContent='…';
+  try{
+    const r=await callPy({cmd:'custom',task:current.task,source:document.getElementById('editor').value,raw:document.getElementById('custom-in').value||'[]'},15000);
+    out.textContent=r.error?('⚠ '+r.error):('yours: '+(r.exc?r.exc:r.actual)+' · oracle: '+r.expected+(!r.exc&&r.actual===r.expected?' ✔':' ✘'));
+  }catch(e){out.textContent='⏱ '+e.message;}
+}
+/* ---------- mutant hunt ---------- */
+let hunt=null, huntLock=false, seedCtr=0;
+document.getElementById('hunt-new').onclick=async()=>{
+  const b=document.getElementById('hunt-new');b.disabled=true;huntLock=false;
+  document.getElementById('hunt-msg').className='hunt-msg';
+  try{
+    hunt=await callPy({cmd:'bughunt',seed:(Date.now()%100000000)+(++seedCtr)},25000);
+    document.getElementById('hunt-task').textContent=hunt.task;
+    document.getElementById('hunt-task-chip').style.display='inline-block';
+    const hc=document.getElementById('hunt-contract');hc.style.display='block';
+    hc.innerHTML='<b>Contract:</b> '+escapeHtml(hunt.contract);
+    document.getElementById('src-A').textContent=hunt.A;
+    document.getElementById('src-B').textContent=hunt.B;
+    ['card-A','card-B'].forEach(id=>{document.getElementById(id).className='hunt-card';});
+    document.getElementById('hunt-grid').style.display='grid';
+  }catch(e){alert('round failed: '+e.message);}
+  b.disabled=false;
+};
+['A','B'].forEach(side=>{
+  document.getElementById('card-'+side).onclick=()=>{
+    if(!hunt||huntLock)return;huntLock=true;
+    const right=side===hunt.defective;
+    S.hunt.plays++;if(right){S.hunt.wins++;S.hunt.streak++;S.hunt.best=Math.max(S.hunt.best,S.hunt.streak);S.xp+=10;}else S.hunt.streak=0;
+    save();
+    document.getElementById('card-'+side).classList.add(right?'picked-right':'picked-wrong');
+    document.getElementById('card-'+hunt.defective).classList.add('revealed-bug');
+    const w=hunt.witness,msg=document.getElementById('hunt-msg');
+    const wtxt=w?('Witness: input <code>'+JSON.stringify(w.input)+'</code> → oracle expects <b>'+w.expected+'</b>, the mutant produces <b>'+escapeHtml(String(w.actual))+'</b>.'):'';
+    msg.className='hunt-msg '+(right?'good':'bad');
+    msg.innerHTML=(right?'🎯 Correct! +10 XP. ':'💥 Not this one — the mutant was Program '+hunt.defective+'. ')+
+      'This was a real <b>'+hunt.kind.replace('_',' ')+'</b> from the V4 benchmark. '+wtxt+
+      (right&&S.hunt.streak>=5?' 🔥 '+S.hunt.streak+'-streak!':'');
+    if(right)confetti();
+  };
+});
+/* ---------- badges ---------- */
+const BADGES=[
+ {id:'first', ico:'🩸', name:'First Victory', test:()=>Object.keys(S.mastered).length>=1},
+ {id:'five', ico:'🎖️', name:'Five Mastered', test:()=>Object.keys(S.mastered).length>=5},
+ {id:'fifteen', ico:'⚡', name:'Fifteen Mastered', test:()=>Object.keys(S.mastered).length>=15},
+ {id:'all', ico:'👑', name:'Arena Legend (30/30)', test:()=>Object.keys(S.mastered).length>=30},
+ {id:'para', ico:'🧩', name:'Paradigm Complete', test:()=>{const by={};CATALOG.forEach(t=>{(by[t.paradigm]=by[t.paradigm]||[]).push(t.task);});return Object.values(by).some(ts=>ts.every(t=>S.mastered[t]));}},
+ {id:'held', ico:'🛡️', name:'Held-Out Hero (6 test tasks)', test:()=>CATALOG.filter(t=>t.split==='test').length>0&&CATALOG.filter(t=>t.split==='test').every(t=>S.mastered[t.task])},
+ {id:'sleuth', ico:'🕵️', name:'Bug Sleuth (5 streak)', test:()=>S.hunt.best>=5},
+ {id:'sharp', ico:'🎯', name:'Sharpshooter (80% of 10+)', test:()=>S.hunt.plays>=10&&S.hunt.wins/S.hunt.plays>=0.8},
+];
+function renderBadges(){
+  const box=document.getElementById('badges');box.innerHTML='';
+  BADGES.forEach(b=>{
+    const d=document.createElement('div');d.className='badge'+(b.test()?' earned':'');
+    d.innerHTML='<span class="b-ico">'+b.ico+'</span><span>'+b.name+'</span>';box.appendChild(d);
+  });
+}
+/* ---------- research tab ---------- */
+const RECALL_TEST=[['legacy',.167],['static',.333],['syntax_compile',.333],['functional',.667],['compile_functional',1],['hybrid',1]];
+(function(){
+  const box=document.getElementById('recall-bars');
+  RECALL_TEST.forEach(([m,v])=>{
+    const row=document.createElement('div');row.className='bar-row';
+    row.innerHTML='<span>'+m+'</span><div class="bar-track"><div class="bar-fill" style="width:'+(v*100)+'%"></div></div><span>'+v.toFixed(2)+'</span>';
+    box.appendChild(row);
+  });
+})();
+/* ---------- tabs with independent deep links ---------- */
+const TABS={challenge:'tab-challenge',hunt:'tab-hunt',research:'tab-research'};
+function showTab(name,updateHash){
+  if(!TABS[name])name='challenge';
+  Object.entries(TABS).forEach(([k,id])=>{
+    document.getElementById(id).classList.toggle('active',k===name);
+    document.querySelectorAll('.view-'+k).forEach(el=>el.classList.toggle('hidden',k!==name));
+  });
+  if(updateHash!==false)history.replaceState(null,'','#'+name);
+}
+function tabFromHash(){return (location.hash||'#challenge').replace('#','').toLowerCase();}
+window.addEventListener('hashchange',()=>showTab(tabFromHash(),false));
+document.getElementById('tab-challenge').onclick=()=>showTab('challenge');
+document.getElementById('tab-hunt').onclick=()=>showTab('hunt');
+document.getElementById('tab-research').onclick=()=>showTab('research');
+document.getElementById('copy-link').onclick=async()=>{
+  const btn=document.getElementById('copy-link');
+  try{await navigator.clipboard.writeText(location.href);btn.textContent='✅ copied!';}
+  catch(_){btn.textContent=location.href;}
+  setTimeout(()=>{btn.textContent='🔗 Copy link to this mode';},2500);
+};
+/* ---------- confetti ---------- */
+function confetti(){
+  const colors=['#2fa4ff','#7cc6ff','#2fd584','#ffb347','#ff5d7e','#b38cff'];
+  for(let i=0;i<90;i++){
+    const c=document.createElement('div');c.className='confetti';
+    c.style.left=Math.random()*100+'vw';c.style.width=c.style.height=(5+Math.random()*7)+'px';
+    c.style.background=colors[i%colors.length];c.style.animationDuration=(1.6+Math.random()*2)+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),4200);
+  }
+}
+/* ---------- boot ---------- */
+refreshHeader();renderBadges();showTab(tabFromHash(),false);bootWorker();
+</script>
+
+
+</body>
+</html>

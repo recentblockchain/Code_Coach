@@ -1,0 +1,10 @@
+{
+  "improved_only_correct": 340,
+  "original_only_correct": 0,
+  "exploratory_mcnemar_p": 8.929588994392773e-103,
+  "recall_difference": 0.9444444444444441,
+  "task_bootstrap_percentile_95": [
+    0.9444444444444441,
+    0.9444444444444441
+  ]
+}
