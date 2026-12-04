@@ -11,7 +11,13 @@ CodeCoach is a research prototype exploring automated, multi-signal feedback for
 | [`v3/`](v3/) | TLT Research V3 | Research notebook, legacy (V2) assistant baseline, results, and **CodeCoach Arena** (`codecoach_arena.html`) — the first interactive student app |
 | [`v4/`](v4/) | TLT Research V4 | Modular, reproducible research package (frozen analyzer, benchmark, disjoint label validation, evaluation) and **CodeCoach Arena V4** (`student_test_lab.html`) — the in-browser student test lab |
 | [`v5/`](v5/) | TLT Research V5 | Additive extension: Clang 17 compiler-grade AST diagnostic agent for curated fixtures, external-data pilot (ProgFeed, CC BY 4.0), OS isolation checks, Unicode/object-lifecycle tests, opt-in live provider CLI; preserves V4 in `v5/v4_baseline/` |
-
+App	Public link
+Landing page (links to everything)	https://recentblockchain.github.io/Code_Coach/
+CodeCoach Arena V4 (student lab)	https://recentblockchain.github.io/Code_Coach/student_test_lab.html
+↳ direct mode links	…/student_test_lab.html#challenge · #hunt · #research
+CodeCoach Code Clinic	https://recentblockchain.github.io/Code_Coach/code_clinic.html
+CodeCoach Arena V3 (original)	https://recentblockchain.github.io/Code_Coach/codecoach_arena.html
+Code_Coach_v5 run report	https://recentblockchain.github.io/Code_Coach/Code_Coach_v5.html
 The legacy V2 assistant is preserved inside both packages as `legacy_assistant.py` and serves as the comparison baseline.
 
 ## V4 research package (`v4/`)
