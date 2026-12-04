@@ -17,6 +17,7 @@ CodeCoach Arena  | V4 (student lab) |	https://recentblockchain.github.io/Code_Co
 CodeCoach Code | Clinic |	https://recentblockchain.github.io/Code_Coach/code_clinic.html
 CodeCoach Arena | V3 | (original)	https://recentblockchain.github.io/Code_Coach/codecoach_arena.html
 Code_Coach_v5 | run report |	https://recentblockchain.github.io/Code_Coach/Code_Coach_v5.html
+
 The legacy V2 assistant is preserved inside both packages as `legacy_assistant.py` and serves as the comparison baseline.
 
 ## V4 research package (`v4/`)
