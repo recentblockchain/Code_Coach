@@ -13,7 +13,7 @@ CodeCoach is a research prototype exploring automated, multi-signal feedback for
 | [`v5/`](v5/) | TLT Research V5 | Additive extension: Clang 17 compiler-grade AST diagnostic agent for curated fixtures, external-data pilot (ProgFeed, CC BY 4.0), OS isolation checks, Unicode/object-lifecycle tests, opt-in live provider CLI; preserves V4 in `v5/v4_baseline/` |
 App	Public link |Landing page (links to everything)	| https://recentblockchain.github.io/Code_Coach/
 CodeCoach Arena  | V4 (student lab) |	https://recentblockchain.github.io/Code_Coach/student_test_lab.html
-↳ direct mode | links	…/student_test_lab.html#challenge · #hunt · #research
+↳ direct mode | links |	…/student_test_lab.html#challenge · #hunt · #research
 CodeCoach Code | Clinic |	https://recentblockchain.github.io/Code_Coach/code_clinic.html
 CodeCoach Arena | V3 | (original)	https://recentblockchain.github.io/Code_Coach/codecoach_arena.html
 Code_Coach_v5 | run report |	https://recentblockchain.github.io/Code_Coach/Code_Coach_v5.html
