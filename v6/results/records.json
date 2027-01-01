@@ -1,0 +1,366 @@
+[
+  {
+    "submission_id": "pilot-01",
+    "task_id": "hello.py test",
+    "verdict": "wrong_answer",
+    "source_sha256": "d7888b328bdf55cc864ace757b61c0a1e278c24d939f6b754882ec232600d2f7",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "literal_stdout_mismatch",
+        "line": 1,
+        "kind": "contract_violation",
+        "detail": "Literal output differs from supplied contract (inferred from accepted pilot-02; not original specification)"
+      }
+    ],
+    "contract_status": "mismatched",
+    "source_flag": false,
+    "contract_flag": true,
+    "risk_flag": false,
+    "v6_flag": true,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-02",
+    "task_id": "hello.py test",
+    "verdict": "accepted",
+    "source_sha256": "6a95127239332f97bcfda212d7b1184e6ff2a938598e80fa222746e99be69464",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "matched",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": false,
+    "v6_flag": false,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-03",
+    "task_id": "hello.py test",
+    "verdict": "wrong_answer",
+    "source_sha256": "66d8a933c6c5294506161f2678192d841be31de0b39870f69966562989359f86",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "literal_stdout_mismatch",
+        "line": 1,
+        "kind": "contract_violation",
+        "detail": "Literal output differs from supplied contract (inferred from accepted pilot-02; not original specification)"
+      }
+    ],
+    "contract_status": "mismatched",
+    "source_flag": false,
+    "contract_flag": true,
+    "risk_flag": false,
+    "v6_flag": true,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-04",
+    "task_id": "echo.py test",
+    "verdict": "accepted",
+    "source_sha256": "6c1bca36b260cdfe2241f5ad917b1e3de35a4844300ce02e065928dfee577e44",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": false,
+    "v6_flag": false,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-05",
+    "task_id": "ana.py test",
+    "verdict": "wrong_answer",
+    "source_sha256": "29f75ede08555cb5cbb46532b1ef13d9f695e3150e4f77f4cc1156a41bc786d9",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": false,
+    "v6_flag": false,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-06",
+    "task_id": "divide_apples.py test",
+    "verdict": "wrong_answer",
+    "source_sha256": "0838f295f99e4c4bd0efc651df4d8696c9790da923213d4d0e8567b278c4b5e9",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "possible_zero_divisor",
+        "line": 11,
+        "kind": "conditional_risk",
+        "detail": "Numeric division/remainder may fail on zero; path and input domain not proven"
+      },
+      {
+        "code": "possible_zero_divisor",
+        "line": 13,
+        "kind": "conditional_risk",
+        "detail": "Numeric division/remainder may fail on zero; path and input domain not proven"
+      }
+    ],
+    "contract_status": "not_supplied",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": true,
+    "v6_flag": false,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-07",
+    "task_id": "delete_task() test",
+    "verdict": "wrong_answer",
+    "source_sha256": "c87a3239e0990d8dba977f9ac6ca8ad876732ccfedb385568fa92528bbd993ac",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "possible_collection_exception",
+        "line": 2,
+        "kind": "conditional_risk",
+        "detail": "If receiver is a list, absent value or invalid index can raise; type and preconditions not proven"
+      }
+    ],
+    "contract_status": "not_supplied",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": true,
+    "v6_flag": false,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-08",
+    "task_id": "move_task() test",
+    "verdict": "wrong_answer",
+    "source_sha256": "20427005962a442eb063e9fe1c6aee703c0b451636d7a908185dcde833b97cfc",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "possible_collection_exception",
+        "line": 2,
+        "kind": "conditional_risk",
+        "detail": "If receiver is a list, absent value or invalid index can raise; type and preconditions not proven"
+      }
+    ],
+    "contract_status": "not_supplied",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": true,
+    "v6_flag": false,
+    "conflicting_verdict": true
+  },
+  {
+    "submission_id": "pilot-09",
+    "task_id": "add_task() test",
+    "verdict": "accepted",
+    "source_sha256": "f4b245c9161b0c464f372dac2b1ef33a5c3dbef16e9914600270c78e326316a3",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "unreachable_statement",
+        "line": 4,
+        "kind": "source_defect",
+        "detail": "Statement follows unconditional return or raise in same function body"
+      },
+      {
+        "code": "unreachable_statement",
+        "line": 7,
+        "kind": "source_defect",
+        "detail": "Statement follows unconditional return or raise in same function body"
+      },
+      {
+        "code": "possible_collection_exception",
+        "line": 5,
+        "kind": "conditional_risk",
+        "detail": "If receiver is a list, absent value or invalid index can raise; type and preconditions not proven"
+      },
+      {
+        "code": "possible_collection_exception",
+        "line": 8,
+        "kind": "conditional_risk",
+        "detail": "If receiver is a list, absent value or invalid index can raise; type and preconditions not proven"
+      }
+    ],
+    "contract_status": "not_supplied",
+    "source_flag": true,
+    "contract_flag": false,
+    "risk_flag": true,
+    "v6_flag": true,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-10",
+    "task_id": "add_task() test",
+    "verdict": "accepted",
+    "source_sha256": "95e0caf23736cdf7fe98120347a35af7f08e9b0ad4c394af7e80dd3bf732b676",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": false,
+    "v6_flag": false,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-11",
+    "task_id": "delete_task() test",
+    "verdict": "accepted",
+    "source_sha256": "6bebe336ca5d3fa5c4ccf9634cfc9ed4235d9d45b31d4d29b074b65a61ac5d75",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "possible_collection_exception",
+        "line": 2,
+        "kind": "conditional_risk",
+        "detail": "If receiver is a list, absent value or invalid index can raise; type and preconditions not proven"
+      }
+    ],
+    "contract_status": "not_supplied",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": true,
+    "v6_flag": false,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-12",
+    "task_id": "move_task() test",
+    "verdict": "accepted",
+    "source_sha256": "20427005962a442eb063e9fe1c6aee703c0b451636d7a908185dcde833b97cfc",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "possible_collection_exception",
+        "line": 2,
+        "kind": "conditional_risk",
+        "detail": "If receiver is a list, absent value or invalid index can raise; type and preconditions not proven"
+      }
+    ],
+    "contract_status": "not_supplied",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": true,
+    "v6_flag": false,
+    "conflicting_verdict": true
+  },
+  {
+    "submission_id": "pilot-13",
+    "task_id": "count_strings test",
+    "verdict": "accepted",
+    "source_sha256": "d068cc40021c2a6852b29fec802e80cfb591da879a952d76dcbf5e44b63653be",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": false,
+    "v6_flag": false,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-14",
+    "task_id": "is_prime() test",
+    "verdict": "accepted",
+    "source_sha256": "312f0471d95d8157e79116fc97c5b05def4851bac32ac2078163ce1ea150925d",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "possible_zero_divisor",
+        "line": 6,
+        "kind": "conditional_risk",
+        "detail": "Numeric division/remainder may fail on zero; path and input domain not proven"
+      }
+    ],
+    "contract_status": "not_supplied",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": true,
+    "v6_flag": false,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-15",
+    "task_id": "is_zigzag test",
+    "verdict": "accepted",
+    "source_sha256": "e72371550c099a54de5712bc97df5ed598d7303a5f3a92bafc7292ccfc105556",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": false,
+    "v6_flag": false,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-16",
+    "task_id": "count_strings test",
+    "verdict": "accepted",
+    "source_sha256": "ae14f6f9077ff614d3cb2f524b7ab08e7a66cb49fbb25fc6d1fbb741c0b8ad32",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": false,
+    "v6_flag": false,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-17",
+    "task_id": "is_prime() test",
+    "verdict": "accepted",
+    "source_sha256": "9b82ed6d55486f9359c9e5b1e4f0d1845607718c0c254015f3d33d857e329888",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "possible_zero_divisor",
+        "line": 5,
+        "kind": "conditional_risk",
+        "detail": "Numeric division/remainder may fail on zero; path and input domain not proven"
+      }
+    ],
+    "contract_status": "not_supplied",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": true,
+    "v6_flag": false,
+    "conflicting_verdict": false
+  },
+  {
+    "submission_id": "pilot-18",
+    "task_id": "is_zigzag test",
+    "verdict": "accepted",
+    "source_sha256": "e9a7f13c7c904affeb68b61a5a8bd29654553be3451c056cfa334c5c6d008e87",
+    "v5_recorded_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "source_flag": false,
+    "contract_flag": false,
+    "risk_flag": false,
+    "v6_flag": false,
+    "conflicting_verdict": false
+  }
+]

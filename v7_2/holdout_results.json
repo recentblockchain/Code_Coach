@@ -1,0 +1,38 @@
+{
+  "data_blob": "daee97263707d449b9f9df63691372efba048b60",
+  "selection": "task-disjoint from V5-V7 pilot, exact AST dedup and conflicting task/AST labels excluded, max 8/task/verdict",
+  "independent_human_defect_labels": false,
+  "untrusted_submissions_executed": 0,
+  "conflicting_groups_excluded": 202,
+  "rows": 516,
+  "tasks": 33,
+  "labels": {
+    "failed": 252,
+    "passed": 264
+  },
+  "models": {
+    "v7": {
+      "TP": 10,
+      "FP": 0,
+      "FN": 242,
+      "TN": 264,
+      "abstained": 0,
+      "proxy_precision": 1.0,
+      "proxy_recall": 0.03968253968253968,
+      "proxy_f1": 0.07633587786259541
+    },
+    "v7.2": {
+      "TP": 10,
+      "FP": 0,
+      "FN": 242,
+      "TN": 264,
+      "abstained": 0,
+      "proxy_precision": 1.0,
+      "proxy_recall": 0.03968253968253968,
+      "proxy_f1": 0.07633587786259541
+    }
+  },
+  "new_rule_records": 0,
+  "paired": {},
+  "selection_digest": "b36dc5163d7696e773b35ac700fc341b822b6514394f560a145ee69a1125e595"
+}

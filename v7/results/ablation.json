@@ -1,0 +1,2241 @@
+{
+  "summary": {
+    "v6": {
+      "analyzed": 18,
+      "records_by_kind": {
+        "contract_violation": 2,
+        "conditional_risk": 8,
+        "source_defect": 1
+      }
+    },
+    "v7": {
+      "analyzed": 18,
+      "records_by_kind": {
+        "inferred_contract": 2,
+        "conditional_risk": 5,
+        "source_defect": 1
+      }
+    },
+    "no_flow": {
+      "analyzed": 18,
+      "records_by_kind": {
+        "inferred_contract": 2,
+        "conditional_risk": 5
+      }
+    },
+    "no_risk": {
+      "analyzed": 18,
+      "records_by_kind": {
+        "inferred_contract": 2,
+        "source_defect": 1
+      }
+    },
+    "no_contract": {
+      "analyzed": 18,
+      "records_by_kind": {
+        "conditional_risk": 5,
+        "source_defect": 1
+      }
+    },
+    "no_legacy": {
+      "analyzed": 18,
+      "records_by_kind": {
+        "inferred_contract": 2,
+        "conditional_risk": 5,
+        "source_defect": 1
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "pilot-01",
+      "v6": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "literal_stdout_mismatch",
+            "line": 1,
+            "kind": "contract_violation",
+            "detail": "Literal output differs from supplied contract (inferred from pilot-02)"
+          }
+        ],
+        "contract_status": "mismatched"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "literal_stdout_mismatch",
+            "line": 1,
+            "kind": "inferred_contract",
+            "detail": "Literal stdout differs from inferred contract",
+            "agent": "contract"
+          }
+        ],
+        "contract_status": "mismatched",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "literal_stdout_mismatch",
+            "line": 1,
+            "message": "Literal stdout differs from inferred contract",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "literal_stdout_mismatch",
+            "line": 1,
+            "kind": "inferred_contract",
+            "detail": "Literal stdout differs from inferred contract",
+            "agent": "contract"
+          }
+        ],
+        "contract_status": "mismatched",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "literal_stdout_mismatch",
+            "line": 1,
+            "message": "Literal stdout differs from inferred contract",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "literal_stdout_mismatch",
+            "line": 1,
+            "kind": "inferred_contract",
+            "detail": "Literal stdout differs from inferred contract",
+            "agent": "contract"
+          }
+        ],
+        "contract_status": "mismatched",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "literal_stdout_mismatch",
+            "line": 1,
+            "message": "Literal stdout differs from inferred contract",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "literal_stdout_mismatch",
+            "line": 1,
+            "kind": "inferred_contract",
+            "detail": "Literal stdout differs from inferred contract",
+            "agent": "contract"
+          }
+        ],
+        "contract_status": "mismatched",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "literal_stdout_mismatch",
+            "line": 1,
+            "message": "Literal stdout differs from inferred contract",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-02",
+      "v6": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "matched"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "matched",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "matched",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "matched",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "matched",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-03",
+      "v6": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "literal_stdout_mismatch",
+            "line": 1,
+            "kind": "contract_violation",
+            "detail": "Literal output differs from supplied contract (inferred from pilot-02)"
+          }
+        ],
+        "contract_status": "mismatched"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "literal_stdout_mismatch",
+            "line": 1,
+            "kind": "inferred_contract",
+            "detail": "Literal stdout differs from inferred contract",
+            "agent": "contract"
+          }
+        ],
+        "contract_status": "mismatched",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "literal_stdout_mismatch",
+            "line": 1,
+            "message": "Literal stdout differs from inferred contract",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "literal_stdout_mismatch",
+            "line": 1,
+            "kind": "inferred_contract",
+            "detail": "Literal stdout differs from inferred contract",
+            "agent": "contract"
+          }
+        ],
+        "contract_status": "mismatched",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "literal_stdout_mismatch",
+            "line": 1,
+            "message": "Literal stdout differs from inferred contract",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "literal_stdout_mismatch",
+            "line": 1,
+            "kind": "inferred_contract",
+            "detail": "Literal stdout differs from inferred contract",
+            "agent": "contract"
+          }
+        ],
+        "contract_status": "mismatched",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "literal_stdout_mismatch",
+            "line": 1,
+            "message": "Literal stdout differs from inferred contract",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "literal_stdout_mismatch",
+            "line": 1,
+            "kind": "inferred_contract",
+            "detail": "Literal stdout differs from inferred contract",
+            "agent": "contract"
+          }
+        ],
+        "contract_status": "mismatched",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "literal_stdout_mismatch",
+            "line": 1,
+            "message": "Literal stdout differs from inferred contract",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-04",
+      "v6": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-05",
+      "v6": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-06",
+      "v6": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_zero_divisor",
+            "line": 11,
+            "kind": "conditional_risk",
+            "detail": "Numeric division/remainder may fail on zero; path and input domain not proven"
+          },
+          {
+            "code": "possible_zero_divisor",
+            "line": 13,
+            "kind": "conditional_risk",
+            "detail": "Numeric division/remainder may fail on zero; path and input domain not proven"
+          }
+        ],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_zero_divisor",
+            "line": 11,
+            "kind": "conditional_risk",
+            "detail": "Divisor may be zero; input domain not established",
+            "agent": "risk"
+          },
+          {
+            "code": "possible_zero_divisor",
+            "line": 13,
+            "kind": "conditional_risk",
+            "detail": "Divisor may be zero; input domain not established",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_zero_divisor",
+            "line": 11,
+            "message": "Divisor may be zero; input domain not established",
+            "approval": "pending"
+          },
+          {
+            "evidence_code": "possible_zero_divisor",
+            "line": 13,
+            "message": "Divisor may be zero; input domain not established",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_zero_divisor",
+            "line": 11,
+            "kind": "conditional_risk",
+            "detail": "Divisor may be zero; input domain not established",
+            "agent": "risk"
+          },
+          {
+            "code": "possible_zero_divisor",
+            "line": 13,
+            "kind": "conditional_risk",
+            "detail": "Divisor may be zero; input domain not established",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_zero_divisor",
+            "line": 11,
+            "message": "Divisor may be zero; input domain not established",
+            "approval": "pending"
+          },
+          {
+            "evidence_code": "possible_zero_divisor",
+            "line": 13,
+            "message": "Divisor may be zero; input domain not established",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_zero_divisor",
+            "line": 11,
+            "kind": "conditional_risk",
+            "detail": "Divisor may be zero; input domain not established",
+            "agent": "risk"
+          },
+          {
+            "code": "possible_zero_divisor",
+            "line": 13,
+            "kind": "conditional_risk",
+            "detail": "Divisor may be zero; input domain not established",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_zero_divisor",
+            "line": 11,
+            "message": "Divisor may be zero; input domain not established",
+            "approval": "pending"
+          },
+          {
+            "evidence_code": "possible_zero_divisor",
+            "line": 13,
+            "message": "Divisor may be zero; input domain not established",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_zero_divisor",
+            "line": 11,
+            "kind": "conditional_risk",
+            "detail": "Divisor may be zero; input domain not established",
+            "agent": "risk"
+          },
+          {
+            "code": "possible_zero_divisor",
+            "line": 13,
+            "kind": "conditional_risk",
+            "detail": "Divisor may be zero; input domain not established",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_zero_divisor",
+            "line": 11,
+            "message": "Divisor may be zero; input domain not established",
+            "approval": "pending"
+          },
+          {
+            "evidence_code": "possible_zero_divisor",
+            "line": 13,
+            "message": "Divisor may be zero; input domain not established",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-07",
+      "v6": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "If receiver is a list, absent value or invalid index can raise; type and preconditions not proven"
+          }
+        ],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-08",
+      "v6": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "If receiver is a list, absent value or invalid index can raise; type and preconditions not proven"
+          }
+        ],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-09",
+      "v6": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "unreachable_statement",
+            "line": 4,
+            "kind": "source_defect",
+            "detail": "Statement follows unconditional return or raise in same function body"
+          },
+          {
+            "code": "unreachable_statement",
+            "line": 7,
+            "kind": "source_defect",
+            "detail": "Statement follows unconditional return or raise in same function body"
+          },
+          {
+            "code": "possible_collection_exception",
+            "line": 5,
+            "kind": "conditional_risk",
+            "detail": "If receiver is a list, absent value or invalid index can raise; type and preconditions not proven"
+          },
+          {
+            "code": "possible_collection_exception",
+            "line": 8,
+            "kind": "conditional_risk",
+            "detail": "If receiver is a list, absent value or invalid index can raise; type and preconditions not proven"
+          }
+        ],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "unreachable_statement",
+            "line": 4,
+            "kind": "source_defect",
+            "detail": "Follows a terminating statement or two terminating branches",
+            "agent": "flow"
+          },
+          {
+            "code": "unreachable_statement",
+            "line": 7,
+            "kind": "source_defect",
+            "detail": "Follows a terminating statement or two terminating branches",
+            "agent": "flow"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "unreachable_statement",
+            "line": 4,
+            "message": "Follows a terminating statement or two terminating branches",
+            "approval": "pending"
+          },
+          {
+            "evidence_code": "unreachable_statement",
+            "line": 7,
+            "message": "Follows a terminating statement or two terminating branches",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "unreachable_statement",
+            "line": 4,
+            "kind": "source_defect",
+            "detail": "Follows a terminating statement or two terminating branches",
+            "agent": "flow"
+          },
+          {
+            "code": "unreachable_statement",
+            "line": 7,
+            "kind": "source_defect",
+            "detail": "Follows a terminating statement or two terminating branches",
+            "agent": "flow"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "unreachable_statement",
+            "line": 4,
+            "message": "Follows a terminating statement or two terminating branches",
+            "approval": "pending"
+          },
+          {
+            "evidence_code": "unreachable_statement",
+            "line": 7,
+            "message": "Follows a terminating statement or two terminating branches",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "unreachable_statement",
+            "line": 4,
+            "kind": "source_defect",
+            "detail": "Follows a terminating statement or two terminating branches",
+            "agent": "flow"
+          },
+          {
+            "code": "unreachable_statement",
+            "line": 7,
+            "kind": "source_defect",
+            "detail": "Follows a terminating statement or two terminating branches",
+            "agent": "flow"
+          }
+        ],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "unreachable_statement",
+            "line": 4,
+            "message": "Follows a terminating statement or two terminating branches",
+            "approval": "pending"
+          },
+          {
+            "evidence_code": "unreachable_statement",
+            "line": 7,
+            "message": "Follows a terminating statement or two terminating branches",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "unreachable_statement",
+            "line": 4,
+            "kind": "source_defect",
+            "detail": "Follows a terminating statement or two terminating branches",
+            "agent": "flow"
+          },
+          {
+            "code": "unreachable_statement",
+            "line": 7,
+            "kind": "source_defect",
+            "detail": "Follows a terminating statement or two terminating branches",
+            "agent": "flow"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "unreachable_statement",
+            "line": 4,
+            "message": "Follows a terminating statement or two terminating branches",
+            "approval": "pending"
+          },
+          {
+            "evidence_code": "unreachable_statement",
+            "line": 7,
+            "message": "Follows a terminating statement or two terminating branches",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-10",
+      "v6": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-11",
+      "v6": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "If receiver is a list, absent value or invalid index can raise; type and preconditions not proven"
+          }
+        ],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-12",
+      "v6": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "If receiver is a list, absent value or invalid index can raise; type and preconditions not proven"
+          }
+        ],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_collection_exception",
+            "line": 2,
+            "kind": "conditional_risk",
+            "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+            "agent": "risk"
+          }
+        ],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [
+          {
+            "evidence_code": "possible_collection_exception",
+            "line": 2,
+            "message": "Ordinary list or mapping operation may raise if preconditions fail",
+            "approval": "pending"
+          }
+        ],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-13",
+      "v6": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-14",
+      "v6": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_zero_divisor",
+            "line": 6,
+            "kind": "conditional_risk",
+            "detail": "Numeric division/remainder may fail on zero; path and input domain not proven"
+          }
+        ],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-15",
+      "v6": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-16",
+      "v6": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-17",
+      "v6": {
+        "status": "analyzed",
+        "findings": [
+          {
+            "code": "possible_zero_divisor",
+            "line": 5,
+            "kind": "conditional_risk",
+            "detail": "Numeric division/remainder may fail on zero; path and input domain not proven"
+          }
+        ],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      }
+    },
+    {
+      "id": "pilot-18",
+      "v6": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied"
+      },
+      "v7": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_flow": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "risk",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_risk": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "legacy_patterns",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_contract": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_checked",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "legacy_patterns",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      },
+      "no_legacy": {
+        "status": "analyzed",
+        "findings": [],
+        "contract_status": "not_supplied",
+        "trace": [
+          "syntax",
+          "flow",
+          "risk",
+          "contract",
+          "evidence",
+          "feedback"
+        ],
+        "feedback": [],
+        "approval": "pending"
+      }
+    }
+  ]
+}

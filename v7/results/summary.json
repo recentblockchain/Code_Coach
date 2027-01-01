@@ -1,0 +1,22 @@
+{
+  "records": 18,
+  "analyzed": 18,
+  "source_flags": 1,
+  "inferred_flags": 2,
+  "risk_records": 5,
+  "conflict_groups": 1,
+  "proxy_source": {
+    "FN": 6,
+    "TN": 11,
+    "FP": 1
+  },
+  "proxy_inferred": {
+    "TP": 2,
+    "TN": 11,
+    "FN": 4,
+    "FP": 1
+  },
+  "independent_holdout": 0,
+  "untrusted_executed": 0,
+  "python": "3.13.5"
+}

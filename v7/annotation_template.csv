@@ -1,0 +1,1 @@
+record_id,reviewer_id,scope,category,rule_or_defect,line_start,line_end,contract_reference,evidence,confidence,adjudication_status

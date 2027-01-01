@@ -1,0 +1,19 @@
+{
+  "cases": 55,
+  "developer_generated": true,
+  "untrusted_submissions_executed": 0,
+  "results": {
+    "v7": {
+      "TP": 0,
+      "FP": 0,
+      "TN": 16,
+      "FN": 39
+    },
+    "v7.2": {
+      "TP": 39,
+      "FP": 0,
+      "TN": 16,
+      "FN": 0
+    }
+  }
+}

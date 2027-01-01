@@ -1,0 +1,47 @@
+{
+  "v6": {
+    "analyzed": 18,
+    "records_by_kind": {
+      "contract_violation": 2,
+      "conditional_risk": 8,
+      "source_defect": 1
+    }
+  },
+  "v7": {
+    "analyzed": 18,
+    "records_by_kind": {
+      "inferred_contract": 2,
+      "conditional_risk": 5,
+      "source_defect": 1
+    }
+  },
+  "no_flow": {
+    "analyzed": 18,
+    "records_by_kind": {
+      "inferred_contract": 2,
+      "conditional_risk": 5
+    }
+  },
+  "no_risk": {
+    "analyzed": 18,
+    "records_by_kind": {
+      "inferred_contract": 2,
+      "source_defect": 1
+    }
+  },
+  "no_contract": {
+    "analyzed": 18,
+    "records_by_kind": {
+      "conditional_risk": 5,
+      "source_defect": 1
+    }
+  },
+  "no_legacy": {
+    "analyzed": 18,
+    "records_by_kind": {
+      "inferred_contract": 2,
+      "conditional_risk": 5,
+      "source_defect": 1
+    }
+  }
+}

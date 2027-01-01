@@ -1,0 +1,83 @@
+test_ablation (test_v7.Regression.test_ablation) ... ok
+test_budget (test_v7.Regression.test_budget) ... ok
+test_contract (test_v7.Regression.test_contract) ... ok
+test_coordination (test_v7.Regression.test_coordination) ... ok
+test_examples (test_v7.Regression.test_examples) ... ok
+test_inert (test_v7.Regression.test_inert) ... ok
+test_invalid_contract (test_v7.Regression.test_invalid_contract) ... ok
+test_pilot (test_v7.Regression.test_pilot) ... ok
+test_unsupported (test_v7.Regression.test_unsupported) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.899s
+
+OK
+{
+  "records": 18,
+  "analyzed": 18,
+  "source_flags": 1,
+  "inferred_flags": 2,
+  "risk_records": 5,
+  "conflict_groups": 1,
+  "proxy_source": {
+    "FN": 6,
+    "TN": 11,
+    "FP": 1
+  },
+  "proxy_inferred": {
+    "TP": 2,
+    "TN": 11,
+    "FN": 4,
+    "FP": 1
+  },
+  "independent_holdout": 0,
+  "untrusted_executed": 0,
+  "python": "3.12.16"
+}
+{
+  "v6": {
+    "analyzed": 18,
+    "records_by_kind": {
+      "contract_violation": 2,
+      "conditional_risk": 8,
+      "source_defect": 1
+    }
+  },
+  "v7": {
+    "analyzed": 18,
+    "records_by_kind": {
+      "inferred_contract": 2,
+      "conditional_risk": 5,
+      "source_defect": 1
+    }
+  },
+  "no_flow": {
+    "analyzed": 18,
+    "records_by_kind": {
+      "inferred_contract": 2,
+      "conditional_risk": 5
+    }
+  },
+  "no_risk": {
+    "analyzed": 18,
+    "records_by_kind": {
+      "inferred_contract": 2,
+      "source_defect": 1
+    }
+  },
+  "no_contract": {
+    "analyzed": 18,
+    "records_by_kind": {
+      "conditional_risk": 5,
+      "source_defect": 1
+    }
+  },
+  "no_legacy": {
+    "analyzed": 18,
+    "records_by_kind": {
+      "inferred_contract": 2,
+      "conditional_risk": 5,
+      "source_defect": 1
+    }
+  }
+}
