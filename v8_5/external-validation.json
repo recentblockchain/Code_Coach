@@ -1,0 +1,18 @@
+{
+  "dataset": "ProgFeed",
+  "commit": "e020c7c013187dba7b4130991eadc539d115526a",
+  "original_contract": "autograders/lab00_autograder/test.py test_hello strips one trailing newline and expects Hello, World!",
+  "selection": "unique ASTs excluding V6 pilot shapes; conflicting labels excluded; same pilot task, not task-disjoint",
+  "rows": 26,
+  "conflicting_groups_excluded": 0,
+  "metrics": {
+    "TP": 22,
+    "FP": 0,
+    "TN": 0,
+    "FN": 0,
+    "abstained_passed": 0,
+    "abstained_failed": 4
+  },
+  "student_code_executed": 0,
+  "human_defect_annotations": false
+}

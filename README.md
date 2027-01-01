@@ -98,3 +98,7 @@ Student-submitted Python runs only inside the browser's WebAssembly sandbox; unt
 - [Test report](v7_1/TEST_REPORT.md): results, limitations and deployment gates.
 
 Existing V2–V5 and published arena files are unchanged. No student submissions were executed in the new analysis. Independent human annotation is still needed; the external proxy recall has not improved.
+
+## V8.1–V8.5 integrated classroom pilot
+
+See [v8_5](v8_5/) for the additive, privately hosted classroom UI / Worker implementation, build instructions, [complete test report](v8_5/TEST_REPORT.md), external and reference validation, and regression logs. The private deployment is an owner-only synthetic pilot, not an institutional deployment. Optional model calls require an authorized model and server-side secret; the shipped private build currently uses labeled deterministic hints. Previous version directories and Pages application files remain untouched.

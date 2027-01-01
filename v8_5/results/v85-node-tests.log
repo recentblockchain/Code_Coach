@@ -1,0 +1,21 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test tests/*.test.mjs
+
+✔ six starter labs use restricted trace; deliberate error is detected (7.932277ms)
+✔ contract mismatch vs unsupported language (0.706629ms)
+✔ undefined variables, zero and C++ signed integer division (0.554535ms)
+✔ identity, role, and CSRF protection (15.161711ms)
+✔ instructor and learner end-to-end; cross-scope denied; no auto grade; report authorization (20.637543ms)
+✔ consent and no key uses labeled local fallback without traffic (0.556907ms)
+✔ three live-adapter stages tested with mocked transport; reject invalid verifier (2.466351ms)
+✔ spreadsheet and PDF magic and formula treated as string (1.545168ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 288.922647
