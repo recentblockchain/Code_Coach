@@ -1,0 +1,2 @@
+# CodeCoach AI V8.8 — 15 language sections
+Each section contains Basics, Intermediate and Advanced. See CURRICULUM_REPORT.md for scope and verification. Basics uses the limited simulator; other levels contain guided examples, challenges and formative knowledge checks. Run Node 24+ `node scripts/build.mjs`, `node --test tests/workflow.test.mjs` and `node --check dist/server/index.js`. V8.7 and earlier source remains unchanged. Hosted classroom database and secret configuration are not included.
