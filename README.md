@@ -106,3 +106,7 @@ See [v8_5](v8_5/) for the additive, privately hosted classroom UI / Worker imple
 ## V8.6 agent reliability and independent reference checks
 
 See [implementation and activation gates](v8_6/README.md) and [test report](v8_6/TEST_REPORT.md). Prior versions remain frozen.
+
+## V8.7 — six programming-language tabs
+
+[Source and instructions](v8_7/README.md) · [Test report](v8_7/LANGUAGE_TABS_REPORT.md)

@@ -1,0 +1,2 @@
+# CodeCoach AI V8.7 — six language tracks
+Run Node 24+ `node scripts/build.mjs`, `node --test tests/workflow.test.mjs`. Optional `python scripts/language-reference.py` validates trusted bundled examples using installed native toolchains. See LANGUAGE_TABS_REPORT.md for limitations and test results. Previous V8.6 release and its validation artifacts are preserved unchanged. The owner-private hosted application retains its existing database and environment.
