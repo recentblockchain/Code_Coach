@@ -1,0 +1,38 @@
+✔ six starter labs use restricted trace; deliberate error is detected (5.086005ms)
+✔ contract mismatch vs unsupported language (1.012777ms)
+✔ undefined variables, zero and C++ signed integer division (0.776054ms)
+✔ identity, role, and CSRF protection (42.425665ms)
+✔ instructor and learner end-to-end; cross-scope denied; no auto grade; report authorization (54.136879ms)
+✔ consent and no key uses labeled local fallback without traffic (1.579713ms)
+✔ three live-adapter stages tested with mocked transport; reject invalid verifier (5.20618ms)
+✔ spreadsheet and PDF magic and formula treated as string (2.888647ms)
+✔ all three stage states and privacy-preserving payload (4.429708ms)
+✔ agent fault: bad credentials (4.613094ms)
+✔ agent fault: credits (0.844383ms)
+✔ agent fault: rate limit (6.00041ms)
+✔ agent fault: provider error in 200 (0.513242ms)
+✔ agent fault: choice error in 200 (0.747256ms)
+✔ agent fault: truncated answer (1.451842ms)
+✔ agent fault: refusal (0.33978ms)
+✔ agent fault: invalid JSON (0.383381ms)
+✔ agent fault: timeout (0.210992ms)
+✔ verifier cannot override local no-code policy (1.917446ms)
+✔ bounded trusted input, variable keyword rejection and no runtime input by default (0.334105ms)
+✔ six language tracks, three unique practice exercises in each (0.127468ms)
+✔ C starter output, arithmetic, deliberately broken exercise and fixed trace (3.953357ms)
+✔ C abstains on unsupported expression and runtime calls (0.35908ms)
+✔ Java starter output, arithmetic, deliberately broken exercise and fixed trace (0.542036ms)
+✔ Java abstains on unsupported expression and runtime calls (0.070064ms)
+✔ R starter output, arithmetic, deliberately broken exercise and fixed trace (1.777061ms)
+✔ R abstains on unsupported expression and runtime calls (0.358617ms)
+✔ Go starter output, arithmetic, deliberately broken exercise and fixed trace (0.602102ms)
+✔ Go abstains on unsupported expression and runtime calls (0.067461ms)
+✔ all six language assignments are scoped, submitted, reportable and not auto-graded (49.708832ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 885.917697
