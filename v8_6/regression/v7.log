@@ -1,0 +1,14 @@
+test_ablation (test_v7.Regression.test_ablation) ... ok
+test_budget (test_v7.Regression.test_budget) ... ok
+test_contract (test_v7.Regression.test_contract) ... ok
+test_coordination (test_v7.Regression.test_coordination) ... ok
+test_examples (test_v7.Regression.test_examples) ... ok
+test_inert (test_v7.Regression.test_inert) ... ok
+test_invalid_contract (test_v7.Regression.test_invalid_contract) ... ok
+test_pilot (test_v7.Regression.test_pilot) ... ok
+test_unsupported (test_v7.Regression.test_unsupported) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.449s
+
+OK

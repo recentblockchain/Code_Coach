@@ -1,0 +1,19 @@
+test_budget (test_v6.Regression.test_budget) ... ok
+test_collection (test_v6.Regression.test_collection) ... ok
+test_conditional_return (test_v6.Regression.test_conditional_return) ... ok
+test_contract (test_v6.Regression.test_contract) ... ok
+test_contract_abstain (test_v6.Regression.test_contract_abstain) ... ok
+test_contract_match (test_v6.Regression.test_contract_match) ... ok
+test_external (test_v6.Regression.test_external) ... ok
+test_inert_source (test_v6.Regression.test_inert_source) ... ok
+test_no_contract (test_v6.Regression.test_no_contract) ... ok
+test_nonzero (test_v6.Regression.test_nonzero) ... ok
+test_syntax (test_v6.Regression.test_syntax) ... ok
+test_unknown_divisor (test_v6.Regression.test_unknown_divisor) ... ok
+test_unreachable (test_v6.Regression.test_unreachable) ... ok
+test_zero (test_v6.Regression.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.006s
+
+OK
