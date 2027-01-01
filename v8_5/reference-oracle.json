@@ -1,0 +1,16 @@
+{
+  "metrics": {
+    "Python": {
+      "pass": 40,
+      "fail": 0
+    },
+    "C++": {
+      "pass": 40,
+      "fail": 0
+    }
+  },
+  "failures": [],
+  "student_code_executed": 0,
+  "fixture_count": 80,
+  "method": "Developer-generated expressions with reference CPython and g++17 output; no independent student defect labels."
+}
