@@ -110,3 +110,7 @@ See [implementation and activation gates](v8_6/README.md) and [test report](v8_6
 ## V8.7 — six programming-language tabs
 
 [Source and instructions](v8_7/README.md) · [Test report](v8_7/LANGUAGE_TABS_REPORT.md)
+
+## V8.8 — language curriculum
+
+[15 language sections and three levels](v8_8/README.md) · [Curriculum and validation report](v8_8/CURRICULUM_REPORT.md)
