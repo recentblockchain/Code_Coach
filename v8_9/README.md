@@ -1,0 +1,2 @@
+# CodeCoach AI V8.9 — complete supplied syllabi
+14 separate course plans, available in the language-specific Syllabus tab and as independent Markdown files in the syllabi directory. Existing 45 learning modules and 27 simulator labs retained. R remains available with its prior three modules; no new R syllabus was supplied. Run Node 24+ `node scripts/build.mjs`, `node --test tests/workflow.test.mjs`, and `node --check dist/server/index.js`. See SYLLABUS_REPORT.md for coverage and limits. Earlier releases remain unchanged.

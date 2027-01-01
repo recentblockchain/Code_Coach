@@ -114,3 +114,7 @@ See [implementation and activation gates](v8_6/README.md) and [test report](v8_6
 ## V8.8 — language curriculum
 
 [15 language sections and three levels](v8_8/README.md) · [Curriculum and validation report](v8_8/CURRICULUM_REPORT.md)
+
+## V8.9 — separate course syllabi
+
+[14 standalone syllabi](v8_9/syllabi/) · [Implementation](v8_9/README.md) · [Test report](v8_9/SYLLABUS_REPORT.md)
