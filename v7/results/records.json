@@ -1,0 +1,580 @@
+[
+  {
+    "id": "pilot-01",
+    "task": "hello.py test",
+    "verdict": "wrong_answer",
+    "sha256": "d7888b328bdf55cc864ace757b61c0a1e278c24d939f6b754882ec232600d2f7",
+    "source_flag": false,
+    "inferred_flag": true,
+    "risk_flag": false,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "literal_stdout_mismatch",
+        "line": 1,
+        "kind": "inferred_contract",
+        "detail": "Literal stdout differs from inferred contract",
+        "agent": "contract"
+      }
+    ],
+    "contract_status": "mismatched",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [
+      {
+        "evidence_code": "literal_stdout_mismatch",
+        "line": 1,
+        "message": "Literal stdout differs from inferred contract",
+        "approval": "pending"
+      }
+    ],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-02",
+    "task": "hello.py test",
+    "verdict": "accepted",
+    "sha256": "6a95127239332f97bcfda212d7b1184e6ff2a938598e80fa222746e99be69464",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "matched",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-03",
+    "task": "hello.py test",
+    "verdict": "wrong_answer",
+    "sha256": "66d8a933c6c5294506161f2678192d841be31de0b39870f69966562989359f86",
+    "source_flag": false,
+    "inferred_flag": true,
+    "risk_flag": false,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "literal_stdout_mismatch",
+        "line": 1,
+        "kind": "inferred_contract",
+        "detail": "Literal stdout differs from inferred contract",
+        "agent": "contract"
+      }
+    ],
+    "contract_status": "mismatched",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [
+      {
+        "evidence_code": "literal_stdout_mismatch",
+        "line": 1,
+        "message": "Literal stdout differs from inferred contract",
+        "approval": "pending"
+      }
+    ],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-04",
+    "task": "echo.py test",
+    "verdict": "accepted",
+    "sha256": "6c1bca36b260cdfe2241f5ad917b1e3de35a4844300ce02e065928dfee577e44",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-05",
+    "task": "ana.py test",
+    "verdict": "wrong_answer",
+    "sha256": "29f75ede08555cb5cbb46532b1ef13d9f695e3150e4f77f4cc1156a41bc786d9",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-06",
+    "task": "divide_apples.py test",
+    "verdict": "wrong_answer",
+    "sha256": "0838f295f99e4c4bd0efc651df4d8696c9790da923213d4d0e8567b278c4b5e9",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": true,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "possible_zero_divisor",
+        "line": 11,
+        "kind": "conditional_risk",
+        "detail": "Divisor may be zero; input domain not established",
+        "agent": "risk"
+      },
+      {
+        "code": "possible_zero_divisor",
+        "line": 13,
+        "kind": "conditional_risk",
+        "detail": "Divisor may be zero; input domain not established",
+        "agent": "risk"
+      }
+    ],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [
+      {
+        "evidence_code": "possible_zero_divisor",
+        "line": 11,
+        "message": "Divisor may be zero; input domain not established",
+        "approval": "pending"
+      },
+      {
+        "evidence_code": "possible_zero_divisor",
+        "line": 13,
+        "message": "Divisor may be zero; input domain not established",
+        "approval": "pending"
+      }
+    ],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-07",
+    "task": "delete_task() test",
+    "verdict": "wrong_answer",
+    "sha256": "c87a3239e0990d8dba977f9ac6ca8ad876732ccfedb385568fa92528bbd993ac",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": true,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "possible_collection_exception",
+        "line": 2,
+        "kind": "conditional_risk",
+        "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+        "agent": "risk"
+      }
+    ],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [
+      {
+        "evidence_code": "possible_collection_exception",
+        "line": 2,
+        "message": "Ordinary list or mapping operation may raise if preconditions fail",
+        "approval": "pending"
+      }
+    ],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-08",
+    "task": "move_task() test",
+    "verdict": "wrong_answer",
+    "sha256": "20427005962a442eb063e9fe1c6aee703c0b451636d7a908185dcde833b97cfc",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": true,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "possible_collection_exception",
+        "line": 2,
+        "kind": "conditional_risk",
+        "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+        "agent": "risk"
+      }
+    ],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [
+      {
+        "evidence_code": "possible_collection_exception",
+        "line": 2,
+        "message": "Ordinary list or mapping operation may raise if preconditions fail",
+        "approval": "pending"
+      }
+    ],
+    "approval": "pending",
+    "conflict": true
+  },
+  {
+    "id": "pilot-09",
+    "task": "add_task() test",
+    "verdict": "accepted",
+    "sha256": "f4b245c9161b0c464f372dac2b1ef33a5c3dbef16e9914600270c78e326316a3",
+    "source_flag": true,
+    "inferred_flag": false,
+    "risk_flag": false,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "unreachable_statement",
+        "line": 4,
+        "kind": "source_defect",
+        "detail": "Follows a terminating statement or two terminating branches",
+        "agent": "flow"
+      },
+      {
+        "code": "unreachable_statement",
+        "line": 7,
+        "kind": "source_defect",
+        "detail": "Follows a terminating statement or two terminating branches",
+        "agent": "flow"
+      }
+    ],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [
+      {
+        "evidence_code": "unreachable_statement",
+        "line": 4,
+        "message": "Follows a terminating statement or two terminating branches",
+        "approval": "pending"
+      },
+      {
+        "evidence_code": "unreachable_statement",
+        "line": 7,
+        "message": "Follows a terminating statement or two terminating branches",
+        "approval": "pending"
+      }
+    ],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-10",
+    "task": "add_task() test",
+    "verdict": "accepted",
+    "sha256": "95e0caf23736cdf7fe98120347a35af7f08e9b0ad4c394af7e80dd3bf732b676",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-11",
+    "task": "delete_task() test",
+    "verdict": "accepted",
+    "sha256": "6bebe336ca5d3fa5c4ccf9634cfc9ed4235d9d45b31d4d29b074b65a61ac5d75",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": true,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "possible_collection_exception",
+        "line": 2,
+        "kind": "conditional_risk",
+        "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+        "agent": "risk"
+      }
+    ],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [
+      {
+        "evidence_code": "possible_collection_exception",
+        "line": 2,
+        "message": "Ordinary list or mapping operation may raise if preconditions fail",
+        "approval": "pending"
+      }
+    ],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-12",
+    "task": "move_task() test",
+    "verdict": "accepted",
+    "sha256": "20427005962a442eb063e9fe1c6aee703c0b451636d7a908185dcde833b97cfc",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": true,
+    "status": "analyzed",
+    "findings": [
+      {
+        "code": "possible_collection_exception",
+        "line": 2,
+        "kind": "conditional_risk",
+        "detail": "Ordinary list or mapping operation may raise if preconditions fail",
+        "agent": "risk"
+      }
+    ],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [
+      {
+        "evidence_code": "possible_collection_exception",
+        "line": 2,
+        "message": "Ordinary list or mapping operation may raise if preconditions fail",
+        "approval": "pending"
+      }
+    ],
+    "approval": "pending",
+    "conflict": true
+  },
+  {
+    "id": "pilot-13",
+    "task": "count_strings test",
+    "verdict": "accepted",
+    "sha256": "d068cc40021c2a6852b29fec802e80cfb591da879a952d76dcbf5e44b63653be",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-14",
+    "task": "is_prime() test",
+    "verdict": "accepted",
+    "sha256": "312f0471d95d8157e79116fc97c5b05def4851bac32ac2078163ce1ea150925d",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-15",
+    "task": "is_zigzag test",
+    "verdict": "accepted",
+    "sha256": "e72371550c099a54de5712bc97df5ed598d7303a5f3a92bafc7292ccfc105556",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-16",
+    "task": "count_strings test",
+    "verdict": "accepted",
+    "sha256": "ae14f6f9077ff614d3cb2f524b7ab08e7a66cb49fbb25fc6d1fbb741c0b8ad32",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-17",
+    "task": "is_prime() test",
+    "verdict": "accepted",
+    "sha256": "9b82ed6d55486f9359c9e5b1e4f0d1845607718c0c254015f3d33d857e329888",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [],
+    "approval": "pending",
+    "conflict": false
+  },
+  {
+    "id": "pilot-18",
+    "task": "is_zigzag test",
+    "verdict": "accepted",
+    "sha256": "e9a7f13c7c904affeb68b61a5a8bd29654553be3451c056cfa334c5c6d008e87",
+    "source_flag": false,
+    "inferred_flag": false,
+    "risk_flag": false,
+    "status": "analyzed",
+    "findings": [],
+    "contract_status": "not_supplied",
+    "trace": [
+      "syntax",
+      "flow",
+      "risk",
+      "legacy_patterns",
+      "contract",
+      "evidence",
+      "feedback"
+    ],
+    "feedback": [],
+    "approval": "pending",
+    "conflict": false
+  }
+]

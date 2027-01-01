@@ -1,0 +1,43 @@
+{
+  "rows": 18,
+  "tasks": 10,
+  "verdicts": {
+    "wrong_answer": 6,
+    "accepted": 12
+  },
+  "v5_recorded_proxy": {
+    "TP": 0,
+    "FP": 0,
+    "TN": 12,
+    "FN": 6
+  },
+  "v6_source_only_proxy": {
+    "TP": 0,
+    "FP": 1,
+    "TN": 11,
+    "FN": 6
+  },
+  "v6_with_inferred_contract_proxy": {
+    "TP": 2,
+    "FP": 1,
+    "TN": 11,
+    "FN": 4
+  },
+  "risk_records": 8,
+  "source_defect_records": 1,
+  "contract_violation_records": 2,
+  "conflict_groups": 1,
+  "unique_task_source_pairs": 17,
+  "contract_status": {
+    "mismatched": 2,
+    "matched": 1,
+    "not_supplied": 15
+  },
+  "status": {
+    "analyzed": 18
+  },
+  "python": "3.13.5",
+  "pilot_git_blob": "21e328166b3b9d3414d4924f6e729a99bb294bc7",
+  "independent_validation": false,
+  "untrusted_submissions_executed": 0
+}

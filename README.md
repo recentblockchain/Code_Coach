@@ -88,3 +88,13 @@ Student-submitted Python runs only inside the browser's WebAssembly sandbox; unt
 | V3 | First complete research benchmark + original CodeCoach Arena |
 | V4 | Validated-label benchmark, frozen analyzer, six-detector comparison + CodeCoach Arena V4 student lab |
 | V5 | Clang compiler-grade agent, external-data pilot, isolation checks, live-provider CLI (additive; V4 preserved as baseline) |
+
+## Additive V6–V8 development checkpoints (2027-01-01)
+
+- [V6](v6/) and [V7](v7/): original recovered research packages.
+- [V7.1](v7_1/): archived-baseline regression logs and notebooks executed via IPython fallback.
+- [V7.2](v7_2/): additional literal precondition diagnostics and task-disjoint external proxy test.
+- [V8](v8/): local classroom workflow API foundation (not a production release).
+- [Test report](v7_1/TEST_REPORT.md): results, limitations and deployment gates.
+
+Existing V2–V5 and published arena files are unchanged. No student submissions were executed in the new analysis. Independent human annotation is still needed; the external proxy recall has not improved.
