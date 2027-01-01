@@ -102,3 +102,7 @@ Existing V2–V5 and published arena files are unchanged. No student submissions
 ## V8.1–V8.5 integrated classroom pilot
 
 See [v8_5](v8_5/) for the additive, privately hosted classroom UI / Worker implementation, build instructions, [complete test report](v8_5/TEST_REPORT.md), external and reference validation, and regression logs. The private deployment is an owner-only synthetic pilot, not an institutional deployment. Optional model calls require an authorized model and server-side secret; the shipped private build currently uses labeled deterministic hints. Previous version directories and Pages application files remain untouched.
+
+## V8.6 agent reliability and independent reference checks
+
+See [implementation and activation gates](v8_6/README.md) and [test report](v8_6/TEST_REPORT.md). Prior versions remain frozen.

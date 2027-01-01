@@ -1,0 +1,23 @@
+{
+  "dataset": "ProgFeed e020c7c013187dba7b4130991eadc539d115526a",
+  "task": "preLab01 ab.py test: concatenate two 10-letter strings, remove input prompts via original AST transformation",
+  "selection": "Exclude prior pilot shapes and exact V7.2 selected shapes; unique ASTs, consistent historical labels; 3 fixed reference inputs, not 50 randomized autograder trials; historical metadata checks not reproduced",
+  "previous_selected_shapes": 516,
+  "sample_count": 32,
+  "conflicts_excluded": 8,
+  "labels": {
+    "passed": 21,
+    "failed": 11
+  },
+  "metrics": {
+    "TP": 2,
+    "FP": 4,
+    "TN": 15,
+    "FN": 0,
+    "abstained_passed": 2,
+    "abstained_failed": 9
+  },
+  "selection_digest": "cb614f6e92aeba6974f691764290a364e5a7e77deb43389af84e26831adb1b69",
+  "student_code_executed": 0,
+  "independent_human_defect_labels": false
+}

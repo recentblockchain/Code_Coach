@@ -1,0 +1,28 @@
+✔ six starter labs use restricted trace; deliberate error is detected (8.799736ms)
+✔ contract mismatch vs unsupported language (0.361424ms)
+✔ undefined variables, zero and C++ signed integer division (0.342323ms)
+✔ identity, role, and CSRF protection (83.729465ms)
+✔ instructor and learner end-to-end; cross-scope denied; no auto grade; report authorization (49.711253ms)
+✔ consent and no key uses labeled local fallback without traffic (4.267062ms)
+✔ three live-adapter stages tested with mocked transport; reject invalid verifier (15.939835ms)
+✔ spreadsheet and PDF magic and formula treated as string (7.995996ms)
+✔ all three stage states and privacy-preserving payload (6.79465ms)
+✔ agent fault: bad credentials (2.486568ms)
+✔ agent fault: credits (0.993837ms)
+✔ agent fault: rate limit (3.067719ms)
+✔ agent fault: provider error in 200 (4.392289ms)
+✔ agent fault: choice error in 200 (0.502011ms)
+✔ agent fault: truncated answer (2.401006ms)
+✔ agent fault: refusal (1.835722ms)
+✔ agent fault: invalid JSON (1.478258ms)
+✔ agent fault: timeout (0.540443ms)
+✔ verifier cannot override local no-code policy (2.202592ms)
+✔ bounded trusted input, variable keyword rejection and no runtime input by default (0.412535ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 677.329758
